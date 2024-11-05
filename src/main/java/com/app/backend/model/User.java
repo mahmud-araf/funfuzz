@@ -11,7 +11,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 
-@Entity
+@Entity 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -38,6 +38,7 @@ public class User implements UserDetails {
 
     @Lob
     private byte[] dp;
+
 
     @Enumerated(EnumType.STRING)
     private Role role;

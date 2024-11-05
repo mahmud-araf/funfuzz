@@ -25,6 +25,7 @@ public class AuthController {
     @Autowired
     private AuthService authService;
 
+
     @PostMapping("/token")
     public ResponseEntity<?> getToken(@RequestParam String username, @RequestParam String password) {
         try {
@@ -35,7 +36,6 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
         }
     }
-
 
     @PostMapping("/signin")
     public ResponseEntity<?> authenticateUser(@RequestBody SignInRequest signInRequest) {
@@ -64,6 +64,8 @@ public class AuthController {
         }
 
     }
+
+   
 
 
 }

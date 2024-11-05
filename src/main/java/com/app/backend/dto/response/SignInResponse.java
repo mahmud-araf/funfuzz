@@ -19,3 +19,8 @@ public class SignInResponse {
 
     private String tokenType;
 }
+
+// Http Request Data -> Request 
+// Http Response Data -> Response //DTO
+
+// class Model 
