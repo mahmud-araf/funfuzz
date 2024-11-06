@@ -1,0 +1,62 @@
+{"properties": [
+  {
+    "name": "application.security.jwt.refresh-token.expiration",
+    "type": "java.lang.String",
+    "description": "A description for 'application.security.jwt.refresh-token.expiration'"
+  },
+  {
+    "name": "application.security.jwt.secret-key",
+    "type": "java.lang.String",
+    "description": "A description for 'application.security.jwt.secret-key'"
+  },
+  {
+    "name": "application.security.jwt.expiration",
+    "type": "java.lang.String",
+    "description": "A description for 'application.security.jwt.expiration'"
+  },
+  {
+    "name": "DATABASE_URL",
+    "type": "java.lang.String",
+    "description": "A description for 'DATABASE_URL'"
+  },
+  {
+    "name": "DATABASE_USER",
+    "type": "java.lang.String",
+    "description": "A description for 'DATABASE_USER'"
+  },
+  {
+    "name": "DATABASE_USER",
+    "type": "java.lang.String",
+    "description": "A description for 'DATABASE_USER'"
+  },
+  {
+    "name": "JWT_EXPIRATION",
+    "type": "java.lang.String",
+    "description": "A description for 'JWT_EXPIRATION'"
+  },
+  {
+    "name": "JWT_REFRESH_EXPIRATION",
+    "type": "java.lang.String",
+    "description": "A description for 'JWT_REFRESH_EXPIRATION'"
+  },
+  {
+    "name": "DATABASE_PASSWORD",
+    "type": "java.lang.String",
+    "description": "A description for 'DATABASE_PASSWORD'"
+  },
+  {
+    "name": "DATABASE_PASSWORD",
+    "type": "java.lang.String",
+    "description": "A description for 'DATABASE_PASSWORD'"
+  },
+  {
+    "name": "JWT_SECRET_KEY",
+    "type": "java.lang.String",
+    "description": "A description for 'JWT_SECRET_KEY'"
+  },
+  {
+    "name": "DATABASE_URL",
+    "type": "java.lang.String",
+    "description": "A description for 'DATABASE_URL'"
+  }
+]}

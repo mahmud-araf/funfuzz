@@ -16,14 +16,14 @@ import lombok.RequiredArgsConstructor;
 @CrossOrigin(origins = "*")
 @RequiredArgsConstructor
 @Tag(name = "Math Quiz", description = "Math Quiz API")
-@RequestMapping("/api/v1/math-quiz")
+@RequestMapping("/api/v1")
 public class MathQueryController {
 
     @Autowired
     private MathQueryService mathQueryService;
 
 
-    @PostMapping("/create")
+    @PostMapping("/math-quiz")
     public ResponseEntity<?> createMathQuery(@RequestBody MathQueryRequest mathQueryRequest) {
         try {
             
@@ -31,6 +31,25 @@ public class MathQueryController {
             return new ResponseEntity<>(AppResponse.builder().type("success").message("Query added successfully").build(),HttpStatus.CREATED);
         } catch (Exception e) {
             return new ResponseEntity<>(AppResponse.builder().type("error").message("This Query Already Exists").build(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @GetMapping("/math-quiz/{type}")
+    public ResponseEntity<?> getMathQueries(@PathVariable String type) {
+        return new ResponseEntity<>(mathQueryService.getMathQueries(type), HttpStatus.OK);
+    }
+
+    @DeleteMapping("/math-quiz/{id}")
+    public ResponseEntity<?> deleteMathQuery(@PathVariable Long id) {
+        try
+        {
+            mathQueryService.deleteMathQuery(id);
+            return new ResponseEntity<>(AppResponse.builder().type("success").message("Query deleted successfully").build(),HttpStatus.OK);
+        }
+        catch(Exception e)
+        {
+            System.out.println(e.getMessage());
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(),HttpStatus.NOT_FOUND);
         }
     }
     

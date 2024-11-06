@@ -13,18 +13,18 @@ import org.springframework.stereotype.Component;
 @Order(1)
 public class BasicLogHandler {
     private final Logger logger = LoggerFactory.getLogger(BasicLogHandler.class);
-    long startTime;
+    private ThreadLocal<Long> startTime = new ThreadLocal<>();
 
     @Before("execution(* com.app.backend.controller..*(..))")
     public void before(JoinPoint joinPoint) {
         logger.info("Starting - " + joinPoint.getSignature());
-        startTime = System.currentTimeMillis();
+        startTime.set(System.currentTimeMillis());
     }
 
     @AfterReturning("execution(* com.app.backend.controller..*(..))")
     public void afterReturn(JoinPoint joinPoint) {
         long endTime = System.currentTimeMillis();
-        long executionTime = endTime - startTime;
+        long executionTime = endTime - startTime.get();
         logger.info(joinPoint.getSignature() + " executed in " + executionTime + " milliseconds.");
     }
 

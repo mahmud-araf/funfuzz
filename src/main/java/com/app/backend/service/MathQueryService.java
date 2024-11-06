@@ -1,29 +1,86 @@
 package com.app.backend.service;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import java.util.stream.Collectors;
+
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.app.backend.dto.request.MathQueryRequest;
+import com.app.backend.dto.response.MathQueryResponse;
 import com.app.backend.model.MathQuery;
 import com.app.backend.repo.MathQueryRepository;
-
 
 @Service
 public class MathQueryService {
 
-    @Autowired 
+    @Autowired
     private MathQueryRepository mathQueryRepository;
 
     @Autowired
     private ModelMapper modelMapper;
 
-
+    @CacheEvict(value = "math-query", allEntries = true)
     public void createMathQuery(MathQueryRequest mathQueryRequest) throws Exception {
         MathQuery mathQuery = modelMapper.map(mathQueryRequest, MathQuery.class);
         mathQueryRepository.save(mathQuery);
     }
-
-
     
+    @Cacheable(value = "math-query", key = "#type")    
+    public List<MathQueryResponse> getMathQueries(String type) {
+        List<MathQuery> mathQueries = new ArrayList<>();
+        if(type.equals("all"))
+        {
+            mathQueries = mathQueryRepository.findAll();
+        }
+        else
+        {
+            mathQueries = mathQueryRepository.findByType(type);
+        }
+
+        Random random = new Random();
+
+        return mathQueries.stream().map(mathQuery -> {
+            String answer = mathQuery.getAnswer();
+            int answerValue = Integer.parseInt(answer);
+            String[] options = new String[4];
+            int correctOptionIndex = random.nextInt(4);
+            ArrayList<Integer> randomValues = new ArrayList<Integer>(4);
+            for (int i = 0; i < 4; i++) {
+                if (i == correctOptionIndex) {
+                    options[i] = String.valueOf(answerValue);
+                } else {
+                    int randomValue;
+                    do {
+                        randomValue = answerValue + random.nextInt(11) - 5; 
+                    } while (randomValue == answerValue || randomValues.contains(randomValue));
+                    options[i] = String.valueOf(randomValue);
+                    randomValues.add(randomValue);
+                }
+            }
+            return new MathQueryResponse(
+                    mathQuery.getId(),
+                    mathQuery.getQuery(),
+                    answer,
+                    mathQuery.getType(),
+                    options);
+        }).collect(Collectors.toList());
+    }
+
+    @Transactional
+    @CacheEvict(value = "math-query", allEntries = true)
+    public void deleteMathQuery(Long id) throws Exception {
+        if (mathQueryRepository.existsById(id)) {
+            mathQueryRepository.deleteById(id);
+        } else {
+            throw new Exception("MathQuery with id " + id + " does not exist.");
+        }
+    }
+
 }
