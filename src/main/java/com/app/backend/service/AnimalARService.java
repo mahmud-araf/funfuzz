@@ -32,7 +32,7 @@ public class AnimalARService {
     private final String ModelExtension = ".glb";
 
     @SuppressWarnings("null")
-    public void createAnimalAR  (String name, MultipartFile file ) throws IllegalStateException, IOException
+    public void createAnimalAR(String name, MultipartFile file ) throws IllegalStateException, IOException
     {
         if(file == null || file.getOriginalFilename() == null || !file.getOriginalFilename().endsWith(ModelExtension)) {
             throw new IllegalStateException("File type should be " + ModelExtension);
