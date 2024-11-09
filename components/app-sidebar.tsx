@@ -1,3 +1,4 @@
+"use client";
 import { LucideHome, LucideLogIn, LucideLogOut } from "lucide-react";
 
 import {

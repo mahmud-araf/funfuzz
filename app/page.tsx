@@ -1,9 +1,9 @@
-import { usePathname, useRouter } from "next/navigation";
+
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import Front from "@/components/front";
 import Footer from "@/components/footer";
-import { ReactNode } from "react";
+
 
 export default function Page() {
   return (

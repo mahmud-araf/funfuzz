@@ -1,5 +1,4 @@
 "use client";
-
 import { AR_Animal, AR_ContextType } from "@/types/AR_Type";
 import { createContext, ReactNode, useState } from "react";
 
