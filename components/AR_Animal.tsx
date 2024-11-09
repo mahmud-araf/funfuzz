@@ -20,7 +20,7 @@ export default function AR_Animal() {
     }
 
     const { ar_animal } = context;
-    const [url,setUrl]  = useState<string>('');
+    const [url, setUrl] = useState<string>('');
 
     const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
@@ -30,7 +30,8 @@ export default function AR_Animal() {
     }, [ar_animal]);
 
     return (
-        <div className="w-full flex-1 justify-center items-center">
+        <div className="w-full flex flex-1 justify-center items-center">
+            <div className="w-[80%] h-[70vh] overflow-visible ">
             {ar_animal.modelURL ? (
                 <model-viewer
                 src={url}
@@ -41,10 +42,11 @@ export default function AR_Animal() {
                 auto-rotate
                 ar-modes="webxr scene-viewer quick-look"
                 style={{ width: '100%', height: '100%' }}
-              ></model-viewer>
+                ></model-viewer>
             ) : (
                 <p className="text-2xl text-red-500 flex items-center justify-center w-full mt-20 pt-10">3D model not available</p>
             )}
+            </div>
         </div>
     );
 

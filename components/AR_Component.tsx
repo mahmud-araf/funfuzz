@@ -1,5 +1,4 @@
 "use client";
-import { AR_ContextProvider } from "@/contexts/AR_Context";
 import AR_AnimalSelection from "./AR_AnimalSelection";
 import AR_Animal from "./AR_Animal";
 
