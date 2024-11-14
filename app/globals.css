@@ -41,8 +41,9 @@ body {
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
-    --p-bg: #dc19a5;
+    --p-bg: #ff69b4;
     --sec-bg: #91436a;
+  
   }
   .dark {
     --background: 222.2 84% 4.9%;

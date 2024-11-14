@@ -44,12 +44,14 @@ export default function NavBar({ signin }: any) {
 
     function CheckAndDirect(url: string) {
         let token = localStorage.getItem("token") ?? "";
-        if (!token) {
-            router.push("/auth/signin")
-        }
-        else {
-            router.push(url)
-        }
+        setTimeout(() => {
+            if (!token) {
+                router.push("/auth/signin");
+            } else {
+                router.push(url);
+            }
+            setIsOpen(false);
+        }, 1000); 
     }
 
     // useEffect(() => {
@@ -104,15 +106,18 @@ export default function NavBar({ signin }: any) {
         localStorage.removeItem("name");
         setIsSignedIn(false);
         router.push("/");
+        setIsOpen(false);
     }
 
 
     return (
         <div className={`${sriracha.className}`}>
             <div className="bg-white flex justify-between items-center  shadow-lg p-2">
-                <img src="/logo.jpeg" alt="logo" className="cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 rounded-full"
+                <img src="/logo.png" alt="logo" className="cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 rounded-full"
                     onClick={() => {
                         router.push('/');
+                        setActiveDiv('');
+                        setIsOpen(false);
                     }
                     }/>
                 <div
@@ -137,7 +142,7 @@ export default function NavBar({ signin }: any) {
                     className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer   ${activeDiv === 'arAnimal' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
                     onClick={() => {
                         handleDivClick('arAnimal');
-                        // CheckAndDirect("/ar_animal");
+                        CheckAndDirect("/ar_animal");
                     }}>
                     <FaPaw className="w-[2rem] h-[2rem] md:w-[3rem] md:h-[3rem] transform duration-500 hover:rotate-[360deg]" />
                     <p className="cursor-pointer text-xl md:text-2xl p-2 ml-4 font-semibold">AR Animals</p>
@@ -152,7 +157,12 @@ export default function NavBar({ signin }: any) {
                     <p className="cursor-pointer text-xl md:text-2xl p-2 ml-4 font-semibold">Story Telling</p>
                 </div>
                 {(signin && !isSignedIn) && (
-                    <Button className={`${open_sans.className} hidden lg:flex bg-[var(--sec-bg)] text-sm md:text-lg m-2 transform hover: scale-110 duration-300`} onClick={() => router.push("/signin")}>
+                    <Button className={`${open_sans.className} hidden lg:flex bg-[var(--sec-bg)] text-sm md:text-lg m-2 transform hover: scale-110 duration-300`} onClick={() => 
+                    {
+                        router.push("/signin");
+                        setIsOpen(false);
+                    }
+                    }>
                         Sign In
                     </Button>
                 )
@@ -179,13 +189,20 @@ export default function NavBar({ signin }: any) {
                 isOpen && (
                     <div className="absolute shadow-xl top-2 left-2 w-full min-h-screen bg-white flex flex-col justify-start space-y-8 items-center z-50">
                         <div className="flex justify-between items-center w-full px-4 cursor-pointer">
-                            <img src="/logo.jpeg" alt="logo" onClick={() => router.push('/')} className="w-[3rem] h-[3rem] rounded-full" />
+                            <img src="/logo.png" alt="logo" onClick={() => {
+                                router.push('/');
+                                setActiveDiv('');
+                                setIsOpen(false);
+                            }} className="w-[3rem] h-[3rem] rounded-full" />
                             <RxCross2 className="w-[2rem] h-[2rem] cursor-pointer" onClick={toggleMenu} />
                         </div>
                         <div className="flex justify-center items-center p-3">
                             {
                                 (signin && !isSignedIn) && (
-                                                <Button className={`${open_sans.className} bg-[var(--sec-bg)] text-sm`}onClick={() => router.push("/signin")}>
+                                                <Button className={`${open_sans.className} bg-[var(--sec-bg)] text-sm`}onClick={() => {
+                                                    router.push("/signin");
+                                                    setIsOpen(false);
+                                                }}>
                                         Sign In
                                     </Button>
                                 )
@@ -222,7 +239,7 @@ export default function NavBar({ signin }: any) {
                             className={`p-3 inline-flex justify-center items-center cursor-pointer ${activeDiv === 'arAnimal' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
                             onClick={() => {
                                 handleDivClick('arAnimal');
-                                // CheckAndDirect("/ar_animal");
+                                CheckAndDirect("/ar_animal");
                             }}>
                             <FaPaw className="w-[3rem] h-[3rem]" />
                             <p className="cursor-pointer text-xl ml-3 p-2  font-semibold">AR Animals</p>

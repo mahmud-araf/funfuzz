@@ -25,13 +25,12 @@ export default function AR_Animal() {
     const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
     useEffect(() => {
-        console.log(`Model URL: ${ENDPOINT}/${ar_animal.modelURL}`);
         setUrl(`${ENDPOINT}/${ar_animal.modelURL}`);
     }, [ar_animal]);
 
     return (
         <div className="w-full flex flex-1 justify-center items-center">
-            <div className="w-[80%] h-[70vh] overflow-visible ">
+            <div className="w-full h-[70vh] overflow-visible ">
             {ar_animal.modelURL ? (
                 <model-viewer
                 src={url}
@@ -44,7 +43,7 @@ export default function AR_Animal() {
                 style={{ width: '100%', height: '100%' }}
                 ></model-viewer>
             ) : (
-                <p className="text-2xl text-red-500 flex items-center justify-center w-full mt-20 pt-10">3D model not available</p>
+                <p className="text-2xl text-red-500 flex items-center justify-center w-full mt-20 pt-10">No Animal Selected</p>
             )}
             </div>
         </div>
