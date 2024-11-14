@@ -16,7 +16,7 @@ import {
     PopoverContent,
     PopoverTrigger,
   } from "@/components/ui/popover"
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -56,7 +56,7 @@ export default function AR_AnimalSelection() {
               variant="outline"
               role="combobox"
               aria-expanded={open}
-              className="w-[200px] justify-between"
+              className="w-[300px] justify-between text-2xl font-bold p-6 shadow-lg"
             >
               {value
                 ? ar_animals.find((animal) => animal.name === value)?.name
@@ -66,7 +66,7 @@ export default function AR_AnimalSelection() {
           </PopoverTrigger>
           <PopoverContent className="w-[200px] p-0">
             <Command>
-              <CommandInput placeholder="Search animal..." className="h-9" />
+              <CommandInput placeholder="Search animal..." className="h-15 tex-xl" />
               <CommandList>
                 <CommandEmpty>No Animal Found.</CommandEmpty>
                 <CommandGroup>
@@ -74,6 +74,7 @@ export default function AR_AnimalSelection() {
                     <CommandItem
                       key={animal.id}
                       value={animal.name}
+                      className="text-2xl p-4"
                       onSelect={(currentValue) => {
                         setValue(currentValue === value ? "" : currentValue)
                         setAR_Animal(currentValue === value ? { id: 0, name: "", modelURL: "" } : animal)
@@ -83,7 +84,7 @@ export default function AR_AnimalSelection() {
                       {animal.name}
                       <Check
                         className={cn(
-                          "ml-auto",
+                          "ml-auto text-2xl",
                           value === animal.name ? "opacity-100" : "opacity-0"
                         )}
                       />

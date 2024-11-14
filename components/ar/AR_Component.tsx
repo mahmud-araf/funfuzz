@@ -1,0 +1,20 @@
+"use client";
+import AR_AnimalSelection from "./AR_AnimalSelection";
+import AR_Animal from "./AR_Animal";
+import AR_AnimalDetails from "./AR_AnimalDetails";
+
+export default function AR_Component() {
+
+    return (
+        <div className="w-full min-h-screen m-4 flex flex-col justify-start items-center">
+            <AR_AnimalSelection />
+            <div className="w-full flex flex-col-reverse md:flex-row justify-between items-center gap-4">
+                <div className="md:w-[40%] h-full flex justify-center items-center">
+                    <AR_AnimalDetails />
+                </div>
+                <AR_Animal />
+            </div>
+
+        </div>
+    )
+};
