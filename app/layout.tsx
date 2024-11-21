@@ -4,6 +4,7 @@ import { AR_ContextProvider } from "@/contexts/AR_Context";
 import { open_sans } from "@/lib/font";
 import { Div_ContextProvider } from "@/contexts/Div_Context";
 import NavBar from "@/components/NavBar";
+import Footer from "@/components/Footer";
 
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function RootLayout({
       <Div_ContextProvider>
         <NavBar signin={true}/>
         {children}
+        <Footer/>
       </Div_ContextProvider>
       </AR_ContextProvider>
       </body>
