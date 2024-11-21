@@ -3,7 +3,7 @@
 import AR_Context from "@/contexts/AR_Context";
 import { generateAnimalDetails } from "@/lib/gemini";
 import type { AR_AnimalDetails } from "@/types/AR_Type";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState, Fragment } from "react";
 
 export default function AR_AnimalDetails() {
 
@@ -28,47 +28,44 @@ export default function AR_AnimalDetails() {
     }, [ar_animal]);
 
     return (
-        <div className="w-full flex flex-col items-center justify-start gap-3">
-
-            {ar_animal.id!==0 && animalDetails!==null && (
+        <div className="flex flex-col items-center justify-start gap-3">
+            {ar_animal.id !== 0 && animalDetails !== null && (
                 <>
-                    <h1 className="text-2xl text-[var(--sec-bg)] font-bold">{ar_animal.name}</h1>
-                    <table className="w-full table-auto border-collapse border-white shadow-lg rounded-xl bg-[#f7dfe1]">
+                    <table className="w-full table-auto border-rounded-xl bg-[var(--table)] shadow-none rounded-xl">
                         <tbody>
                             <tr>
-                                <td className="font-bold border px-4 py-2">Scientific Name</td>
-                                <td className="border px-4 py-2">{animalDetails?.scientific_name}</td>
+                                <td className="font-bold border-4 border-white px-4 py-2 shadow-lg">Scientific Name</td>
+                                <td className="border-4 border-white px-4 py-2 shadow-lg">{animalDetails?.scientific_name}</td>
                             </tr>
                             <tr>
-                                <td className="font-bold border px-4 py-2">Size</td>
-                                <td className="border px-4 py-2">{animalDetails?.size}</td>
+                                <td className="font-bold border-4 border-white px-4 py-2 shadow-lg">Size</td>
+                                <td className="border-4 border-white px-4 py-2 shadow-lg">{animalDetails?.size}</td>
                             </tr>
                             <tr>
-                                <td className="font-bold border px-4 py-2">Weight</td>
-                                <td className="border px-4 py-2">{animalDetails?.weight}</td>
+                                <td className="font-bold border-4 border-white px-4 py-2 shadow-lg">Weight</td>
+                                <td className="border-4 border-white px-4 py-2 shadow-lg">{animalDetails?.weight}</td>
                             </tr>
                             <tr>
-                                <td className="font-bold border px-4 py-2">Lifespan</td>
-                                <td className="border px-4 py-2">{animalDetails?.lifespan}</td>
+                                <td className="font-bold border-4 border-white px-4 py-2 shadow-lg">Lifespan</td>
+                                <td className="border-4 border-white px-4 py-2 shadow-lg">{animalDetails?.lifespan}</td>
                             </tr>
                             <tr>
-                                <td className="font-bold border px-4 py-2">Habitat</td>
-                                <td className="border px-4 py-2">{animalDetails?.habitat}</td>
+                                <td className="font-bold border-4 border-white px-4 py-2 shadow-lg">Habitat</td>
+                                <td className="border-4 border-white px-4 py-2 shadow-lg">{animalDetails?.habitat}</td>
                             </tr>
                             <tr>
-                                <td className="font-bold border px-4 py-2">Diet</td>
-                                <td className="border px-4 py-2">{animalDetails?.diet}</td>
+                                <td className="font-bold border-4 border-white px-4 py-2 shadow-lg">Diet</td>
+                                <td className="border-4 border-white px-4 py-2 shadow-lg">{animalDetails?.diet}</td>
                             </tr>
                             <tr>
-                                <td className="font-bold border px-4 py-2">Unique Features</td>
-                                <td className="border px-4 py-2">{animalDetails?.unique_features}</td>
+                                <td className="font-bold border-4 border-white px-4 py-2 shadow-lg">Unique Features</td>
+                                <td className="border-4 border-white px-4 py-2 shadow-lg">{animalDetails?.unique_features}</td>
                             </tr>
                         </tbody>
                     </table>
                 </>
-            ) 
-            }
+            )}
         </div>
-    )
+    );
 
 };

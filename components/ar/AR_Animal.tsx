@@ -19,7 +19,7 @@ export default function AR_Animal() {
         throw new Error("AR_Context must be used within an AR_ContextProvider");
     }
 
-    const { ar_animal } = context;
+    const { ar_animal } = context; 
     const [url, setUrl] = useState<string>('');
 
     const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;

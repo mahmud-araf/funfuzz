@@ -112,7 +112,7 @@ export default function NavBar({ signin }: any) {
 
     return (
         <div className={`${sriracha.className}`}>
-            <div className="bg-white flex justify-between items-center  shadow-lg p-2">
+            <div className="bg-white w-full flex justify-between items-center  shadow-lg p-2 overflow-x-hidden">
                 <img src="/logo.png" alt="logo" className="cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 rounded-full"
                     onClick={() => {
                         router.push('/');
@@ -187,8 +187,8 @@ export default function NavBar({ signin }: any) {
             </div>
             {
                 isOpen && (
-                    <div className="absolute shadow-xl top-2 left-2 w-full min-h-screen bg-white flex flex-col justify-start space-y-8 items-center z-50">
-                        <div className="flex justify-between items-center w-full px-4 cursor-pointer">
+                    <div className="fixed shadow-xl top-0 left-0 w-full min-h-screen bg-white flex flex-col justify-start gap-8 items-center z-50 overflow-hidden">
+                        <div className="flex justify-between items-center w-full px-4 py-3 cursor-pointer">
                             <img src="/logo.png" alt="logo" onClick={() => {
                                 router.push('/');
                                 setActiveDiv('');
@@ -196,7 +196,7 @@ export default function NavBar({ signin }: any) {
                             }} className="w-[3rem] h-[3rem] rounded-full" />
                             <RxCross2 className="w-[2rem] h-[2rem] cursor-pointer" onClick={toggleMenu} />
                         </div>
-                        <div className="flex justify-center items-center p-3">
+                        <div className="flex justify-center items-center p-2">
                             {
                                 (signin && !isSignedIn) && (
                                                 <Button className={`${open_sans.className} bg-[var(--sec-bg)] text-sm`}onClick={() => {
@@ -218,40 +218,40 @@ export default function NavBar({ signin }: any) {
                             )
                         }
                         <div
-                            className={`p-3 inline-flex justify-center items-center cursor-pointer ${activeDiv === 'mathPractice' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
+                            className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === 'mathPractice' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
                             onClick={() => {
                                 handleDivClick('mathPractice');
                                 // CheckAndDirect("/math_practice");
                             }}>
-                            <BiMath className="w-[3rem] h-[3rem]" />
-                            <p className="cursor-pointer text-xl ml-3 p-2 font-semibold">Practice Math</p>
+                            <BiMath className="w-[2rem] h-[2rem]" />
+                            <p className="cursor-pointer text-md ml-3 p-2 font-semibold">Practice Math</p>
                         </div>
                         <div
-                            className={`p-3 inline-flex justify-center items-center cursor-pointer ${activeDiv === 'wordPractice' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
+                            className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === 'wordPractice' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
                             onClick={() => {
                                 handleDivClick('wordPractice');
                                 // CheckAndDirect("/word_practice");
                             }}>
-                            <LuWholeWord className="w-[3rem] h-[3rem]" />
-                            <p className="cursor-pointer text-xl ml-3 p-2 font-semibold">Practice Word</p>
+                            <LuWholeWord className="w-[2rem] h-[2rem]" />
+                            <p className="cursor-pointer text-md ml-3 p-2 font-semibold">Practice Word</p>
                         </div>
                         <div
-                            className={`p-3 inline-flex justify-center items-center cursor-pointer ${activeDiv === 'arAnimal' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
+                            className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === 'arAnimal' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
                             onClick={() => {
                                 handleDivClick('arAnimal');
                                 CheckAndDirect("/ar_animal");
                             }}>
-                            <FaPaw className="w-[3rem] h-[3rem]" />
-                            <p className="cursor-pointer text-xl ml-3 p-2  font-semibold">AR Animals</p>
+                            <FaPaw className="w-[2rem] h-[2rem]" />
+                            <p className="cursor-pointer text-md ml-3 p-2  font-semibold">AR Animals</p>
                         </div>
                         <div
-                            className={`p-3 inline-flex justify-center items-center cursor-pointer ${activeDiv === 'storyTelling' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
+                            className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === 'storyTelling' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
                             onClick={() => {
                                 handleDivClick('storyTelling');
                                 // CheckAndDirect("/story_telling");
                             }}>
-                            <FaBookOpen className="w-[3rem] h-[3rem]" />
-                            <p className="cursor-pointer text-xl ml-3 p-2  font-semibold">Story Telling</p>
+                            <FaBookOpen className="w-[2rem] h-[2rem]" />
+                            <p className="cursor-pointer text-md ml-3 p-2  font-semibold">Story Telling</p>
                         </div>
                     </div>
                 )
