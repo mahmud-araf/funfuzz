@@ -1,16 +1,20 @@
 package com.app.backend.service;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.app.backend.dto.response.UserResponse;
 import com.app.backend.model.User;
 import com.app.backend.repo.UserRepository;
+import com.app.backend.util.FileSystemUtil;
 
 import lombok.RequiredArgsConstructor;
 
@@ -23,6 +27,12 @@ public class UserService {
 
     @Autowired
     private ModelMapper modelMapper;
+
+    @Autowired
+    private FileSystemUtil fileSystemUtil;
+
+    private final String ProfilePicDIR = "profile_pics";
+    private final String[] ProfilePicExtension = {".jpg", ".jpeg", ".png"};
 
     @Cacheable("user-all")
     public List<UserResponse> getAllUsers() 
@@ -38,5 +48,39 @@ public class UserService {
 
         return userResponses;
     }
+
+    @SuppressWarnings("null")
+    public void setProfilePic(Long id, MultipartFile file) throws NoSuchElementException, IOException, IllegalStateException{
+
+        User user = userRepository.findById(id).orElseThrow(() -> new NoSuchElementException("User with id " + id + " does not exist"));
+
+        if(file!=null)
+        {
+            if(!file.getOriginalFilename().endsWith(ProfilePicExtension[0]) && !file.getOriginalFilename().endsWith(ProfilePicExtension[1]) && !file.getOriginalFilename().endsWith(ProfilePicExtension[2])) {
+                throw new IllegalStateException("File type should be " + ProfilePicExtension[0] + " or " + ProfilePicExtension[1] + " or " + ProfilePicExtension[2]);
+            }
+    
+            String fileName = user.getId().toString()+"_dp";
+    
+            if(file.getOriginalFilename().endsWith(ProfilePicExtension[0])) {
+                fileName += ProfilePicExtension[0];
+            } else if(file.getOriginalFilename().endsWith(ProfilePicExtension[1])) {
+                fileName += ProfilePicExtension[1];
+            } else {
+                fileName += ProfilePicExtension[2];
+            }
+
+            if(user.getDpURL() != null) {
+                fileSystemUtil.delete(user.getDpURL());
+            }
+    
+            fileSystemUtil.store(ProfilePicDIR, file, fileName);
+            String url = ProfilePicDIR + "/" + fileName;
+            user.setDpURL(url);
+        }
+        userRepository.save(user);
+    
+    }
+        
 
 }

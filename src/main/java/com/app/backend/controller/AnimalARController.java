@@ -22,11 +22,9 @@ import org.springframework.web.multipart.MultipartFile;
 import com.app.backend.dto.response.AppResponse;
 import com.app.backend.service.AnimalARService;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
 
 @RestController
 @CrossOrigin(origins = "*")
-@RequiredArgsConstructor
 @Tag(name = "Animal AR", description = "Animal AR API")
 @RequestMapping("/api/v1")
 public class AnimalARController {

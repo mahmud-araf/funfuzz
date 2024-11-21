@@ -10,11 +10,9 @@ import com.app.backend.dto.response.AppResponse;
 import com.app.backend.service.MathQueryService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
 
 @RestController
 @CrossOrigin(origins = "*")
-@RequiredArgsConstructor
 @Tag(name = "Math Quiz", description = "Math Quiz API")
 @RequestMapping("/api/v1")
 public class MathQueryController {

@@ -7,12 +7,16 @@ import com.app.backend.dto.response.SignUpResponse;
 import com.app.backend.model.Role;
 import com.app.backend.model.User;
 import com.app.backend.repo.UserRepository;
+
+
+
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
 
 @Service
 public class AuthService {
@@ -32,6 +36,8 @@ public class AuthService {
     @Autowired
     private AuthenticationProvider authenticationProvider;
 
+    
+
 
     public SignInResponse signIn(SignInRequest signInRequest) throws Exception {
 
@@ -49,14 +55,13 @@ public class AuthService {
                 build();
     }
 
-    public SignUpResponse signUp(SignUpRequest signUpRequest) {
+    public SignUpResponse signUp(SignUpRequest signUpRequest) throws Exception {
 
         User user = modelMapper.map(signUpRequest, User.class);
         user.setPassword(passwordEncoder.encode(signUpRequest.getPassword()));
         user.setRole(Role.ROLE_USER);
         user.setAccountVerified(true);
         user.setBanned(false);
-
         userRepository.save(user);
 
         return SignUpResponse.builder().

@@ -8,15 +8,17 @@ import com.app.backend.dto.response.SignInResponse;
 import com.app.backend.dto.response.TokenResponse;
 import com.app.backend.service.AuthService;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import lombok.RequiredArgsConstructor;
+
+
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @CrossOrigin(origins = "*")
-@RequiredArgsConstructor
 @Tag(name = "Authentication", description = "Authentication API")
 @RequestMapping("/api/v1/auth")
 public class AuthController {
@@ -25,7 +27,7 @@ public class AuthController {
     @Autowired
     private AuthService authService;
 
-
+   
     @PostMapping("/token")
     public ResponseEntity<?> getToken(@RequestParam String username, @RequestParam String password) {
         try {
@@ -51,7 +53,9 @@ public class AuthController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<?> registerUser(@RequestBody SignUpRequest signUpRequest) {
+    public ResponseEntity<?> registerUser(
+        @RequestBody SignUpRequest signUpRequest
+        ) {
 
         if (authService.checkUserExists(signUpRequest.getEmail())) {
             return new ResponseEntity<>(AppResponse.builder().type("error").message("User already exists").build(), HttpStatus.BAD_REQUEST);
@@ -60,7 +64,8 @@ public class AuthController {
         try {
             return ResponseEntity.ok(authService.signUp(signUpRequest));
         } catch (Exception e) {
-            return new ResponseEntity<>(AppResponse.builder().type("error").message("Enable to create User").build(), HttpStatus.BAD_REQUEST);
+            return new ResponseEntity<>(AppResponse.builder().type("error").message("Sign up failed.").build(),
+                    HttpStatus.BAD_REQUEST);
         }
 
     }

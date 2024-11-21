@@ -36,8 +36,7 @@ public class User implements UserDetails {
 
     private boolean isBanned;
 
-    @Lob
-    private byte[] dp;
+    private String dpURL;
 
 
     @Enumerated(EnumType.STRING)

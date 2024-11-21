@@ -6,6 +6,7 @@ target/
 
 ### Static ###
 ar_models/
+profile_pics/
 
 ### STS ###
 .apt_generated

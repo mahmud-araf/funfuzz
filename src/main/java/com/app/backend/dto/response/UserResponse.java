@@ -16,5 +16,5 @@ public class UserResponse {
     private String role;
     private String phone;
     private String address;
-    private byte[] dp;
+    private String dpURL;
 }
