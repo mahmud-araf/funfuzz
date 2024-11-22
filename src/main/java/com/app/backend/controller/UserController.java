@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.app.backend.dto.response.AppResponse;
+import com.app.backend.dto.response.UserResponse;
 import com.app.backend.service.UserService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -59,5 +60,16 @@ public class UserController {
                     HttpStatus.BAD_REQUEST);
         }
     }
+  
+    @GetMapping("/me")
+    public ResponseEntity<?> getMe() {
+        UserResponse userResponse = userService.getCurrentUser();
 
+        if(userResponse == null)
+        {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message("User not Authorized").build(), HttpStatus.UNAUTHORIZED);
+        }
+
+        return new ResponseEntity<>(userResponse, HttpStatus.OK);
+    }
 }
