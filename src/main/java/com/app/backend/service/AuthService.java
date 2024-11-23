@@ -3,7 +3,6 @@ package com.app.backend.service;
 import com.app.backend.dto.request.SignInRequest;
 import com.app.backend.dto.request.SignUpRequest;
 import com.app.backend.dto.response.SignInResponse;
-import com.app.backend.dto.response.SignUpResponse;
 import com.app.backend.model.Role;
 import com.app.backend.model.User;
 import com.app.backend.repo.UserRepository;
