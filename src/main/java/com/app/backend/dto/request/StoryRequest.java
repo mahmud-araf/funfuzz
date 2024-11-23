@@ -1,4 +1,4 @@
-package com.app.backend.dto.response;
+package com.app.backend.dto.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -7,10 +7,9 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class StoryTellingResponse {
-    private Long id;
+public class StoryRequest {
     private String title;
     private String content;
-    private String pdf_url;
-    private String video_url;
+    private String pdfURL;
+    private String videoURL;
 }

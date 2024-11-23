@@ -1,5 +1,7 @@
 package com.app.backend.controller;
 
+import java.util.NoSuchElementException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,19 +32,19 @@ public class StoryTellingController {
         }
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<?> getStory(@PathVariable Long id) {
-        try {
-            return new ResponseEntity<>(storyTellingService.getStory(id), HttpStatus.OK);
-        } catch (NoSuchElementException e) {
-            return new ResponseEntity<>(AppResponse.builder().type("error").message("Story not found").build(), HttpStatus.NOT_FOUND);
-        }
-    }
+    // @GetMapping("/{id}")
+    // public ResponseEntity<?> getStory(@PathVariable Long id) {
+    //     try {
+    //         return new ResponseEntity<>(storyTellingService.getStory(id), HttpStatus.OK);
+    //     } catch (NoSuchElementException e) {
+    //         return new ResponseEntity<>(AppResponse.builder().type("error").message("Story not found").build(), HttpStatus.NOT_FOUND);
+    //     }
+    // }
 
-    @GetMapping("/all")
-    public ResponseEntity<?> getAllStories() {
-        return ResponseEntity.ok(storyTellingService.getAllStories());
-    }
+    // @GetMapping("/all")
+    // public ResponseEntity<?> getAllStories() {
+    //     return ResponseEntity.ok(storyTellingService.getAllStories());
+    // }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<?> deleteStory(@PathVariable Long id) {
