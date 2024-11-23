@@ -42,9 +42,8 @@ export default function SignIn() {
 
         console.log(data);
 
-        if (data?.email) {
+        if (data?.token) {
             localStorage.setItem("token", "Bearer" + " " + data.token);
-            // localStorage.setItem("id", data.id);
             localStorage.setItem("email", data.email);
             router.push("/");
         } else {
