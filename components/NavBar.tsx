@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { useContext, useEffect, useState } from "react";
 import { BiMath } from "react-icons/bi";
 import { LuWholeWord } from "react-icons/lu";
@@ -8,24 +8,30 @@ import { Button } from "./ui/button";
 import { GiHamburgerMenu } from 'react-icons/gi';
 import { RxCross2 } from "react-icons/rx";
 import { usePathname, useRouter } from "next/navigation";
-import Image from "next/image";
 import Div_Context from "@/contexts/Div_Context";
 import { open_sans, sriracha } from "@/lib/font";
+import SignIn_Context from "@/contexts/SignIn_Context";
 
-export default function NavBar({ signin }: any) {
+export default function NavBar() {
     const router = useRouter();
     const pathName = usePathname();
     const path = pathName.split("/").pop();
 
     const div_context = useContext(Div_Context);
 
+    const signin_context = useContext(SignIn_Context);
+
     if (!div_context) {
         throw new Error("Div_Context must be used within a Div_ContextProvider");
     }
 
-    const { div, setDiv } = div_context;
+    if (!signin_context) {
+        throw new Error("SignIn_Context must be used within a SignIn_ContextProvider");
+    }
 
+    const { signin } = signin_context;  
 
+    const { div } = div_context;
 
     const [isOpen, setIsOpen] = useState(false);
     const [activeDiv, setActiveDiv] = useState<string | null>(div);
@@ -173,7 +179,7 @@ export default function NavBar({ signin }: any) {
                     isSignedIn &&
                     (
                         <div className="hidden lg:flex justify-center items-center mx-2 cursor-pointer">
-                            <img src={img ? img : '/default_profile.png'} alt='profile pic' className={`${path == "profile" && "hidden"} w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full mx-3 transform duration-500 hover:rotate-[360deg]`} onClick={() => {
+                            <img src={img ? img : '/default_profile.png'} alt='profile pic' className={`${path == "profile" && "hidden"} w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full mx-3`} onClick={() => {
                                 // CheckAndDirect("/profile")
                             }
                             }
@@ -262,6 +268,5 @@ export default function NavBar({ signin }: any) {
                 )
             }
         </div>
-
     );
 }

@@ -1,6 +1,6 @@
+
 import { AR_Animal, AR_AnimalDetails } from "@/types/AR_Type";
 import { GoogleGenerativeAI } from "@google/generative-ai";
-import { json } from "stream/consumers";
 
 
 const API_KEY = process.env.NEXT_PUBLIC_GEMINI_API_KEY || "";

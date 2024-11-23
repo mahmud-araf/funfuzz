@@ -1,15 +1,24 @@
 "use client";
 
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/components/ui/use-toast";
 import { Toaster } from "@/components/ui/toaster";
+import SignIn_Context from "@/contexts/SignIn_Context";
 
 export default function SignIn() {
     const router = useRouter();
 
     const { toast } = useToast();
+
+    const signin_context = useContext(SignIn_Context);
+
+    if (!signin_context) {
+        throw new Error("SignIn_Context must be used within a SignIn_ContextProvider");
+    }
+
+    const {setSignIn} = signin_context;
 
     const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
@@ -45,6 +54,10 @@ export default function SignIn() {
             });
         }
     }
+
+    useEffect(() => {   
+        setSignIn(false);
+    }, []); 
 
     return (
         <>

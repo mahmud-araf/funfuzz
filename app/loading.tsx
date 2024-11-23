@@ -1,7 +1,4 @@
-"use client";
-import dynamic from "next/dynamic";
-
-const LoadingComponent = dynamic(() => import("@/components/LoadingComponent"), { ssr: false });
+import LoadingComponent from "@/components/LoadingComponent"
 
 export default function Loading() {
 

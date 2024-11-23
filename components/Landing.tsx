@@ -1,11 +1,28 @@
-
 "use client";
 
-import Lottie from 'lottie-react';
 import animation from '@/lottie/baby_welcoming.json';
 import { sriracha, open_sans } from '@/lib/font';
+import dynamic from 'next/dynamic';
+import { useContext, useEffect } from 'react';
+import SignIn_Context from '@/contexts/SignIn_Context';
+
+const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 export default function Landing() {
+
+    const signin_context = useContext(SignIn_Context);  
+
+    if(!signin_context)
+    {
+      throw new Error("SignIn_Context must be inside a Provider"); 
+    }
+
+    const { setSignIn } = signin_context;
+
+    useEffect(() => {
+      setSignIn(true);
+    }, []);
+
     return (
         <div className="bg-white w-full min-h-screen flex flex-col-reverse gap-6 md:flex-row justify-end md:justify-center items-center my-1 flex-grow">
           <div className="w-full  md:w-[50%] flex flex-col items-center justify-center">

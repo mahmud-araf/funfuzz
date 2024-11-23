@@ -1,4 +1,4 @@
-
+"use client";
 const ENDPOINT  = process.env.NEXT_PUBLIC_ENDPOINT;
 
 const useAR = () => {
