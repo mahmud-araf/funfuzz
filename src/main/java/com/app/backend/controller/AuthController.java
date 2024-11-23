@@ -62,7 +62,9 @@ public class AuthController {
         }
 
         try {
-            return ResponseEntity.ok(authService.signUp(signUpRequest));
+            authService.signUp(signUpRequest);
+            return new ResponseEntity<>(AppResponse.builder().type("success").message("Sign up Successful").build(),
+            HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(AppResponse.builder().type("error").message("Sign up failed.").build(),
                     HttpStatus.BAD_REQUEST);

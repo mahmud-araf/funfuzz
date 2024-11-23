@@ -55,7 +55,7 @@ public class AuthService {
                 build();
     }
 
-    public SignUpResponse signUp(SignUpRequest signUpRequest) throws Exception {
+    public void signUp(SignUpRequest signUpRequest) throws Exception {
 
         User user = modelMapper.map(signUpRequest, User.class);
         user.setPassword(passwordEncoder.encode(signUpRequest.getPassword()));
@@ -63,12 +63,6 @@ public class AuthService {
         user.setAccountVerified(true);
         user.setBanned(false);
         userRepository.save(user);
-
-        return SignUpResponse.builder().
-                id(user.getId()).
-                email(user.getEmail()).
-                name(user.getName()).
-                role(user.getRole()).build();
     }
 
     public boolean checkBan(String email) {
