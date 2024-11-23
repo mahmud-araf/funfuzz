@@ -34,15 +34,14 @@ export default function SignIn() {
         console.log(data);
 
         if (data?.email) {
-            localStorage.setItem("token", "Bearer" + " " + data.access_token);
+            localStorage.setItem("token", "Bearer" + " " + data.token);
             // localStorage.setItem("id", data.id);
-            localStorage.setItem("name", data.name);
             localStorage.setItem("email", data.email);
             router.push("/");
         } else {
             toast({
                 title: "ERROR occured while logging in",
-                description: data?.detail ?? "Some Error Occured",
+                description: data?.message ?? "Some Error Occured",
             });
         }
     }

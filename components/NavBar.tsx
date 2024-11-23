@@ -51,59 +51,58 @@ export default function NavBar({ signin }: any) {
                 router.push(url);
             }
             setIsOpen(false);
-        }, 1000); 
+        }, 1000);
     }
 
-    // useEffect(() => {
+    useEffect(() => {
 
-    //     async function profileHandler() {
-    //         try {
-    //             let token = localStorage.getItem("token") ?? "";
+        async function profileHandler() {
+            try {
+                let token = localStorage.getItem("token") ?? "";
 
-    //             if (token) {
-    //                 setIsSignedIn(true);
+                if (token) {
+                    setIsSignedIn(true);
 
-    //                 const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
+                    const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
-    //                 const response = await fetch(`${ENDPOINT}/user/me`, {
-    //                     method: 'GET',
-    //                     headers: {
-    //                         'Authorization': token,
-    //                         'Content-Type': 'application/json'
-    //                     }
-    //                 });
+                    const response = await fetch(`${ENDPOINT}/user/me`, {
+                        method: 'GET',
+                        headers: {
+                            'Authorization': token,
+                            'Content-Type': 'application/json'
+                        }
+                    });
 
-    //                 const data = await response.json();
+                    const data = await response.json();
 
-    //                 if (data?.id) {
-    //                     setIsSignedIn(true)
-    //                     setImg(data.img_data);
-    //                     setName(data.name);
-    //                 }
-    //                 else {
-    //                     setIsSignedIn(false)
-    //                 }
+                    if (data?.id) {
+                        setIsSignedIn(true)
+                        setImg(ENDPOINT + '/' + data.dpURL);
+                        console.log(img);
+                        setName(data.name);
+                    }
+                    else {
+                        setIsSignedIn(false)
+                    }
 
 
-    //             }
-    //             else {
-    //                 setIsSignedIn(false);
-    //             }
-    //         }
-    //         catch (e) {
-    //             console.error(e);
-    //         }
-    //     }
+                }
+                else {
+                    setIsSignedIn(false);
+                }
+            }
+            catch (e) {
+                console.error(e);
+            }
+        }
 
-    //     profileHandler();
+        profileHandler();
 
-    // }, [])
+    }, [])
 
     function logoutHandler() {
         localStorage.removeItem("token");
-        localStorage.removeItem("id");
         localStorage.removeItem("email");
-        localStorage.removeItem("name");
         setIsSignedIn(false);
         router.push("/");
         setIsOpen(false);
@@ -113,13 +112,16 @@ export default function NavBar({ signin }: any) {
     return (
         <div className={`${sriracha.className}`}>
             <div className="bg-white w-full flex justify-between items-center  shadow-lg p-2 overflow-x-hidden">
-                <img src="/logo.png" alt="logo" className="cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 rounded-full"
+                <img
+                    src="/logo.png"
+                    alt="logo"
+                    className="cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 border-2 border-[var(--sec-bg)] rounded-full transform hover:rotate-[360deg] duration-500"
                     onClick={() => {
                         router.push('/');
                         setActiveDiv('');
                         setIsOpen(false);
-                    }
-                    }/>
+                    }}
+                />
                 <div
                     className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer ${activeDiv === 'mathPractice' ? 'text-[var(--sec-bg)] transform rotate-[360deg] duration-500' : 'text-slate-500'}`}
                     onClick={() => {
@@ -157,8 +159,7 @@ export default function NavBar({ signin }: any) {
                     <p className="cursor-pointer text-xl md:text-2xl p-2 ml-4 font-semibold">Story Telling</p>
                 </div>
                 {(signin && !isSignedIn) && (
-                    <Button className={`${open_sans.className} hidden lg:flex bg-[var(--sec-bg)] text-sm md:text-lg m-2 transform hover: scale-110 duration-300`} onClick={() => 
-                    {
+                    <Button className={`${open_sans.className} hidden lg:flex bg-[var(--sec-bg)] text-sm md:text-lg m-2 transform hover: scale-110 duration-300`} onClick={() => {
                         router.push("/signin");
                         setIsOpen(false);
                     }
@@ -166,14 +167,15 @@ export default function NavBar({ signin }: any) {
                         Sign In
                     </Button>
                 )
-                    
+
                 }
                 {
                     isSignedIn &&
                     (
                         <div className="hidden lg:flex justify-center items-center mx-2 cursor-pointer">
-                            <img src={img ? img : '/default_profile.png'} alt='profile pic' className={`${path == "profile" && "hidden"} w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] rounded-full mx-3`} onClick={() =>
-                                CheckAndDirect("/profile")
+                            <img src={img ? img : '/default_profile.png'} alt='profile pic' className={`${path == "profile" && "hidden"} w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full mx-3 transform duration-500 hover:rotate-[360deg]`} onClick={() => {
+                                // CheckAndDirect("/profile")
+                            }
                             }
                             />
                             <Button className={`${open_sans.className} bg-red-800 text-sm md:text-lg m-2 transform hover: scale-110 duration-300`} onClick={logoutHandler}>Log Out</Button>
@@ -193,16 +195,16 @@ export default function NavBar({ signin }: any) {
                                 router.push('/');
                                 setActiveDiv('');
                                 setIsOpen(false);
-                            }} className="w-[3rem] h-[3rem] rounded-full" />
+                            }} className="w-[3rem] h-[3rem] rounded-full border-2 border-[var(--sec-bg)]" />
                             <RxCross2 className="w-[2rem] h-[2rem] cursor-pointer" onClick={toggleMenu} />
                         </div>
                         <div className="flex justify-center items-center p-2">
                             {
                                 (signin && !isSignedIn) && (
-                                                <Button className={`${open_sans.className} bg-[var(--sec-bg)] text-sm`}onClick={() => {
-                                                    router.push("/signin");
-                                                    setIsOpen(false);
-                                                }}>
+                                    <Button className={`${open_sans.className} bg-[var(--sec-bg)] text-sm`} onClick={() => {
+                                        router.push("/signin");
+                                        setIsOpen(false);
+                                    }}>
                                         Sign In
                                     </Button>
                                 )
@@ -211,7 +213,10 @@ export default function NavBar({ signin }: any) {
                         {
                             isSignedIn && (
                                 <div className="flex flex-col justify-center items-center mx-4 cursor-pointer">
-                                    <img src={img ? img : 'default_profile.png'} alt="profile pic" className={`${path === "profile" && "hidden"} w-[4rem] h-[4rem] rounded-full my-2`} onClick={() => CheckAndDirect("/profile")} />
+                                    <img src={img ? img : 'default_profile.png'} alt="profile pic" className={`${path === "profile" && "hidden"} w-[4rem] h-[4rem] border-2 border-[var(--sec-bg)] rounded-full my-2`} onClick={() => {
+                                        // CheckAndDirect("/profile")
+                                    }
+                                    } />
                                     <p className={`${path === "profile" && "hidden"} text-md text-[var(--sec-bg)] font-semibold my-2`}>{name}</p>
                                     <Button className="bg-red-800 text-sm md:text-lg" onClick={logoutHandler}>Log Out</Button>
                                 </div>
