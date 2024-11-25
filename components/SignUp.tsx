@@ -3,19 +3,18 @@
 import React, { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { useToast } from "@/components/ui/use-toast";
-import { Toaster } from "@/components/ui/toaster";
+import { ToastContainer, toast } from "react-toastify";
+
 // import animation from "@/lottie/bird.json";
 // import dynamic from "next/dynamic";
 
 // const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 export default function SignUp() {
+
     const router = useRouter();
 
     const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
-
-    const { toast } = useToast();
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -44,27 +43,39 @@ export default function SignUp() {
         console.log(data);
 
         if (data?.type && data?.type === "success") {
-            toast({
-                title: "Signup Successful",
-                description: "Your account has been created successfully",
-            });
+            toast.success(
+                <div className="flex items-center gap-2">
+                    <span>Your Account Created Successfully!</span>
+                </div>,
+                {
+                    position: "bottom-right", 
+                    autoClose: 3000,    
+                }
+            );
 
-            router.push("/signin");
+            setTimeout(() => {  
+                router.push("/signin");
+            },2000);
+
         } else {
-            toast({
-                title: "Signup Failed",
-                description:
-                    data?.type ?? "Failed to create account. Try again Later",
-            });
+            toast.error(
+                <div className="flex items-center gap-2">
+                    <span>{data?.message?data?.message:"Sign Up Failed. Try Again Later"}</span>
+                </div>,
+                {
+                    position: "bottom-right", 
+                    autoClose: 3000,    
+                }
+            );
         }
     }
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-white p-4 sm:p-8">
+        <div className="flex items-center justify-center min-h-screen bg-white p-4 sm:p-8 my-1">
             <div
                 className="relative w-full max-w-md rounded-lg p-6 shadow-lg bg-[#fdf1fc]"
-                // onMouseEnter={() => setIsHovered(true)}
-                // onMouseLeave={() => setIsHovered(false)}
+            // onMouseEnter={() => setIsHovered(true)}
+            // onMouseLeave={() => setIsHovered(false)}
             >
                 {/* <div
                     className={`absolute w-32 h-32 z-10 transform transition-all duration-1000 ease-in-out ${
@@ -117,13 +128,13 @@ export default function SignUp() {
                                     onChange={(e) => setEmail(e.target.value)}
                                 />
 
-                                <label className="text-color mb-2 text-sm font-semibold">
+                                <label className="md:hidden text-color mb-2 text-sm font-semibold">
                                     Phone
                                 </label>
                                 <br />
                                 <input
                                     type="tel"
-                                    className="input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
+                                    className="md:hidden input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
                                     placeholder="Your phone number"
                                     required
                                     onChange={(e) => setPhone(e.target.value)}
@@ -158,17 +169,41 @@ export default function SignUp() {
                                     onChange={(e) => setAddress(e.target.value)}
                                 />
                             </div>
+
+
                         </div>
+
+                        <label className="hidden md:block text-color text-sm font-semibold">
+                            Phone
+                        </label>
+                        <input
+                            type="tel"
+                            className="hidden md:block input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
+                            placeholder="Your phone number"
+                            required
+                            onChange={(e) => setPhone(e.target.value)}
+                        />
 
                         <div className="flex justify-center mt-6">
                             <Button type="submit" onClick={signupHandler}>
                                 Create
                             </Button>
                         </div>
-                        <Toaster />
                     </div>
                 </form>
             </div>
+            <ToastContainer
+                position="bottom-left"
+                autoClose={3000}
+                hideProgressBar={false}
+                newestOnTop={false}
+                closeOnClick
+                rtl={false}
+                pauseOnFocusLoss
+                draggable
+                pauseOnHover
+                theme="light"
+            />
         </div>
     );
 }

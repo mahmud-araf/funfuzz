@@ -11,8 +11,10 @@ import { usePathname, useRouter } from "next/navigation";
 import Div_Context from "@/contexts/Div_Context";
 import { open_sans, sriracha } from "@/lib/font";
 import SignIn_Context from "@/contexts/SignIn_Context";
+import AR_Context from "@/contexts/AR_Context";
 
 export default function NavBar() {
+
     const router = useRouter();
     const pathName = usePathname();
     const path = pathName.split("/").pop();
@@ -20,6 +22,8 @@ export default function NavBar() {
     const div_context = useContext(Div_Context);
 
     const signin_context = useContext(SignIn_Context);
+
+    const ar_animal_context = useContext(AR_Context);
 
     if (!div_context) {
         throw new Error("Div_Context must be used within a Div_ContextProvider");
@@ -29,15 +33,22 @@ export default function NavBar() {
         throw new Error("SignIn_Context must be used within a SignIn_ContextProvider");
     }
 
+    if(!ar_animal_context) {    
+        throw new Error("AR_Context must be used within an AR_ContextProvider");
+    }
+
     const { signin } = signin_context;  
 
     const { div } = div_context;
+
+    const {setAR_Animal} = ar_animal_context;   
 
     const [isOpen, setIsOpen] = useState(false);
     const [activeDiv, setActiveDiv] = useState<string | null>(div);
     const [isSignedIn, setIsSignedIn] = useState(false);
     const [name, setName] = useState("");
     const [img, setImg] = useState("");
+    
 
 
     const toggleMenu = () => {
@@ -49,10 +60,11 @@ export default function NavBar() {
     };
 
     function CheckAndDirect(url: string) {
-        let token = localStorage.getItem("token") ?? "";
+        let token = typeof window!==undefined ? localStorage.getItem("token") : "";
         setTimeout(() => {
             if (!token) {
-                router.push("/auth/signin");
+                router.push("/signin");
+                setActiveDiv('');
             } else {
                 router.push(url);
             }
@@ -64,12 +76,11 @@ export default function NavBar() {
 
         async function profileHandler() {
             try {
-                let token = localStorage.getItem("token") ?? "";
-
+                let token = typeof window!==undefined ? localStorage.getItem("token") : "";
                 if (token) {
                     setIsSignedIn(true);
 
-                    const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
+                    const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT || '';
 
                     const response = await fetch(`${ENDPOINT}/user/me`, {
                         method: 'GET',
@@ -104,14 +115,18 @@ export default function NavBar() {
 
         profileHandler();
 
-    }, [])
+        setAR_Animal({ id: 0, name: "", modelURL: "" });
+
+    }, [pathName]);
 
     function logoutHandler() {
         localStorage.removeItem("token");
         localStorage.removeItem("email");
         setIsSignedIn(false);
-        router.push("/");
         setIsOpen(false);
+        setActiveDiv('');
+        router.push("/");
+        
     }
 
 

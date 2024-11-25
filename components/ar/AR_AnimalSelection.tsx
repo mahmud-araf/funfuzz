@@ -28,7 +28,7 @@ export default function AR_AnimalSelection() {
         throw new Error("AR_Context must be used within an AR_ContextProvider");
     }
 
-    const { ar_animal, setAR_Animal } = context;
+    const {setAR_Animal } = context;
 
     const [ar_animals, setAR_Animals] = useState<AR_Animal[]>([]);
     const [open, setOpen] = useState(false);

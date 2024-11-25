@@ -1,16 +1,17 @@
 "use client";
 
-import React, { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import { useToast } from "@/components/ui/use-toast";
-import { Toaster } from "@/components/ui/toaster";
 import SignIn_Context from "@/contexts/SignIn_Context";
+import {toast ,ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";          
+
 
 export default function SignIn() {
-    const router = useRouter();
 
-    const { toast } = useToast();
+
+    const router = useRouter();
 
     const signin_context = useContext(SignIn_Context);
 
@@ -20,15 +21,15 @@ export default function SignIn() {
 
     const {setSignIn} = signin_context;
 
-    const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
-
-    const [email, setEmail] = React.useState("");
-    const [password, setPassword] = React.useState("");
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
 
     async function signInHandler() {
+        const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT || '';
+        
         const input = {
             email: email,
-            password: password,
+            password: password
         };
         const response = await fetch(`${ENDPOINT}/auth/signin`, {
             method: "POST",
@@ -42,25 +43,42 @@ export default function SignIn() {
 
         console.log(data);
 
-        if (data?.token) {
+        if (data?.token && typeof window !== "undefined") {
             localStorage.setItem("token", "Bearer" + " " + data.token);
             localStorage.setItem("email", data.email);
+            toast.success(
+                <div className="flex items-center gap-2">
+                    <span>Sign In Successful.</span>
+                </div>,
+                {
+                    position: "bottom-right", 
+                    autoClose: 3000,    
+                }
+            );
             router.push("/");
-        } else {
-            toast({
-                title: "ERROR occured while logging in",
-                description: data?.message ?? "Some Error Occured",
-            });
+        } 
+        else if(data?.type){
+            toast.error(
+                <div className="flex items-center gap-2">
+                    <span>{data?.message}</span>
+                </div>,
+                {
+                    position: "bottom-right", 
+                    autoClose: 3000,    
+                }
+            );
         }
     }
 
     useEffect(() => {   
-        setSignIn(false);
-    }, []); 
+        if (typeof setSignIn === "function") {
+            setSignIn(false);
+        }
+    }, [setSignIn]); 
 
     return (
         <>
-            <div className="flex items-center justify-center min-h-screen bg-white p-4 sm:p-8">
+            <div className="flex items-center justify-center min-h-screen bg-white p-4 sm:p-8 my-1">
                 <div className="relative w-full max-w-md rounded-lg p-5 shadow-lg bg-[#fdf1fc]">
                     <p className="text-title mt-5 text-center">
                         Login to your account
@@ -93,9 +111,10 @@ export default function SignIn() {
                                 Sign in
                             </Button>
                         </div>
-                        <Toaster />
+                        
                     </div>
                 </div>
+                <ToastContainer/>
             </div>
         </>
     );
