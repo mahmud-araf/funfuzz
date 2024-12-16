@@ -14,7 +14,6 @@ export default function AR_Component() {
                 </div>
                 <AR_Animal />
             </div>
-
         </div>
     )
 };

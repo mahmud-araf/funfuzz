@@ -24,8 +24,8 @@ export default function Landing() {
     }, []);
 
     return (
-        <div className="bg-white w-full min-h-screen flex flex-col-reverse gap-6 md:flex-row justify-end md:justify-center items-center my-1 flex-grow">
-          <div className="w-full  md:w-[50%] flex flex-col items-center justify-center">
+        <div className="bg-white w-full min-h-screen flex flex-col-reverse gap-6 md:flex-row justify-end md:justify-center items-center md:items-start my-1">
+          <div className="w-full  md:w-[50%] flex flex-col items-center justify-center self-stretch">
             <p className={`${sriracha.className} tracking-wider text-nowrap text-3xl md:text-4xl lg:text-5xl text-[var(--p-bg)] font-bold`}>
               FunFizz
             </p>
