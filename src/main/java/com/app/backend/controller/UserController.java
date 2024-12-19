@@ -11,11 +11,13 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestPart;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.app.backend.dto.request.UserUpdateRequest;
 import com.app.backend.dto.response.AppResponse;
 import com.app.backend.dto.response.UserResponse;
 import com.app.backend.service.UserService;
@@ -59,6 +61,20 @@ public class UserController {
             return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(),
                     HttpStatus.BAD_REQUEST);
         }
+    }
+
+    @PutMapping("/me")
+    public ResponseEntity<?> updateMe(@RequestBody UserUpdateRequest userUpdateRequest) {
+        try {
+            userService.updateUser(userUpdateRequest);
+            return new ResponseEntity<>(
+                    AppResponse.builder().type("success").message("User Profile updated successfully").build(),
+                    HttpStatus.OK);
+
+        } catch (NoSuchElementException e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(),
+                    HttpStatus.BAD_REQUEST);
+        } 
     }
   
     @GetMapping("/me")

@@ -1,6 +1,9 @@
 package com.app.backend.controller;
 
 
+import com.app.backend.dto.request.ChangePasswordRequest;
+import com.app.backend.dto.request.ResetPasswordRequest;
+import com.app.backend.dto.request.ResetPasswordCodeRequest;
 import com.app.backend.dto.request.SignInRequest;
 import com.app.backend.dto.request.SignUpRequest;
 import com.app.backend.dto.response.AppResponse;
@@ -9,12 +12,13 @@ import com.app.backend.dto.response.TokenResponse;
 import com.app.backend.service.AuthService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-
+import java.util.NoSuchElementException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -70,6 +74,71 @@ public class AuthController {
                     HttpStatus.BAD_REQUEST);
         }
 
+    }
+
+    @PutMapping("/change-password")
+    public ResponseEntity<?> changePassword(@RequestBody ChangePasswordRequest changePasswordRequest) {
+        try {
+            System.out.println(changePasswordRequest);
+            authService.changePassword(changePasswordRequest);
+            return new ResponseEntity<>(AppResponse.builder().type("success").message("Password changed successfully").build(),
+                    HttpStatus.OK);
+        } catch (BadCredentialsException e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(),
+                    HttpStatus.BAD_REQUEST);
+        }
+        catch (NoSuchElementException e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(),
+                    HttpStatus.NOT_FOUND);
+        }
+    }
+
+    @PostMapping("/forgot-password")
+    public ResponseEntity<?> forgotPassword(@RequestBody ResetPasswordCodeRequest resetPasswrodRequest) {
+        try {
+            authService.forgotPassword(resetPasswrodRequest);
+            return new ResponseEntity<>(AppResponse.builder().type("success").message("Code Saved to backend").build(),
+                    HttpStatus.OK);
+        } catch (NoSuchElementException e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(),
+                    HttpStatus.NOT_FOUND);
+        }
+        catch (Exception e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message("Error saving code").build(),
+                    HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @PostMapping("/confirm-code")
+    public ResponseEntity<?> confirmCode(@RequestBody ResetPasswordCodeRequest resetPasswrodRequest) {
+        try {
+            authService.confirmCode(resetPasswrodRequest);
+            return new ResponseEntity<>(AppResponse.builder().type("success").message("Code Confirmed").build(),
+                    HttpStatus.OK);
+        } catch (NoSuchElementException e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(),
+                    HttpStatus.NOT_FOUND);
+        }
+        catch (Exception e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(),
+                    HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    @PostMapping("/reset-password")
+    public ResponseEntity<?> resetPassword(@RequestBody ResetPasswordRequest resetPasswrodRequest) {
+        try {
+            authService.resetPassword(resetPasswrodRequest);
+            return new ResponseEntity<>(AppResponse.builder().type("success").message("Password Reset Successful").build(),
+                    HttpStatus.OK);
+        } catch (NoSuchElementException e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(),
+                    HttpStatus.NOT_FOUND);
+        }
+        catch (Exception e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message("Error reseting password").build(),
+                    HttpStatus.BAD_REQUEST);
+        }
     }
 
    

@@ -32,7 +32,9 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
             @NonNull HttpServletResponse response,
             @NonNull FilterChain filterChain
     ) throws ServletException, IOException {
-        if (request.getServletPath().contains("/api/v1/auth")) {
+        if (request.getServletPath().contains("/api/v1/auth/signin") ||
+                request.getServletPath().contains("/api/v1/auth/signup") ||
+                request.getServletPath().contains("/api/v1/auth/token")) {
             filterChain.doFilter(request, response);
             return;
         }

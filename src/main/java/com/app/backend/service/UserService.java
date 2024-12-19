@@ -13,6 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.app.backend.dto.request.UserUpdateRequest;
 import com.app.backend.dto.response.UserResponse;
 import com.app.backend.model.User;
 import com.app.backend.repo.UserRepository;
@@ -90,6 +91,20 @@ public class UserService {
             return modelMapper.map(user, UserResponse.class);
         }
         return null;
+    }
+
+    public void updateUser(UserUpdateRequest userUpdateRequest) throws NoSuchElementException {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        if (authentication != null && authentication.getPrincipal() instanceof User) {
+            User user = (User) authentication.getPrincipal();
+            user.setName(userUpdateRequest.getName());
+            user.setPhone(userUpdateRequest.getPhone());
+            user.setAddress(userUpdateRequest.getAddress());
+            userRepository.save(user);
+        }
+        else{
+            throw new NoSuchElementException("User not found");
+        }
     }
         
 
