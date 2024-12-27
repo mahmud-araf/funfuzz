@@ -3,7 +3,6 @@ package com.app.backend.controller;
 import java.io.IOException;
 import java.util.NoSuchElementException;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +19,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.app.backend.dto.request.UserUpdateRequest;
 import com.app.backend.dto.response.AppResponse;
 import com.app.backend.dto.response.UserResponse;
+import com.app.backend.service.SimpleServiceFactory;
 import com.app.backend.service.UserService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -30,8 +30,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @RequestMapping("/api/v1/user")
 public class UserController {
 
-    @Autowired
-    private UserService userService;
+    private final UserService userService;
+
+    public UserController(SimpleServiceFactory simpleServiceFactory) {
+        this.userService = (UserService) simpleServiceFactory.getService("User");
+    }
 
     @GetMapping("/all")
     public ResponseEntity<?> getAllUsers() {

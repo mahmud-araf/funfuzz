@@ -1,6 +1,5 @@
 package com.app.backend.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -8,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 import com.app.backend.dto.request.MathQueryRequest;
 import com.app.backend.dto.response.AppResponse;
 import com.app.backend.service.MathQueryService;
+import com.app.backend.service.SimpleServiceFactory;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
 
@@ -17,9 +17,12 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @RequestMapping("/api/v1")
 public class MathQueryController {
 
-    @Autowired
-    private MathQueryService mathQueryService;
+    private final MathQueryService mathQueryService;
 
+
+    public MathQueryController(SimpleServiceFactory simpleServiceFactory) {
+        this.mathQueryService = (MathQueryService) simpleServiceFactory.getService("MathQuery");
+    }
 
     @PostMapping("/math-quiz")
     public ResponseEntity<?> createMathQuery(@RequestBody MathQueryRequest mathQueryRequest) {

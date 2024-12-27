@@ -16,7 +16,7 @@ import java.util.Map;
 import java.util.function.Function;
 
 @Service
-public class JWTService {
+public class JWTService implements BasicService {
 
     @Value("${application.security.jwt.secret-key}")
     private String secretKey;
@@ -24,6 +24,11 @@ public class JWTService {
     private long jwtExpiration;
     @Value("${application.security.jwt.refresh-token.expiration}")
     private long refreshExpiration;
+
+    @Override
+    public String getServiceName() {
+        return "JWT";
+    }
 
     public String extractEmail(String token){
         try

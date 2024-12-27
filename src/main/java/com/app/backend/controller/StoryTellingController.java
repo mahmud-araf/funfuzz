@@ -1,14 +1,13 @@
 package com.app.backend.controller;
 
 import java.util.NoSuchElementException;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import com.app.backend.dto.request.StoryRequest;
 import com.app.backend.dto.response.AppResponse;
+import com.app.backend.service.SimpleServiceFactory;
 import com.app.backend.service.StoryTellingService;
 
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,8 +18,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @RequestMapping("/api/v1/story-telling")
 public class StoryTellingController {
 
-    @Autowired
-    private StoryTellingService storyTellingService;
+    private final StoryTellingService storyTellingService;
+
+    public StoryTellingController(SimpleServiceFactory simpleServiceFactory) {
+        this.storyTellingService = (StoryTellingService) simpleServiceFactory.getService("StoryTelling");
+    }
 
     @PostMapping
     public ResponseEntity<?> createStory(@RequestBody StoryRequest storyRequest) {

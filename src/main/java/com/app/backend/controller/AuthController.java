@@ -10,11 +10,11 @@ import com.app.backend.dto.response.AppResponse;
 import com.app.backend.dto.response.SignInResponse;
 import com.app.backend.dto.response.TokenResponse;
 import com.app.backend.service.AuthService;
-import io.swagger.v3.oas.annotations.tags.Tag;
+import com.app.backend.service.SimpleServiceFactory;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.NoSuchElementException;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 
 import org.springframework.http.ResponseEntity;
@@ -27,9 +27,11 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/auth")
 public class AuthController {
 
+    private final AuthService authService;
 
-    @Autowired
-    private AuthService authService;
+    public AuthController(SimpleServiceFactory simpleServiceFactory) {
+        this.authService = (AuthService) simpleServiceFactory.getService("Auth");
+    }
 
    
     @PostMapping("/token")

@@ -18,13 +18,18 @@ import com.app.backend.model.MathQuery;
 import com.app.backend.repo.MathQueryRepository;
 
 @Service
-public class MathQueryService {
+public class MathQueryService implements BasicService {
 
     @Autowired
     private MathQueryRepository mathQueryRepository;
 
     @Autowired
     private ModelMapper modelMapper;
+
+    @Override
+    public String getServiceName() {
+        return "MathQuery";
+    }
 
     @CacheEvict(value = "math-query", allEntries = true)
     public void createMathQuery(MathQueryRequest mathQueryRequest) throws Exception {

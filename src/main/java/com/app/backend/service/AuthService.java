@@ -26,7 +26,7 @@ import org.springframework.stereotype.Service;
 
 
 @Service
-public class AuthService {
+public class AuthService implements BasicService {
 
     @Autowired
     private UserRepository userRepository;
@@ -46,8 +46,10 @@ public class AuthService {
     @Autowired
     private AuthenticationProvider authenticationProvider;
 
-    
-
+    @Override
+    public String getServiceName() {
+        return "Auth";
+    }
 
     public SignInResponse signIn(SignInRequest signInRequest) throws Exception {
 

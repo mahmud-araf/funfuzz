@@ -13,13 +13,18 @@ import com.app.backend.model.Story;
 import com.app.backend.repo.StoryRepository;
 
 @Service
-public class StoryTellingService {
+public class StoryTellingService implements BasicService {
 
     @Autowired
     private StoryRepository storyRepository;
 
     @Autowired
     private ModelMapper modelMapper;
+
+    @Override
+    public String getServiceName() {
+        return "StoryTelling";
+    }
 
     public void createStory(StoryRequest storyRequest) {
         Story story  = modelMapper.map(storyRequest, Story.class);  

@@ -3,7 +3,7 @@ package com.app.backend.controller;
 import java.io.IOException;
 import java.util.NoSuchElementException;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -21,6 +21,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.app.backend.dto.response.AppResponse;
 import com.app.backend.service.AnimalARService;
+import com.app.backend.service.SimpleServiceFactory;
+
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
@@ -29,8 +31,12 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 @RequestMapping("/api/v1")
 public class AnimalARController {
 
-    @Autowired
-    private AnimalARService animalARService;
+    private final AnimalARService animalARService; 
+
+
+    public AnimalARController(SimpleServiceFactory simpleServiceFactory) {
+        this.animalARService = (AnimalARService) simpleServiceFactory.getService("AnimalAR");
+    }
 
     @PostMapping(path = "/animal-ar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> createAnimalAR(

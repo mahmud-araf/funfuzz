@@ -23,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class UserService {
+public class UserService implements BasicService {
 
     @Autowired
     private  UserRepository userRepository;
@@ -36,6 +36,11 @@ public class UserService {
 
     private final String ProfilePicDIR = "profile_pics";
     private final String[] ProfilePicExtension = {".jpg", ".jpeg", ".png"};
+
+    @Override
+    public String getServiceName() {
+        return "User";
+    }
 
     @Cacheable("user-all")
     public List<UserResponse> getAllUsers() 

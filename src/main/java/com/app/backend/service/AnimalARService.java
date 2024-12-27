@@ -16,7 +16,7 @@ import com.app.backend.repo.AnimalARRepository;
 import com.app.backend.util.FileSystemUtil;
 
 @Service
-public class AnimalARService {
+public class AnimalARService implements BasicService {
     
 
     @Autowired
@@ -30,6 +30,12 @@ public class AnimalARService {
 
     private final String ModelDIR = "ar_models";
     private final String ModelExtension = ".glb";
+
+    @Override
+    public String getServiceName() {
+        return "AnimalAR";
+
+    }
 
     @SuppressWarnings("null")
     public void createAnimalAR(String name, MultipartFile file ) throws IllegalStateException, IOException
@@ -104,10 +110,4 @@ public class AnimalARService {
 
         animalARRepository.deleteById(id);
     }
-
-    
-
-
-
-
 }
