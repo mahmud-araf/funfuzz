@@ -6,7 +6,7 @@ import { sriracha } from "@/lib/font";
 
 export default function Footer() {
     return (
-        <footer className="bg-gradient-to-r from-[var(--footer-1)] to-[var(--footer-2)] shadow-lg mt-5">
+        <footer className="bg-gradient-to-r from-[var(--footer-1)] to-[var(--footer-2)] shadow-xl mt-5 rounded-t-xl">
             <div className="flex flex-col gap-4 w-full max-w-screen-xl mx-auto p-4 md:py-8 overflow-x-hidden ">
                 <div className="flex justify-between items-center">
                     <div className="flex flex-col items-center justify-center">
@@ -22,7 +22,7 @@ export default function Footer() {
                         <h1 className="text-slate-700 text-lg font-bold ">
                             Quick Access
                         </h1>
-                        <ul className="grid grid-cols-1 md:grid-cols-4 gap-4 text-sm mt-4 ">
+                        <ul className="grid grid-cols-2 md:grid-cols-8 gap-4 text-sm mt-4 ">
                             <li>
                                 <a
                                     href="/"

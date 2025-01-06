@@ -2,8 +2,7 @@
 import { useContext, useEffect, useState } from "react";
 import { BiMath } from "react-icons/bi";
 import { LuWholeWord } from "react-icons/lu";
-import { FaPaw } from "react-icons/fa";
-import { FaBookOpen } from "react-icons/fa";
+import { FaPaw, FaBookOpen } from "react-icons/fa";
 import { Button } from "./ui/button";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { RxCross2 } from "react-icons/rx";
@@ -15,33 +14,23 @@ import AR_Context from "@/contexts/AR_Context";
 import useProfile from "@/hooks/useProfile";
 
 export default function NavBar() {
-
     const router = useRouter();
     const pathName = usePathname();
     const path = pathName.split("/").pop();
 
     const div_context = useContext(Div_Context);
-
     const signin_context = useContext(SignIn_Context);
-
     const ar_animal_context = useContext(AR_Context);
+    const { getProfile } = useProfile();
 
     const { getProfile } = useProfile();
 
     if (!div_context) {
-        throw new Error(
-            "Div_Context must be used within a Div_ContextProvider"
-        );
+        throw new Error("Div_Context must be used within a Div_ContextProvider");
     }
 
     if (!signin_context) {
-        throw new Error(
-            "SignIn_Context must be used within a SignIn_ContextProvider"
-        );
-    }
-
-    if (!ar_animal_context) {
-        throw new Error("AR_Context must be used within an AR_ContextProvider");
+        throw new Error("SignIn_Context must be used within a SignIn_ContextProvider");
     }
 
     if (!ar_animal_context) {
@@ -49,28 +38,25 @@ export default function NavBar() {
     }
 
     const { signin } = signin_context;
-
-    const { div,setDiv } = div_context;
-
+    const { div, setDiv } = div_context;
     const { setAR_Animal } = ar_animal_context;
-
 
     const [isOpen, setIsOpen] = useState(false);
     const [activeDiv, setActiveDiv] = useState<string | null>(null);
+    const [previousDiv, setPreviousDiv] = useState<string | null>(null);
     const [isSignedIn, setIsSignedIn] = useState(false);
     const [name, setName] = useState("");
     const [img, setImg] = useState("");
 
     useEffect(() => {
-        if(pathName === "/"){
+        if (pathName === "/") {
             setActiveDiv("");
             setDiv("");
-        }
-        else if(!activeDiv && div)
-        {
+        } else if (!activeDiv && div) {
             setActiveDiv(div);
+            setPreviousDiv(null);
         }
-    },[pathName]);
+    }, [pathName]);
 
     const toggleMenu = () => {
         setIsOpen(!isOpen);
@@ -78,6 +64,10 @@ export default function NavBar() {
 
     const handleDivClick = (divName: string) => {
         setActiveDiv(divName);
+        setPreviousDiv(activeDiv);
+        setTimeout(() => {
+            setPreviousDiv(null);
+        }, 300);
     };
 
     useEffect(() => {
@@ -89,7 +79,6 @@ export default function NavBar() {
             }
         }
     }, [pathName]);
-
 
     function CheckAndDirect(url: string) {
         let token = typeof window !== undefined ? localStorage.getItem("token") : "";
@@ -143,12 +132,20 @@ export default function NavBar() {
         setIsSignedIn(false);
         setIsOpen(false);
         setActiveDiv('');
+        setPreviousDiv(null);
         router.push("/");
     }
 
+    const navItemClass = (divName: string) => 
+        `hidden px-2 lg:flex justify-center items-center mx-2 cursor-pointer transform hover:scale-110 ${previousDiv !==divName?"duration-300":""} ${
+            activeDiv === divName ? 
+                "text-[var(--sec-bg)] rotate-[360deg]" : 
+                "text-slate-500"
+        }`;
+
     return (
         <div className={`${sriracha.className}`}>
-            <div className="bg-white w-full flex justify-between items-center  shadow-lg p-2 overflow-x-hidden">
+            <div className="bg-white w-full flex justify-between items-center shadow-lg p-2 overflow-x-hidden">
                 <img
                     src="/logo.png"
                     alt="logo"
@@ -159,69 +156,47 @@ export default function NavBar() {
                         setIsOpen(false);
                     }}
                 />
-                <div
-                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer ${activeDiv === "mathPractice"
-                            ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
-                            : "text-slate-500"
-                        }`}
-                    onClick={() => {
-                        handleDivClick("mathPractice");
-                        CheckAndDirect("/math_practice");
-                    }}
-                >
-                    <BiMath className="w-[2rem] h-[2rem] md:w-[3rem] md:h-[3rem] transform duration-500 hover:rotate-[360deg]" />
-                    <p className="cursor-pointer text-xl md:text-2xl p-2 ml-4 font-semibold">
+                <div className={navItemClass("mathPractice")} onClick={() => {
+                    handleDivClick("mathPractice");
+                    CheckAndDirect("/math_practice");
+                }}>
+                    <BiMath className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 hover:rotate-[360deg]" />
+                    <p className="cursor-pointer text-sm md:text-lg p-2 ml-2 font-semibold">
                         Practice Math
                     </p>
                 </div>
-                <div
-                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer   ${activeDiv === "wordPractice"
-                            ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
-                            : "text-slate-500"
-                        }`}
-                    onClick={() => {
-                        handleDivClick("wordPractice");
-                        // CheckAndDirect("/word_practice");
-                    }}
-                >
-                    <LuWholeWord className="w-[2rem] h-[2rem] md:w-[3rem] md:h-[3rem] transform duration-500 hover:rotate-[360deg]" />
-                    <p className="cursor-pointer text-xl md:text-2xl p-2 ml-4 font-semibold">
+                <div className={navItemClass("wordPractice")} onClick={() => {
+                    handleDivClick("wordPractice");
+                    // CheckAndDirect("/word_practice");
+                }}>
+                    <LuWholeWord className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 hover:rotate-[360deg]" />
+                    <p className="cursor-pointer text-sm md:text-lg p-2 ml-2 font-semibold">
                         Practice Word
                     </p>
                 </div>
-                <div
-                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer   ${activeDiv === "arAnimal"
-                            ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
-                            : "text-slate-500"
-                        }`}
-                    onClick={() => {
-                        handleDivClick("arAnimal");
-                        CheckAndDirect("/ar_animal");
-                    }}
-                >
-                    <FaPaw className="w-[2rem] h-[2rem] md:w-[3rem] md:h-[3rem] transform duration-500 hover:rotate-[360deg]" />
-                    <p className="cursor-pointer text-xl md:text-2xl p-2 ml-4 font-semibold">
+                <div className={navItemClass("arAnimal")} onClick={() => {
+                    handleDivClick("arAnimal");
+                    CheckAndDirect("/ar_animal");
+                }}>
+                    <FaPaw className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 hover:rotate-[360deg]" />
+                    <p className="cursor-pointer text-sm md:text-lg p-2 ml-2 font-semibold">
                         AR Animals
                     </p>
                 </div>
-                <div
-                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer   ${activeDiv === "storyTelling"
-                            ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
-                            : "text-slate-500"
-                        }`}
-                    onClick={() => {
-                        handleDivClick("storyTelling");
-                        // CheckAndDirect("/story_telling");
-                    }}
-                >
-                    <FaBookOpen className="w-[2rem] h-[2rem] md:w-[3rem] md:h-[3rem] transform duration-500 hover:rotate-[360deg]" />
-                    <p className="cursor-pointer text-xl md:text-2xl p-2 ml-4 font-semibold">
+                <div className={navItemClass("storyTelling")} onClick={() => {
+                    handleDivClick("storyTelling");
+                    // CheckAndDirect("/story_telling");
+                }}>
+                    <FaBookOpen className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 hover:rotate-[360deg]" />
+                    <p className="cursor-pointer text-sm md:text-lg p-2 ml-2 font-semibold">
+
                         Story Telling
                     </p>
                 </div>
                 {signin && !isSignedIn && (
                     <Button
-                        className={`${open_sans.className} hidden lg:flex bg-[var(--sec-bg)] text-sm md:text-lg m-2 transform hover: scale-110 duration-300`}
+                        variant="outline"
+                        className={`${open_sans.className} hidden lg:flex border-2 border-[var(--sec-bg)] text-[var(--sec-bg)] font-bold bg-transparent text-sm md:text-lg m-2 transform hover:scale-110 duration-300 hover:bg-transparent hover:text-[var(--sec-bg)]`}
                         onClick={() => {
                             router.push("/signin");
                             setIsOpen(false);
@@ -235,14 +210,15 @@ export default function NavBar() {
                         <img
                             src={img ? img : "/default_profile.jpg"}
                             alt="profile pic"
-                            className={`${path == "profile" && "hidden"
-                                } w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full mx-3`}
+                            className={`${path == "profile" && "hidden"} w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full mx-3`}
+
                             onClick={() => {
                                 CheckAndDirect("/profile")
                             }}
                         />
                         <Button
-                            className={`${open_sans.className} bg-red-800 text-sm md:text-lg m-2 transform hover: scale-110 duration-300`}
+                            variant="outline"
+                            className={`${open_sans.className} border-2 border-red-800 text-red-800 font-bold bg-transparent text-sm md:text-lg m-2 transform hover:scale-110 duration-300 hover:bg-transparent hover:text-red-800`}
                             onClick={logoutHandler}
                         >
                             Log Out
@@ -277,7 +253,8 @@ export default function NavBar() {
                     <div className="flex justify-center items-center p-2">
                         {signin && !isSignedIn && (
                             <Button
-                                className={`${open_sans.className} bg-[var(--sec-bg)] text-sm`}
+                                variant="outline"
+                                className={`${open_sans.className} border-2 border-[var(--sec-bg)] text-[var(--sec-bg)] font-bold bg-transparent text-sm hover:bg-transparent hover:text-[var(--sec-bg)]`}
                                 onClick={() => {
                                     router.push("/signin");
                                     setIsOpen(false);
@@ -292,20 +269,19 @@ export default function NavBar() {
                             <img
                                 src={img ? img : "default_profile.jpg"}
                                 alt="profile pic"
-                                className={`${path === "profile" && "hidden"
-                                    } w-[4rem] h-[4rem] border-2 border-[var(--sec-bg)] rounded-full my-2`}
+                                className={`${path === "profile" && "hidden"} w-[4rem] h-[4rem] border-2 border-[var(--sec-bg)] rounded-full my-2`}
                                 onClick={() => {
                                     CheckAndDirect("/profile")
                                 }}
                             />
                             <p
-                                className={`${path === "profile" && "hidden"
-                                    } text-md text-[var(--sec-bg)] font-semibold my-2`}
+                                className={`${path === "profile" && "hidden"} text-md text-[var(--sec-bg)] font-semibold my-2`}
                             >
                                 {name}
                             </p>
                             <Button
-                                className="bg-red-800 text-sm md:text-lg"
+                                variant="outline"
+                                className={`${open_sans.className} border-2 border-red-800 text-red-800 font-bold bg-transparent text-sm md:text-lg m-2 transform hover:scale-110 duration-300 hover:bg-transparent hover:text-red-800`}
                                 onClick={logoutHandler}
                             >
                                 Log Out

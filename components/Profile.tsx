@@ -176,7 +176,7 @@ export default function Profile() {
                         <div className="absolute bottom-2 right-2">
                             <label
                                 htmlFor="file-input"
-                                className="cursor-pointer bg-blue-500 text-white px-3 py-1 rounded-lg text-sm"
+                                className="cursor-pointer  text-white font-bold bg-blue-500 hover:bg-white hover:text-blue-500 px-3 py-1 rounded-lg text-sm transform hover:scale-110 duration-300"
                             >
                                 Edit
                             </label>
@@ -305,7 +305,7 @@ export default function Profile() {
                                 isEditing && (
                                     <button
                                         onClick={saveChanges}
-                                        className="bg-green-500 text-white text-md px-4 py-2 rounded-lg hover:bg-green-600"
+                                        className="border-2 border-green-500 text-green-500 font-bold bg-transparent hover:bg-transparent hover:text-green-500 text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
                                     >
                                         Save
                                     </button>
@@ -315,7 +315,7 @@ export default function Profile() {
                                 isPasswordChanging && (
                                     <button
                                         onClick={saveChanges}
-                                        className="bg-orange-500 text-white text-md px-4 py-2 rounded-lg hover:bg-orange-600"
+                                        className="border-2 border-orange-500 text-orange-500 font-bold bg-transparent hover:bg-transparent hover:text-orange-500 text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
                                     >
                                         Change
                                     </button>
@@ -323,7 +323,7 @@ export default function Profile() {
                             }
                             <button
                                 onClick={cancelEditing}
-                                className="bg-red-500 text-white text-md px-4 py-2 rounded-lg hover:bg-gray-500"
+                                className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-transparent hover:text-red-500 text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
                             >
                                 Cancel
                             </button>
@@ -332,13 +332,13 @@ export default function Profile() {
                         <>
                             <button
                                 onClick={() => setIsEditing(true)}
-                                className="bg-blue-500 text-white text-sm md:text-md px-4 py-2 rounded-lg hover:bg-blue-600"
+                                className="border-2 border-blue-500 text-blue-500 font-bold bg-transparent hover:bg-transparent hover:text-blue-500 text-sm md:text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
                             >
                                 Edit Profile
                             </button>
                             <button
                                 onClick={() => setIsPasswordChanging(true)}
-                                className="bg-orange-500 text-white text-sm md:text-md px-4 py-2 rounded-lg hover:bg-orange-600"
+                                className="border-2 border-orange-500 text-orange-500 font-bold bg-transparent hover:bg-transparent hover:text-orange-500 text-sm md:text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
                             >
                                 Change Password
                             </button>
