@@ -8,7 +8,7 @@ export default function AR_Component() {
     return (
         <div className="max-w-full min-h-screen m-1 md:m-4 flex flex-col justify-start items-center overflow-x-hidden gap-4">
             <AR_AnimalSelection />
-            <div className="w-full flex flex-col-reverse md:flex-row justify-between items-start gap-4">
+            <div className="w-full flex flex-col-reverse md:flex-row justify-between items-center md:items-start gap-4">
                 <div className="md:w-[40%] h-full flex justify-center items-center">
                     <AR_AnimalDetails />
                 </div>

@@ -21,7 +21,7 @@ export default function NavBar() {
     const div_context = useContext(Div_Context);
     const signin_context = useContext(SignIn_Context);
     const ar_animal_context = useContext(AR_Context);
-    const { getProfile } = useProfile();
+    
 
     const { getProfile } = useProfile();
 
