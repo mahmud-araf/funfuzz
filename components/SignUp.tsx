@@ -6,10 +6,8 @@ import { useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";   
 
-// import animation from "@/lottie/bird.json";
-// import dynamic from "next/dynamic";
+import useAuth from "@/hooks/useAuth";
 
-// const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 export default function SignUp() {
 
@@ -22,24 +20,12 @@ export default function SignUp() {
     const [password, setPassword] = useState("");
     const [phone, setPhone] = useState("");
     const [address, setAddress] = useState("");
-    // const [isHovered, setIsHovered] = useState(false);
-    async function signupHandler() {
-        const input = {
-            name: name,
-            email: email,
-            password: password,
-            phone: phone,
-            address: address,
-        };
 
-        const response = await fetch(`${ENDPOINT}/auth/signup`, {
-            method: "POST",
-            body: JSON.stringify(input),
-            headers: {
-                "Content-Type": "application/json",
-            },
-        });
-        const data = await response.json();
+    const { signUp } = useAuth();
+
+    async function signupHandler() {
+
+        const data = await signUp(name, email, password, phone, address);
 
         console.log(data);
 
@@ -49,44 +35,32 @@ export default function SignUp() {
                     <span>Your Account Created Successfully!</span>
                 </div>,
                 {
-                    position: "bottom-right", 
-                    autoClose: 3000,    
+                    position: "bottom-right",
+                    autoClose: 3000,
                 }
             );
 
-            setTimeout(() => {  
+            setTimeout(() => {
                 router.push("/signin");
-            },2000);
+            }, 2000);
 
         } else {
             toast.error(
                 <div className="flex items-center gap-2">
-                    <span>{data?.message?data?.message:"Sign Up Failed. Try Again Later"}</span>
+                    <span>{data?.message ? data?.message : "Sign Up Failed. Try Again Later"}</span>
                 </div>,
                 {
-                    position: "bottom-right", 
-                    autoClose: 3000,    
+                    position: "bottom-right",
+                    autoClose: 3000,
                 }
             );
         }
     }
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-white p-4 sm:p-8 my-1">
+        <div className="max-w-full flex items-center justify-center min-h-screen bg-white p-4 sm:p-8 my-1">
             <div
-                className="relative w-full max-w-md rounded-lg p-6 shadow-lg bg-[#fdf1fc]"
-            // onMouseEnter={() => setIsHovered(true)}
-            // onMouseLeave={() => setIsHovered(false)}
-            >
-                {/* <div
-                    className={`absolute w-32 h-32 z-10 transform transition-all duration-1000 ease-in-out ${
-                        isHovered
-                            ? "translate-x-0 translate-y-0"
-                            : "-translate-x-full translate-y-0"
-                    }`}
-                >
-                    <Lottie animationData={animation} loop autoplay />
-                </div> */}
+                className="relative w-full md:w-[70%] rounded-lg p-6 shadow-lg bg-[var(--third-bg)]">
                 <p className="text-title mt-5 text-center">
                     Create a new account
                 </p>

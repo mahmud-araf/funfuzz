@@ -43,9 +43,12 @@ body {
         --sidebar-ring: 217.2 91.2% 59.8%;
         --p-bg: #ff69b4;
         --sec-bg: #91436a;
+        --third-bg: #fdf1fc;
         --table: #fde7e9;
         --button-1: #b00f2f;
         --button-2: #ffb3ca;  
+        --footer-1: #ee9ca7;
+        --footer-2: #ffdde1;
     }
     .dark {
         --background: 222.2 84% 4.9%;

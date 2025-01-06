@@ -12,6 +12,7 @@ import Div_Context from "@/contexts/Div_Context";
 import { open_sans, sriracha } from "@/lib/font";
 import SignIn_Context from "@/contexts/SignIn_Context";
 import AR_Context from "@/contexts/AR_Context";
+import useProfile from "@/hooks/useProfile";
 
 export default function NavBar() {
 
@@ -24,6 +25,8 @@ export default function NavBar() {
     const signin_context = useContext(SignIn_Context);
 
     const ar_animal_context = useContext(AR_Context);
+
+    const { getProfile } = useProfile();
 
     if (!div_context) {
         throw new Error(
@@ -41,23 +44,33 @@ export default function NavBar() {
         throw new Error("AR_Context must be used within an AR_ContextProvider");
     }
 
-    if(!ar_animal_context) {    
+    if (!ar_animal_context) {
         throw new Error("AR_Context must be used within an AR_ContextProvider");
     }
 
-    const { signin } = signin_context;  
+    const { signin } = signin_context;
 
-    const { div } = div_context;
+    const { div,setDiv } = div_context;
 
-    const {setAR_Animal} = ar_animal_context;   
+    const { setAR_Animal } = ar_animal_context;
 
 
     const [isOpen, setIsOpen] = useState(false);
-    const [activeDiv, setActiveDiv] = useState<string | null>(div);
+    const [activeDiv, setActiveDiv] = useState<string | null>(null);
     const [isSignedIn, setIsSignedIn] = useState(false);
     const [name, setName] = useState("");
     const [img, setImg] = useState("");
-    
+
+    useEffect(() => {
+        if(pathName === "/"){
+            setActiveDiv("");
+            setDiv("");
+        }
+        else if(!activeDiv && div)
+        {
+            setActiveDiv(div);
+        }
+    },[pathName]);
 
     const toggleMenu = () => {
         setIsOpen(!isOpen);
@@ -67,8 +80,19 @@ export default function NavBar() {
         setActiveDiv(divName);
     };
 
+    useEffect(() => {
+        if (pathName !== "/" && pathName !== "/signin" && pathName !== "/signup" && pathName !== "/forgot_password" && pathName !== "/reset_password") {
+            let token = typeof window !== undefined ? localStorage.getItem("token") : "";
+            if (!token) {
+                router.push("/signin");
+                setActiveDiv('');
+            }
+        }
+    }, [pathName]);
+
+
     function CheckAndDirect(url: string) {
-        let token = typeof window!==undefined ? localStorage.getItem("token") : "";
+        let token = typeof window !== undefined ? localStorage.getItem("token") : "";
         setTimeout(() => {
             if (!token) {
                 router.push("/signin");
@@ -83,28 +107,19 @@ export default function NavBar() {
     useEffect(() => {
         async function profileHandler() {
             try {
-                let token = typeof window!==undefined ? localStorage.getItem("token") : "";
+                let token = typeof window !== undefined ? localStorage.getItem("token") : "";
                 if (token) {
                     setIsSignedIn(true);
 
-                    const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT || '';
+                    const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
-                    const response = await fetch(`${ENDPOINT}/user/me`, {
-                        method: "GET",
-                        headers: {
-                            Authorization: token,
-                            "Content-Type": "application/json",
-                        },
-                    });
-
-                    const data = await response.json();
+                    const data = await getProfile();
 
                     if (data?.id) {
                         setIsSignedIn(true);
                         if (data.dpURL) {
                             setImg(ENDPOINT + "/" + data.dpURL);
                         }
-                        // console.log(img);
                         setName(data.name);
                     } else {
                         setIsSignedIn(false);
@@ -145,11 +160,10 @@ export default function NavBar() {
                     }}
                 />
                 <div
-                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer ${
-                        activeDiv === "mathPractice"
+                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer ${activeDiv === "mathPractice"
                             ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
                             : "text-slate-500"
-                    }`}
+                        }`}
                     onClick={() => {
                         handleDivClick("mathPractice");
                         CheckAndDirect("/math_practice");
@@ -161,11 +175,10 @@ export default function NavBar() {
                     </p>
                 </div>
                 <div
-                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer   ${
-                        activeDiv === "wordPractice"
+                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer   ${activeDiv === "wordPractice"
                             ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
                             : "text-slate-500"
-                    }`}
+                        }`}
                     onClick={() => {
                         handleDivClick("wordPractice");
                         // CheckAndDirect("/word_practice");
@@ -177,11 +190,10 @@ export default function NavBar() {
                     </p>
                 </div>
                 <div
-                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer   ${
-                        activeDiv === "arAnimal"
+                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer   ${activeDiv === "arAnimal"
                             ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
                             : "text-slate-500"
-                    }`}
+                        }`}
                     onClick={() => {
                         handleDivClick("arAnimal");
                         CheckAndDirect("/ar_animal");
@@ -193,11 +205,10 @@ export default function NavBar() {
                     </p>
                 </div>
                 <div
-                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer   ${
-                        activeDiv === "storyTelling"
+                    className={`hidden px-2 lg:flex justify-center items-center mx-4 cursor-pointer   ${activeDiv === "storyTelling"
                             ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
                             : "text-slate-500"
-                    }`}
+                        }`}
                     onClick={() => {
                         handleDivClick("storyTelling");
                         // CheckAndDirect("/story_telling");
@@ -222,13 +233,12 @@ export default function NavBar() {
                 {isSignedIn && (
                     <div className="hidden lg:flex justify-center items-center mx-2 cursor-pointer">
                         <img
-                            src={img ? img : "/default_profile.png"}
+                            src={img ? img : "/default_profile.jpg"}
                             alt="profile pic"
-                            className={`${
-                                path == "profile" && "hidden"
-                            } w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full mx-3`}
+                            className={`${path == "profile" && "hidden"
+                                } w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full mx-3`}
                             onClick={() => {
-                                // CheckAndDirect("/profile")
+                                CheckAndDirect("/profile")
                             }}
                         />
                         <Button
@@ -280,19 +290,17 @@ export default function NavBar() {
                     {isSignedIn && (
                         <div className="flex flex-col justify-center items-center mx-4 cursor-pointer">
                             <img
-                                src={img ? img : "default_profile.png"}
+                                src={img ? img : "default_profile.jpg"}
                                 alt="profile pic"
-                                className={`${
-                                    path === "profile" && "hidden"
-                                } w-[4rem] h-[4rem] border-2 border-[var(--sec-bg)] rounded-full my-2`}
+                                className={`${path === "profile" && "hidden"
+                                    } w-[4rem] h-[4rem] border-2 border-[var(--sec-bg)] rounded-full my-2`}
                                 onClick={() => {
-                                    // CheckAndDirect("/profile")
+                                    CheckAndDirect("/profile")
                                 }}
                             />
                             <p
-                                className={`${
-                                    path === "profile" && "hidden"
-                                } text-md text-[var(--sec-bg)] font-semibold my-2`}
+                                className={`${path === "profile" && "hidden"
+                                    } text-md text-[var(--sec-bg)] font-semibold my-2`}
                             >
                                 {name}
                             </p>
@@ -305,11 +313,10 @@ export default function NavBar() {
                         </div>
                     )}
                     <div
-                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${
-                            activeDiv === "mathPractice"
+                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === "mathPractice"
                                 ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
                                 : "text-slate-500"
-                        }`}
+                            }`}
                         onClick={() => {
                             handleDivClick("mathPractice");
                             // CheckAndDirect("/math_practice");
@@ -321,11 +328,10 @@ export default function NavBar() {
                         </p>
                     </div>
                     <div
-                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${
-                            activeDiv === "wordPractice"
+                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === "wordPractice"
                                 ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
                                 : "text-slate-500"
-                        }`}
+                            }`}
                         onClick={() => {
                             handleDivClick("wordPractice");
                             // CheckAndDirect("/word_practice");
@@ -337,11 +343,10 @@ export default function NavBar() {
                         </p>
                     </div>
                     <div
-                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${
-                            activeDiv === "arAnimal"
+                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === "arAnimal"
                                 ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
                                 : "text-slate-500"
-                        }`}
+                            }`}
                         onClick={() => {
                             handleDivClick("arAnimal");
                             CheckAndDirect("/ar_animal");
@@ -353,11 +358,10 @@ export default function NavBar() {
                         </p>
                     </div>
                     <div
-                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${
-                            activeDiv === "storyTelling"
+                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === "storyTelling"
                                 ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
                                 : "text-slate-500"
-                        }`}
+                            }`}
                         onClick={() => {
                             handleDivClick("storyTelling");
                             // CheckAndDirect("/story_telling");

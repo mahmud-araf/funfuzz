@@ -3,7 +3,7 @@
 import AR_Context from "@/contexts/AR_Context";
 import { generateAnimalDetails } from "@/lib/gemini";
 import type { AR_AnimalDetails } from "@/types/AR_Type";
-import { useContext, useEffect, useState, Fragment } from "react";
+import { useContext, useEffect, useState } from "react";
 
 export default function AR_AnimalDetails() {
 

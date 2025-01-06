@@ -8,7 +8,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { SignIn_ContextProvider } from "@/contexts/SignIn_Context";
 export const metadata: Metadata = {
-  title: "FunFizz",
+  title: "FunFuzz",
   description: "A Web app for kids",
 };
 
