@@ -2,13 +2,91 @@
 
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import animation from "@/lottie/math.json";
 import { sriracha, open_sans } from "@/lib/font";
+import useMath from "@/hooks/useMath";
+import { MathQuiz_Details } from "@/types/Math_Type";
+import LoadingComponent from "./LoadingComponent";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 export default function MathDifficulty() {
     const router = useRouter();
+    const { getMath } = useMath();
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+
+    const handleDifficultySelect = async (type: string) => {
+        setLoading(true);
+        setError(null); // Clear any existing errors
+
+        try {
+            const data = await getMath(type);
+
+            if (Array.isArray(data)) {
+                const formattedData = data.map(
+                    (item: MathQuiz_Details, index: number) => ({
+                        id: index + 1,
+                        query: item.query,
+                        answer: item.answer,
+                        type: item.type,
+                        options: item.options,
+                    })
+                );
+
+                // Save data to sessionStorage
+                if (typeof window !== "undefined") {
+                    sessionStorage.setItem(
+                        "mathData",
+                        JSON.stringify(formattedData)
+                    );
+                }
+
+                // Navigate to the quiz page with the type as a query parameter
+                router.push(`/math_quiz?type=${type}`);
+            } else {
+                // Handle the case when the data is not an array (e.g., a message or empty data)
+                if (data?.message) {
+                    toast.error(
+                        <div className="flex items-center gap-2">
+                            <span>
+                                {data?.message
+                                    ? data?.message
+                                    : "No quiz available for this type"}
+                            </span>
+                        </div>,
+                        {
+                            position: "bottom-right",
+                            autoClose: 3000,
+                        }
+                    );
+                } else {
+                    toast.error(
+                        <div className="flex items-center gap-2">
+                            <span>
+                                {data?.message
+                                    ? data?.message
+                                    : "No quiz available for this type"}
+                            </span>
+                        </div>,
+                        {
+                            position: "bottom-right",
+                            autoClose: 3000,
+                        }
+                    );
+                }
+            }
+        } catch (err) {
+            console.error("Failed to fetch math quiz data:", err);
+            setError("Failed to load quiz data. Please try again.");
+            toast.error("Failed to load quiz data. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <div className="outer-container flex flex-col min-h-screen p-8 bg-white">
@@ -21,19 +99,33 @@ export default function MathDifficulty() {
                             Select a difficulty level:
                         </p>
                     </div>
+                    {error && (
+                        <p className="text-red-500 text-sm mt-2">{error}</p>
+                    )}
                     <div className="buttons-container mt-12">
                         <ul className="difficulty-list">
-                            <li className="li" data-icon="E" onClick={() => {router.push("/math_quiz")}}>
-                                <p>Easy</p>
-                            </li>
-                            <li className="li" data-icon="M" onClick={() => {router.push("/math_quiz")}}>
-                                <p>Medium</p>
-                            </li>
-                            <li className="li" data-icon="H" onClick={() => {router.push("/math_quiz")}}>
-                                <p>Hard</p>
-                            </li>
+                            {["easy", "medium", "hard"].map((type) => (
+                                <li
+                                    key={type}
+                                    className={`li ${
+                                        loading
+                                            ? "cursor-not-allowed opacity-50"
+                                            : "cursor-pointer"
+                                    }`}
+                                    data-icon={type.charAt(0).toUpperCase()}
+                                    onClick={() =>
+                                        !loading && handleDifficultySelect(type)
+                                    }
+                                >
+                                    <p>
+                                        {type.charAt(0).toUpperCase() +
+                                            type.slice(1)}
+                                    </p>
+                                </li>
+                            ))}
                         </ul>
                     </div>
+                    {loading && <LoadingComponent />}
                 </div>
                 <div className="hidden md:block mt-5 md:mt-0">
                     <Lottie
@@ -42,6 +134,19 @@ export default function MathDifficulty() {
                     />
                 </div>
             </div>
+            {/* Toast Container for displaying notifications */}
+            <ToastContainer
+                position="bottom-left"
+                autoClose={3000}
+                hideProgressBar={false}
+                newestOnTop={false}
+                closeOnClick
+                rtl={false}
+                pauseOnFocusLoss
+                draggable
+                pauseOnHover
+                theme="light"
+            />
         </div>
     );
 }
