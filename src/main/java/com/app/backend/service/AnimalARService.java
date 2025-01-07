@@ -62,24 +62,21 @@ public class AnimalARService implements BasicService {
     {
         AnimalAR animalAR = animalARRepository.findById(id).orElseThrow(() -> new NoSuchElementException("AnimalAR with id " + id + " does not exist"));
 
-        if(file == null && file.getOriginalFilename() == null && !file.getOriginalFilename().endsWith(ModelExtension)) {
-            throw new IllegalStateException("File type should be " + ModelExtension);
-        }
-
-        if(!animalAR.getName().equals(name) && name != null) {
+        if(name != null) {
             animalAR.setName(name);
         }
 
-        String fileName = animalAR.getName()+ModelExtension;
-       
-        fileSystemUtil.delete(animalAR.getModelURL());
+        if(file != null) {
+            if(file.getOriginalFilename() == null || !file.getOriginalFilename().endsWith(ModelExtension)) {
+                throw new IllegalStateException("File type should be " + ModelExtension);
+            }
 
-        fileSystemUtil.store(ModelDIR, file, fileName);
-
-        
-
-        String url = ModelDIR + "/" + fileName;
-        animalAR.setModelURL(url);
+            String fileName = animalAR.getName() + ModelExtension;
+            fileSystemUtil.delete(animalAR.getModelURL());
+            fileSystemUtil.store(ModelDIR, file, fileName);
+            String url = ModelDIR + "/" + fileName;
+            animalAR.setModelURL(url);
+        }
 
         animalARRepository.save(animalAR);
     }

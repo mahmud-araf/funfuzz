@@ -36,6 +36,15 @@ public class MathQueryService implements BasicService {
         MathQuery mathQuery = modelMapper.map(mathQueryRequest, MathQuery.class);
         mathQueryRepository.save(mathQuery);
     }
+
+    @CacheEvict(value = "math-query", allEntries = true)
+    public void updateMathQuery(Long id, MathQueryRequest mathQueryRequest) throws Exception {
+        MathQuery mathQuery = mathQueryRepository.findById(id).orElseThrow(() -> new Exception("MathQuery with id " + id + " does not exist."));
+        mathQuery.setQuery(mathQueryRequest.getQuery());
+        mathQuery.setAnswer(mathQueryRequest.getAnswer());
+        mathQuery.setType(mathQueryRequest.getType());
+        mathQueryRepository.save(mathQuery);
+    }
     
     @Cacheable(value = "math-query", key = "#type")    
     public List<MathQueryResponse> getMathQueries(String type) {

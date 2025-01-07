@@ -38,10 +38,7 @@ public class UserController {
 
     @GetMapping("/all")
     public ResponseEntity<?> getAllUsers() {
-
-        var userResponses = userService.getAllUsers();
-
-        return ResponseEntity.ok(userResponses);
+        return ResponseEntity.ok(userService.getAllUsers());
     }
 
     @PutMapping(path = "/profile-pic/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

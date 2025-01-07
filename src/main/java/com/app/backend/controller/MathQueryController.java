@@ -35,6 +35,16 @@ public class MathQueryController {
         }
     }
 
+    @PutMapping("/math-quiz/{id}")
+    public ResponseEntity<?> updateMathQuery(@PathVariable Long id, @RequestBody MathQueryRequest mathQueryRequest) {
+        try {
+            mathQueryService.updateMathQuery(id,mathQueryRequest);
+            return new ResponseEntity<>(AppResponse.builder().type("success").message("Query updated successfully").build(),HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(),HttpStatus.BAD_REQUEST);
+        }
+    }
+
     @GetMapping("/math-quiz/{type}")
     public ResponseEntity<?> getMathQueries(@PathVariable String type) {
         return new ResponseEntity<>(mathQueryService.getMathQueries(type), HttpStatus.OK);

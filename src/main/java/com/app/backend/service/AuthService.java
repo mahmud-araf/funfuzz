@@ -77,6 +77,15 @@ public class AuthService implements BasicService {
         userRepository.save(user);
     }
 
+    public void adminSignUp(SignUpRequest signUpRequest) throws Exception {
+        User user = modelMapper.map(signUpRequest, User.class);
+        user.setPassword(passwordEncoder.encode(signUpRequest.getPassword()));
+        user.setRole(Role.ROLE_ADMIN);
+        user.setAccountVerified(true);
+        user.setBanned(false);
+        userRepository.save(user);
+    }
+
     public boolean checkBan(String email) {
         User user = userRepository.findByEmail(email).orElse(null);
         if (user != null) {

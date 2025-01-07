@@ -78,6 +78,16 @@ public class AuthController {
 
     }
 
+    @PostMapping("/admin/signup")
+    public ResponseEntity<?> adminSignUp(@RequestBody SignUpRequest signUpRequest) {
+        try {
+            authService.adminSignUp(signUpRequest);
+            return new ResponseEntity<>(AppResponse.builder().type("success").message("Admin sign up successful").build(), HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message("Admin sign up failed").build(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
     @PutMapping("/change-password")
     public ResponseEntity<?> changePassword(@RequestBody ChangePasswordRequest changePasswordRequest) {
         try {
