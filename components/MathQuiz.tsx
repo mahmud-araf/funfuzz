@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { open_sans } from "@/lib/font";
 import { useSearchParams } from "next/navigation";
-import useMath from "@/hooks/useMath";
+import useMath from "@/hooks/useMath"
 import { MathQuiz_Details } from "@/types/Math_Type";
 import { useRouter } from "next/navigation";
 import LoadingComponent from "./LoadingComponent";
@@ -77,7 +77,7 @@ export default function MathQuiz() {
 
             // After showing the results, redirect to the math difficulty page when the button is pressed
             const redirectToDifficulty = () => {
-                router.push("/math_practice");
+                router.push("/math_difficulty");
             };
 
             // Trigger redirect after a short delay (to give user time to see the results)

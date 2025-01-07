@@ -29,6 +29,64 @@ export default function SignUp() {
     const { setSignIn } = signin_context;
 
     async function signupHandler() {
+        // Check for empty fields
+        if (!name || !email || !password || !phone || !address) {
+            toast.warning(
+                <div className="flex items-center gap-2">
+                    <span>All fields are required. Please fill in all the information.</span>
+                </div>,
+                {
+                    position: "bottom-right",
+                    autoClose: 3000,
+                }
+            );
+            return;
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            toast.warning(
+                <div className="flex items-center gap-2">
+                    <span>Please enter a valid email address.</span>
+                </div>,
+                {
+                    position: "bottom-right",
+                    autoClose: 3000,
+                }
+            );
+            return;
+        }
+
+        // Phone validation (basic)
+        const phoneRegex = /^\d{10,}$/;
+        if (!phoneRegex.test(phone.replace(/[^0-9]/g, ''))) {
+            toast.warning(
+                <div className="flex items-center gap-2">
+                    <span>Please enter a valid phone number (at least 10 digits).</span>
+                </div>,
+                {
+                    position: "bottom-right",
+                    autoClose: 3000,
+                }
+            );
+            return;
+        }
+
+        // Password validation (at least 6 characters)
+        if (password.length < 6) {
+            toast.warning(
+                <div className="flex items-center gap-2">
+                    <span>Password must be at least 6 characters long.</span>
+                </div>,
+                {
+                    position: "bottom-right",
+                    autoClose: 3000,
+                }
+            );
+            return;
+        }
+
         const data = await signUp(name, email, password, phone, address);
         console.log(data);
 
@@ -76,14 +134,14 @@ export default function SignUp() {
                     Already have an account?{" "}
                     <Button
                         variant="link"
-                        className="text-[var(--button-1)] hover:text-[var(--button-3)] font-semibold"
+                        className="text-[var(--button-1)] hover:text-[var(--button-2)] font-semibold"
                         onClick={() => router.push("/signin")}
                     >
                         Sign in
                     </Button>
                 </p>
 
-                <form className="space-y-6">
+                <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {/* Left Column */}
                         <div className="space-y-4">

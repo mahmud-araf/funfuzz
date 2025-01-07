@@ -162,7 +162,7 @@ export default function NavBar() {
 
                 <div className={navItemClass("mathPractice")} onClick={() => {
                     handleDivClick("mathPractice");
-                    CheckAndDirect("/math_practice");
+                    CheckAndDirect("/math_difficulty");
                 }}>
                     <div className="relative group">
                         <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
@@ -316,7 +316,7 @@ export default function NavBar() {
                             <div className="relative group">
                                 <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md"></div>
                                 <img
-                                    src={img ? img : "default_profile.jpg"}
+                                    src={img ? img : "/default_profile.jpg"}
                                     alt="profile pic"
                                     className={`${path === "profile" && "hidden"} relative w-[4rem] h-[4rem] border-2 border-[var(--sec-bg)] rounded-full my-2 transform group-hover:scale-105 duration-300`}
                                     onClick={() => {
@@ -346,7 +346,7 @@ export default function NavBar() {
                             }`}
                             onClick={() => {
                                 handleDivClick("mathPractice");
-                                CheckAndDirect("/math_practice");
+                                CheckAndDirect("/math_difficulty");
                             }}
                         >
                             <div className="absolute inset-0 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>

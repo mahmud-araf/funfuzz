@@ -30,7 +30,7 @@ export default function Footer() {
                                 </a>
                             </li>
                             <li>
-                                <a href="/math_practice" className="text-[var(--sec-bg)] hover:text-[var(--button-1)] hover:underline transition-colors duration-300">
+                                <a href="/math_difficulty" className="text-[var(--sec-bg)] hover:text-[var(--button-1)] hover:underline transition-colors duration-300">
                                     Math Practice
                                 </a>
                             </li>

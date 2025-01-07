@@ -38,6 +38,13 @@ export default function AR_AnimalSelection() {
         animal.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
+    useEffect(() => {
+        if (filteredAnimals.length > 0) {
+            setSelectedAnimal(filteredAnimals[0].name);
+            setAR_Animal(filteredAnimals[0]);
+        }
+    }, [searchTerm]);
+
     const handleScroll = () => {
         if (containerRef.current) {
             const scrollPosition = containerRef.current.scrollLeft;
@@ -84,25 +91,21 @@ export default function AR_AnimalSelection() {
 
                 <div
                     ref={containerRef}
-                    className="flex overflow-hidden w-full h-full"
+                    className="flex overflow-x-auto overflow-y-hidden w-full h-full scrollbar-hide snap-x snap-mandatory"
                     onScroll={handleScroll}
                     style={{
-                        scrollSnapType: 'x mandatory',
-                        scrollBehavior: 'smooth'
+                        scrollBehavior: 'smooth',
+                        WebkitOverflowScrolling: 'touch'
                     }}
                 >
                     {filteredAnimals.map((animal) => (
                         <div
                             key={animal.id}
-                            className={cn(
-                                "flex-shrink-0",
-                                "w-full min-w-full flex justify-center items-center",
-                                "scroll-snap-align-center scroll-snap-stop-always"
-                            )}
+                            className="flex-shrink-0 flex items-center justify-center w-full snap-center"
                         >
                             <div
                                 className={cn(
-                                    "w-[150px] md:w-[200px] py-2 md:py-3 px-3 md:px-4 rounded-xl shadow-xl transition-all duration-300",
+                                    "w-[150px] md:w-[200px] py-2 md:py-3 px-3 md:px-4 rounded-xl shadow-xl transition-all duration-200",
                                     selectedAnimal === animal.name 
                                         ? "bg-[var(--sec-bg)] text-white scale-105" 
                                         : "bg-white text-[var(--sec-bg)]"

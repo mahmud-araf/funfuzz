@@ -91,9 +91,9 @@ export default function MathDifficulty() {
         <div className="outer-container flex flex-col min-h-screen  mt-1 bg-white">
             <div className="flex justify-between items-center w-full gap-8">
                 <div className="difficulty-container flex flex-col items-center bg-gray-100 pt-2 px-4 relative flex-1 max-w-xl">
-                    <div className="top-0 left-0 pt-2 px-4">
+                    <div className="top-0 left-0 pt-2 px-4 pb-4">
                         <p
-                            className={`${sriracha.className} text-3xl text-[var(--p-bg)] font-bold text-nowrap`}
+                            className={`${sriracha.className} text-3xl text-[var(--sec-bg)] font-bold text-nowrap`}
                         >
                             Select a difficulty level:
                         </p>

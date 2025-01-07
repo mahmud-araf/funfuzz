@@ -11,7 +11,7 @@ const features = [
         name: "Math Practice",
         description: "Children can explore math through engaging, interactive exercises tailored to their interests and skill levels. They choose their favorite problem types, adjust the difficulty, and receive instant feedback with correct solutions. At the end, they’ll see their total score, offering a fun way to track progress and celebrate improvement.",
         image: "/math_practice.png",
-        path: "/math_practice",
+        path: "/math_difficulty",
         div: "mathPractice"
     },
     {
