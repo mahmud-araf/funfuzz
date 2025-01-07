@@ -159,10 +159,11 @@ export default function Profile() {
     };
 
     return (
-        <div className="min-h-screen flex flex-col md:flex-row p-2 md:p-5 bg-gray-100 rounded-lg shadow-lg">
+        <div className="min-h-screen flex flex-col md:flex-row p-2 md:p-5 bg-[var(--third-bg)] rounded-lg shadow-lg">
             {/* Left Section: Profile Picture */}
-            <div className="flex flex-col items-center justify-center md:w-1/3 bg-[var(--sec-bg)] p-4 rounded-lg">
-                <div className="relative">
+            <div className="flex flex-col items-center justify-center md:w-1/3 bg-gradient-to-br from-[var(--p-bg)] to-[var(--sec-bg)] p-8 rounded-2xl shadow-xl transform hover:scale-[1.02] transition-all duration-300">
+                <div className="relative group">
+                    <div className="absolute -inset-0.5 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-full opacity-50 group-hover:opacity-100 transition duration-300 blur"></div>
                     <img
                         src={
                             selectedFile
@@ -170,15 +171,15 @@ export default function Profile() {
                                 : profileData?.dpURL ? `${process.env.NEXT_PUBLIC_ENDPOINT}/${profileData?.dpURL}` : "/default_profile.jpg"
                         }
                         alt="Profile Pic"
-                        className="w-36 h-36 md:w-60 md:h-60 rounded-full object-cover border-2 border-gray-300"
+                        className="relative w-36 h-36 md:w-60 md:h-60 rounded-full object-cover border-4 border-white shadow-xl transform group-hover:scale-105 duration-300"
                     />
                     {isEditing && (
                         <div className="absolute bottom-2 right-2">
                             <label
                                 htmlFor="file-input"
-                                className="cursor-pointer  text-white font-bold bg-blue-500 hover:bg-white hover:text-blue-500 px-3 py-1 rounded-lg text-sm transform hover:scale-110 duration-300"
+                                className="cursor-pointer bg-white text-[var(--button-1)] font-bold hover:bg-[var(--button-1)] hover:text-white px-4 py-2 rounded-full text-sm transform hover:scale-110 duration-300 shadow-lg"
                             >
-                                Edit
+                                Change Photo
                             </label>
                             <input
                                 type="file"
@@ -190,21 +191,21 @@ export default function Profile() {
                         </div>
                     )}
                 </div>
-                <p className={`${sriracha.className} mt-4 md:mt-6 text-lg md:text-2xl font-semibold text-white`}>{profileData?.name}</p>
+                <p className={`${sriracha.className} mt-6 text-2xl md:text-3xl font-bold text-white drop-shadow-lg`}>{profileData?.name}</p>
+                <p className="text-white/80 mt-2 text-center">{profileData?.email}</p>
             </div>
 
             {/* Right Section: User Info */}
-
-            <div className="flex-1 bg-white p-9 rounded-lg shadow-md mt-4 md:mt-0 md:ml-6">
-                <h2 className="text-2xl font-bold mb-4 text-gray-700">
-                    {isEditing ? "Edit Profile" : isPasswordChanging ? "Change Password" : "Profile"}
+            <div className="flex-1 bg-white p-8 rounded-2xl shadow-xl mt-4 md:mt-0 md:ml-6 transform hover:scale-[1.01] transition-all duration-300">
+                <h2 className={`${sriracha.className} text-3xl font-bold mb-6 text-[var(--sec-bg)] border-b-2 border-[var(--button-2)] pb-2`}>
+                    {isEditing ? "Edit Profile" : isPasswordChanging ? "Change Password" : "Profile Information"}
                 </h2>
 
                 {
                     !isPasswordChanging ? (
-                        <div className="space-y-5">
-                            <div>
-                                <label className="block text-gray-600">Name</label>
+                        <div className="space-y-6">
+                            <div className="transform hover:scale-[1.02] transition-all duration-300">
+                                <label className="block text-[var(--sec-bg)] font-semibold mb-1">Name</label>
                                 <input
                                     type="text"
                                     name="name"
@@ -215,22 +216,21 @@ export default function Profile() {
                                         }
                                     }}
                                     disabled={!isEditing}
-                                    className={`w-full px-4 py-2 mt-1 rounded-lg border ${isEditing ? "border-blue-500" : "border-gray-300"
-                                        }`}
+                                    className={`w-full px-4 py-3 rounded-xl border-2 focus:ring-2 focus:ring-[var(--button-2)] outline-none ${isEditing ? "border-[var(--button-2)]" : "border-gray-200"} ${!isEditing && "bg-gray-50"}`}
                                 />
                             </div>
-                            <div>
-                                <label className="block text-gray-600">Email</label>
+                            <div className="transform hover:scale-[1.02] transition-all duration-300">
+                                <label className="block text-[var(--sec-bg)] font-semibold mb-1">Email</label>
                                 <input
                                     type="email"
                                     name="email"
                                     value={profileData?.email}
                                     disabled={true}
-                                    className={`w-full px-4 py-2 mt-1 rounded-lg border border-gray-300`}
+                                    className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-gray-50"
                                 />
                             </div>
-                            <div>
-                                <label className="block text-gray-600">Phone</label>
+                            <div className="transform hover:scale-[1.02] transition-all duration-300">
+                                <label className="block text-[var(--sec-bg)] font-semibold mb-1">Phone</label>
                                 <input
                                     type="text"
                                     name="phone"
@@ -241,12 +241,11 @@ export default function Profile() {
                                         }
                                     }}
                                     disabled={!isEditing}
-                                    className={`w-full px-4 py-2 mt-1 rounded-lg border ${isEditing ? "border-blue-500" : "border-gray-300"
-                                        }`}
+                                    className={`w-full px-4 py-3 rounded-xl border-2 focus:ring-2 focus:ring-[var(--button-2)] outline-none ${isEditing ? "border-[var(--button-2)]" : "border-gray-200"} ${!isEditing && "bg-gray-50"}`}
                                 />
                             </div>
-                            <div>
-                                <label className="block text-gray-600">Address</label>
+                            <div className="transform hover:scale-[1.02] transition-all duration-300">
+                                <label className="block text-[var(--sec-bg)] font-semibold mb-1">Address</label>
                                 <input
                                     type="text"
                                     name="address"
@@ -255,72 +254,58 @@ export default function Profile() {
                                         if (profileData) {
                                             setProfileData({ ...profileData, address: e.target.value });
                                         }
-                                    }
-                                    }
+                                    }}
                                     disabled={!isEditing}
-                                    className={`w-full px-4 py-2 mt-1 rounded-lg border ${isEditing ? "border-blue-500" : "border-gray-300"
-                                        }`}
+                                    className={`w-full px-4 py-3 rounded-xl border-2 focus:ring-2 focus:ring-[var(--button-2)] outline-none ${isEditing ? "border-[var(--button-2)]" : "border-gray-200"} ${!isEditing && "bg-gray-50"}`}
                                 />
                             </div>
                         </div>
-                    ) :
-                        (
-                            <div className="space-y-5">
-                                <div>
-                                    <label className="block text-gray-600">Old Password</label>
-                                    <input
-                                        type="text"
-                                        name="name"
-                                        value={oldPassword}
-                                        onChange={(e) => setOldPassword(e.target.value)}
-                                        disabled={!isPasswordChanging}
-                                        className={`w-full px-4 py-2 mt-1 rounded-lg border ${isPasswordChanging ? "border-blue-500" : "border-gray-300"
-                                            }`}
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-gray-600">New Password</label>
-                                    <input
-                                        type="email"
-                                        name="email"
-                                        value={newPassword}
-                                        onChange={(e) => setNewPassword(e.target.value)}
-                                        disabled={!isPasswordChanging}
-                                        className={`w-full px-4 py-2 mt-1 rounded-lg border ${isPasswordChanging ? "border-blue-500" : "border-gray-300"
-                                            }`}
-                                    />
-                                </div>
+                    ) : (
+                        <div className="space-y-6">
+                            <div className="transform hover:scale-[1.02] transition-all duration-300">
+                                <label className="block text-[var(--sec-bg)] font-semibold mb-1">Old Password</label>
+                                <input
+                                    type="password"
+                                    name="oldPassword"
+                                    value={oldPassword}
+                                    onChange={(e) => setOldPassword(e.target.value)}
+                                    className="w-full px-4 py-3 rounded-xl border-2 border-[var(--button-2)] focus:ring-2 focus:ring-[var(--button-2)] outline-none"
+                                />
                             </div>
-
-                        )
-
+                            <div className="transform hover:scale-[1.02] transition-all duration-300">
+                                <label className="block text-[var(--sec-bg)] font-semibold mb-1">New Password</label>
+                                <input
+                                    type="password"
+                                    name="newPassword"
+                                    value={newPassword}
+                                    onChange={(e) => setNewPassword(e.target.value)}
+                                    className="w-full px-4 py-3 rounded-xl border-2 border-[var(--button-2)] focus:ring-2 focus:ring-[var(--button-2)] outline-none"
+                                />
+                            </div>
+                        </div>
+                    )
                 }
 
-
-                {/* Edit / Save Buttons */}
-                <div className="mt-6 flex justify-end space-x-4">
+                {/* Action Buttons */}
+                <div className="mt-8 flex flex-wrap justify-end gap-4">
                     {isEditing || isPasswordChanging ? (
                         <>
-                            {
-                                isEditing && (
-                                    <button
-                                        onClick={saveChanges}
-                                        className="border-2 border-green-500 text-green-500 font-bold bg-transparent hover:bg-transparent hover:text-green-500 text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
-                                    >
-                                        Save
-                                    </button>
-                                )
-                            }
-                            {
-                                isPasswordChanging && (
-                                    <button
-                                        onClick={saveChanges}
-                                        className="border-2 border-orange-500 text-orange-500 font-bold bg-transparent hover:bg-transparent hover:text-orange-500 text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
-                                    >
-                                        Change
-                                    </button>
-                                )
-                            }
+                            {isEditing && (
+                                <button
+                                    onClick={saveChanges}
+                                    className="border-2 border-green-500 text-green-500 font-bold bg-transparent hover:bg-transparent hover:text-green-500 text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
+                                >
+                                    Save
+                                </button>
+                            )}
+                            {isPasswordChanging && (
+                                <button
+                                    onClick={saveChanges}
+                                    className="border-2 border-orange-500 text-orange-500 font-bold bg-transparent hover:bg-transparent hover:text-orange-500 text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
+                                >
+                                    Change
+                                </button>
+                            )}
                             <button
                                 onClick={cancelEditing}
                                 className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-transparent hover:text-red-500 text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"

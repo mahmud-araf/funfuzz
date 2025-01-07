@@ -2,16 +2,16 @@
 import { useState } from "react";
 import { MdOutlineLockReset } from "react-icons/md";
 import { Button } from "./ui/button";
-import { useRouter, useSearchParams, } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import useAuth from "@/hooks/useAuth";
-export default function ResetPassword() {
+import { sriracha } from "@/lib/font";
 
+export default function ResetPassword() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const email = searchParams.get("email");
-
 
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
@@ -19,9 +19,7 @@ export default function ResetPassword() {
     const {reset_password} = useAuth();
 
     async function resetPasswordHandler() {
-
         if (password !== confirmPassword) {
-
             toast.error(
                 <div className="flex items-center gap-2">
                     <span>Passwords do not match.</span>
@@ -33,9 +31,7 @@ export default function ResetPassword() {
             )
         }
         else {
-
             try {
-                
                 if (email) {
                     const data = await reset_password(email, password);
                     if (data?.type === "success") {
@@ -87,32 +83,60 @@ export default function ResetPassword() {
                 )
             }
         }
-
-
     }
 
-
-
     return (
-        <div className="w-full h-screen flex flex-col justify-center items-center bg-white">
-            <div className="w-[90%] md:w-[60%] h-[60%] bg-[var(--third-bg)] rounded-lg shadow-lg flex flex-col justify-center items-center">
-                <div className="w-full flex justify-start items-center">
-                    <MdOutlineLockReset className="w-6 h-6 text-[var(--sec-bg)] ml-3 mb-2 mr-3" />
-                    <h1 className="mb-2 text-2xl text-[var(--sec-bg)]">Reset Password</h1>
+        <div className="w-full min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4">
+            <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 transform hover:scale-[1.01] transition-all duration-300">
+                <div className="flex items-center gap-2 mb-6 border-b-2 border-[var(--button-2)] pb-2">
+                    <MdOutlineLockReset className="w-8 h-8 text-[var(--sec-bg)]" />
+                    <h2 className={`${sriracha.className} text-3xl font-bold text-[var(--sec-bg)]`}>
+                        Reset Password
+                    </h2>
                 </div>
-                <p className="text-orange-500 my-2">Enter your new password:</p>
-                <input type="password" placeholder="New Password" className="w-5/6 md:w-4/6 p-2 my-2 border-2 border-gray-500 rounded-md" onChange={e => setPassword(e.target.value)} />
-                <p className="text-orange-500 my-2">Confirm your new password:</p>
-                <input type="password" placeholder="Confirm Password" className="w-5/6 md:w-4/6 p-2 my-2 border-2 border-gray-500 rounded-md" onChange={e => setConfirmPassword(e.target.value)} />
-                <div className="flex justify-between items-center w-5/6 md:w-4/6">
-                    <Button className="w-auto bg-red-800 text-md xl:text-lg text-white p-2 mt-5" onClick={() => {
-                        router.push("/signin");
-                    }
-                    }>Back</Button>
-                    <Button className="w-auto bg-[var(--sec-bg)] text-md xl:text-lg text-white p-2 mt-5" onClick={resetPasswordHandler}>Reset Password</Button>
-                </div>
+
+                <form className="space-y-6">
+                    <div className="transform hover:scale-[1.02] transition-all duration-300">
+                        <label className="block text-[var(--sec-bg)] font-semibold mb-2">
+                            New Password
+                        </label>
+                        <input
+                            type="password"
+                            placeholder="Enter your new password"
+                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
+                            onChange={e => setPassword(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="transform hover:scale-[1.02] transition-all duration-300">
+                        <label className="block text-[var(--sec-bg)] font-semibold mb-2">
+                            Confirm Password
+                        </label>
+                        <input
+                            type="password"
+                            placeholder="Confirm your new password"
+                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
+                            onChange={e => setConfirmPassword(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="flex justify-between gap-4 mt-8">
+                        <Button
+                            onClick={() => router.push("/signin")}
+                            className="flex-1 border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-red-500 hover:text-white text-md px-4 py-2 rounded-lg transform hover:scale-105 duration-300"
+                        >
+                            Back
+                        </Button>
+                        <Button
+                            onClick={resetPasswordHandler}
+                            className="flex-1 border-2 border-[var(--button-1)] text-[var(--button-1)] font-bold bg-transparent hover:bg-[var(--button-1)] hover:text-white text-md px-4 py-2 rounded-lg transform hover:scale-105 duration-300"
+                        >
+                            Reset Password
+                        </Button>
+                    </div>
+                </form>
             </div>
             <ToastContainer />
         </div>
-    )
-};
+    );
+}

@@ -92,87 +92,100 @@ export default function MathQuiz() {
     const currentQuestion = questions[currentQuestionIndex];
 
     return (
-        <div className="flex flex-col min-h-screen p-4 md:p-8 bg-gray-50 justify-center items-center">
-            <div className="question-container bg-white p-6 md:p-8 shadow-md rounded-md transform transition-transform duration-500 hover:scale-105 hover:rotate-1 w-full max-w-md md:max-w-lg">
-                <h1
-                    className={`${open_sans.className} text-xl md:text-2xl font-bold mb-4 md:mb-6 text-center`}
-                >
-                    Question {currentQuestionIndex + 1} of {questions.length}
-                </h1>
-                <p className="text-md md:text-3xl text-nowrap select-none mb-3 md:mb-4 text-center">
-                    {currentQuestion.query}
-                </p>
-                <ul className="options-list space-y-3 md:space-y-4">
+        <div className="flex flex-col min-h-screen p-4 md:p-8 bg-gradient-to-br from-blue-50 to-purple-50 justify-center items-center">
+            <div className="question-container bg-white p-8 shadow-xl rounded-2xl transform transition-all duration-500 hover:scale-102 w-full max-w-md md:max-w-lg border border-gray-100">
+                <div className="mb-6">
+                    <div className="w-full bg-gray-200 rounded-full h-2">
+                        <div 
+                            className="bg-blue-500 h-2 rounded-full transition-all duration-300" 
+                            style={{ width: `${((currentQuestionIndex + 1) / questions.length) * 100}%` }}
+                        ></div>
+                    </div>
+                    <h1 className={`${open_sans.className} text-xl md:text-2xl font-bold mt-4 text-center text-gray-800`}>
+                        Question {currentQuestionIndex + 1} of {questions.length}
+                    </h1>
+                </div>
+                <div className="bg-blue-50 p-6 rounded-xl mb-6">
+                    <p className="text-md md:text-3xl font-semibold text-gray-800 select-none text-center">
+                        {currentQuestion.query} ?
+                    </p>
+                </div>
+                <ul className="options-list space-y-4">
                     {currentQuestion.options.map((option, index) => (
                         <li
                             key={index}
-                            className={`p-3 md:p-4 border rounded-md cursor-pointer transition-all transform shadow-lg text-center ${
+                            className={`p-4 border-2 rounded-xl cursor-pointer transition-all duration-300 transform text-center ${
                                 selectedOption === index
-                                    ? "bg-blue-100 border-blue-500"
-                                    : "hover:bg-gray-200 hover:scale-110"
+                                    ? "bg-blue-500 text-white border-blue-600 scale-105 shadow-lg"
+                                    : "hover:bg-blue-100 hover:border-blue-300 hover:scale-102 border-gray-200"
                             }`}
                             onClick={() => handleOptionSelect(index)}
                         >
-                            {option}
+                            <span className="text-lg">{option}</span>
                         </li>
                     ))}
                 </ul>
                 <button
-                    className="mt-5 md:mt-6 px-5 md:px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition-all transform hover:scale-105 w-full"
+                    className="mt-8 px-8 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all transform hover:scale-105 w-full font-semibold shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
                     onClick={handleSubmit}
+                    disabled={selectedOption === null}
                 >
-                    Submit
+                    Submit Answer
                 </button>
             </div>
 
             {showModal && (
-                <div className="modal fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 transition-opacity duration-300">
-                    <div className="bg-white p-6 md:p-8 rounded-md shadow-lg w-full max-w-sm md:max-w-md">
-                        <h2 className="text-xl md:text-2xl font-bold mb-4 text-center">
-                            {isCorrect ? "Correct!" : "Wrong!"}
-                        </h2>
-
-                        {/* Only show the progress circle for the final modal */}
-                        {currentQuestionIndex === questions.length - 1 && (
-                            <div className="flex justify-center mb-4">
-                                <div
-                                    className="relative flex items-center justify-center w-24 h-24 rounded-full"
-                                    style={{
-                                        background: `conic-gradient(
-                                #3b82f6 ${
-                                    (correctAnswers / questions.length) * 100
-                                }%, 
-                                #f3f4f6 ${
-                                    (correctAnswers / questions.length) * 100
-                                }%)`,
-                                    }}
-                                >
-                                    <div className="absolute text-xl font-semibold">
-                                        {Math.round(
-                                            (correctAnswers /
-                                                questions.length) *
-                                                100
-                                        )}
-                                        %
+                <div className="modal fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm transition-opacity duration-300 z-50">
+                    <div className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm md:max-w-md transform transition-all duration-500 scale-100">
+                        {currentQuestionIndex === questions.length - 1 ? (
+                            <>
+                                <h2 className={`text-2xl md:text-3xl font-bold mb-6 text-center ${(correctAnswers / questions.length) * 100 >= 70 ? 'text-green-500' : 'text-yellow-500'}`}>
+                                    {(correctAnswers / questions.length) * 100 >= 70 
+                                        ? "🎉 Congratulations! 🎉" 
+                                        : "🌟 Good Try! 🌟"}
+                                </h2>
+                                <div className="flex justify-center mb-6">
+                                    <div className="relative flex items-center justify-center w-32 h-32 rounded-full">
+                                        <div
+                                            className="absolute w-full h-full rounded-full"
+                                            style={{
+                                                background: `conic-gradient(
+                                                    ${(correctAnswers / questions.length) * 100 >= 70 ? '#22c55e' : '#f59e0b'} ${
+                                                    (correctAnswers / questions.length) * 100
+                                                }%, 
+                                                #f3f4f6 ${(correctAnswers / questions.length) * 100}%)`,
+                                                transition: 'all 0.5s ease-in-out'
+                                            }}
+                                        ></div>
+                                        <div className="relative flex flex-col items-center justify-center w-28 h-28 rounded-full bg-white">
+                                            <span className="text-3xl font-bold">
+                                                {Math.round((correctAnswers / questions.length) * 100)}%
+                                            </span>
+                                            <span className="text-sm text-gray-500">Score</span>
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        )}
-
-                        {/* Display correct answers percentage */}
-                        {currentQuestionIndex === questions.length - 1 && (
-                            <p className="text-center mb-4">
-                                You answered {correctAnswers} out of{" "}
-                                {questions.length} questions correctly.
-                            </p>
+                                <p className="text-center mb-4 text-gray-600">
+                                    You got {correctAnswers} out of {questions.length} questions right!
+                                </p>
+                                <p className="text-center mb-6 text-gray-600 italic">
+                                    {(correctAnswers / questions.length) * 100 >= 70 
+                                        ? "Amazing work! You've mastered this level! 🏆" 
+                                        : "Keep practicing! You're getting better! 💪"}
+                                </p>
+                            </>
+                        ) : (
+                            <h2 className={`text-2xl md:text-3xl font-bold mb-6 text-center ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>
+                                {isCorrect ? "✅ Correct!" : "❌ Wrong!"}
+                            </h2>
                         )}
 
                         <button
-                            className="px-5 md:px-6 py-2 bg-green-500 text-white rounded-md hover:bg-green-600 transition-all transform hover:scale-105 w-full"
+                            className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all transform hover:scale-105 w-full font-semibold shadow-md"
                             onClick={handleNextQuestion}
                         >
                             {currentQuestionIndex < questions.length - 1
-                                ? "Next Question"
+                                ? "Next Question →"
                                 : "Finish Quiz"}
                         </button>
                     </div>

@@ -145,208 +145,256 @@ export default function NavBar() {
 
     return (
         <div className={`${sriracha.className}`}>
-            <div className="bg-white w-full flex justify-between items-center shadow-lg p-2 overflow-x-hidden">
-                <img
-                    src="/logo.png"
-                    alt="logo"
-                    className="cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 border-2 border-[var(--sec-bg)] rounded-full transform hover:rotate-[360deg] duration-500"
-                    onClick={() => {
-                        router.push("/");
-                        setActiveDiv("");
-                        setIsOpen(false);
-                    }}
-                />
+            <div className="bg-gradient-to-r from-white via-[var(--third-bg)] to-white w-full flex justify-between items-center shadow-xl p-2 overflow-x-hidden sticky top-0 z-50">
+                <div className="relative group">
+                    <div className="absolute -inset-1  rounded-full opacity-0 group-hover:opacity-70 transition-all duration-500 blur-md"></div>
+                    <img
+                        src="/logo.png"
+                        alt="logo"
+                        className="relative cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 border-2 border-[var(--sec-bg)] rounded-full transform hover:rotate-[360deg] duration-500"
+                        onClick={() => {
+                            router.push("/");
+                            setActiveDiv("");
+                            setIsOpen(false);
+                        }}
+                    />
+                </div>
+
                 <div className={navItemClass("mathPractice")} onClick={() => {
                     handleDivClick("mathPractice");
                     CheckAndDirect("/math_practice");
                 }}>
-                    <BiMath className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 hover:rotate-[360deg]" />
-                    <p className="cursor-pointer text-sm md:text-lg p-2 ml-2 font-semibold">
-                        Practice Math
-                    </p>
+                    <div className="relative group">
+                        <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                        <div className="relative flex items-center px-4 py-2 rounded-xl">
+                            <BiMath className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
+                            <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
+                                Practice Math
+                            </p>
+                        </div>
+                    </div>
                 </div>
+
                 <div className={navItemClass("wordPractice")} onClick={() => {
                     handleDivClick("wordPractice");
                     // CheckAndDirect("/word_practice");
                 }}>
-                    <LuWholeWord className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 hover:rotate-[360deg]" />
-                    <p className="cursor-pointer text-sm md:text-lg p-2 ml-2 font-semibold">
-                        Practice Word
-                    </p>
+                    <div className="relative group">
+                        <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                        <div className="relative flex items-center px-4 py-2 rounded-xl">
+                            <LuWholeWord className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
+                            <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
+                                Practice Word
+                            </p>
+                        </div>
+                    </div>
                 </div>
+
                 <div className={navItemClass("arAnimal")} onClick={() => {
                     handleDivClick("arAnimal");
                     CheckAndDirect("/ar_animal");
                 }}>
-                    <FaPaw className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 hover:rotate-[360deg]" />
-                    <p className="cursor-pointer text-sm md:text-lg p-2 ml-2 font-semibold">
-                        AR Animals
-                    </p>
+                    <div className="relative group">
+                        <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                        <div className="relative flex items-center px-4 py-2 rounded-xl">
+                            <FaPaw className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
+                            <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
+                                AR Animals
+                            </p>
+                        </div>
+                    </div>
                 </div>
+
                 <div className={navItemClass("storyTelling")} onClick={() => {
                     handleDivClick("storyTelling");
                     // CheckAndDirect("/story_telling");
                 }}>
-                    <FaBookOpen className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 hover:rotate-[360deg]" />
-                    <p className="cursor-pointer text-sm md:text-lg p-2 ml-2 font-semibold">
-
-                        Story Telling
-                    </p>
+                    <div className="relative group">
+                        <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                        <div className="relative flex items-center px-4 py-2 rounded-xl">
+                            <FaBookOpen className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
+                            <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
+                                Story Telling
+                            </p>
+                        </div>
+                    </div>
                 </div>
+
                 {signin && !isSignedIn && (
                     <Button
                         variant="outline"
-                        className={`${open_sans.className} hidden lg:flex border-2 border-[var(--sec-bg)] text-[var(--sec-bg)] font-bold bg-transparent text-sm md:text-lg m-2 transform hover:scale-110 duration-300 hover:bg-transparent hover:text-[var(--sec-bg)]`}
+                        className={`${open_sans.className} hidden lg:flex relative group border-2 border-[var(--sec-bg)] text-[var(--sec-bg)] font-bold bg-transparent text-sm md:text-lg m-2 transform hover:scale-110 duration-300 hover:bg-transparent hover:text-[var(--sec-bg)]`}
                         onClick={() => {
                             router.push("/signin");
                             setIsOpen(false);
                         }}
                     >
-                        Sign In
+                        <div className="absolute -inset-1 rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                        <span className="relative">Sign In</span>
                     </Button>
                 )}
-                {isSignedIn && (
-                    <div className="hidden lg:flex justify-center items-center mx-2 cursor-pointer">
-                        <img
-                            src={img ? img : "/default_profile.jpg"}
-                            alt="profile pic"
-                            className={`${path == "profile" && "hidden"} w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full mx-3`}
 
-                            onClick={() => {
-                                CheckAndDirect("/profile")
-                            }}
-                        />
+                {isSignedIn && (
+                    <div className="hidden lg:flex justify-center items-center mx-2 gap-4">
+                        <div className="relative group cursor-pointer">
+                            <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md"></div>
+                            <img
+                                src={img ? img : "/default_profile.jpg"}
+                                alt="profile pic"
+                                className={`${path == "profile" && "hidden"} relative w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full transform group-hover:scale-105 duration-300`}
+                                onClick={() => {
+                                    CheckAndDirect("/profile")
+                                }}
+                            />
+                        </div>
                         <Button
                             variant="outline"
-                            className={`${open_sans.className} border-2 border-red-800 text-red-800 font-bold bg-transparent text-sm md:text-lg m-2 transform hover:scale-110 duration-300 hover:bg-transparent hover:text-red-800`}
+                            className={`${open_sans.className} relative group border-2 border-red-800 text-red-800 font-bold bg-transparent text-sm md:text-lg transform hover:scale-110 duration-300 hover:bg-transparent hover:text-red-800`}
                             onClick={logoutHandler}
                         >
-                            Log Out
+                            <div className="absolute -inset-1  rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                            <span className="relative">Log Out</span>
                         </Button>
                     </div>
                 )}
-                <div className="lg:hidden flex items-center">
-                    <GiHamburgerMenu
-                        className="text-[var(--sec-bg)] w-[2rem] h-[2rem] cursor-pointer"
-                        onClick={toggleMenu}
-                    />
-                </div>
-            </div>
-            {isOpen && (
-                <div className="fixed shadow-xl top-0 left-0 w-full min-h-screen bg-white flex flex-col justify-start gap-8 items-center z-50 overflow-hidden">
-                    <div className="flex justify-between items-center w-full px-4 py-3 cursor-pointer">
-                        <img
-                            src="/logo.png"
-                            alt="logo"
-                            onClick={() => {
-                                router.push("/");
-                                setActiveDiv("");
-                                setIsOpen(false);
-                            }}
-                            className="w-[3rem] h-[3rem] rounded-full border-2 border-[var(--sec-bg)]"
-                        />
-                        <RxCross2
-                            className="w-[2rem] h-[2rem] cursor-pointer"
+
+                <div className="lg:hidden flex items-center mr-4">
+                    <div className="relative group">
+                        <div className="absolute -inset-2 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                        <GiHamburgerMenu
+                            className="relative text-[var(--sec-bg)] w-[2rem] h-[2rem] cursor-pointer transform group-hover:rotate-180 duration-300"
                             onClick={toggleMenu}
                         />
                     </div>
+                </div>
+            </div>
+
+            {/* Mobile Menu */}
+            {isOpen && (
+                <div className="fixed shadow-xl top-0 left-0 w-full min-h-screen bg-gradient-to-b from-white via-[var(--third-bg)] to-white flex flex-col justify-start gap-8 items-center z-50 overflow-hidden">
+                    <div className="flex justify-between items-center w-full px-4 py-3">
+                        <div className="relative group cursor-pointer">
+                            <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-full opacity-0 group-hover:opacity-70 transition-all duration-500 blur-md"></div>
+                            <img
+                                src="/logo.png"
+                                alt="logo"
+                                onClick={() => {
+                                    router.push("/");
+                                    setActiveDiv("");
+                                    setIsOpen(false);
+                                }}
+                                className="relative w-[3rem] h-[3rem] rounded-full border-2 border-[var(--sec-bg)] transform group-hover:rotate-[360deg] duration-500"
+                            />
+                        </div>
+                        <div className="relative group">
+                            <div className="absolute -inset-2  rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                            <RxCross2
+                                className="relative w-[2rem] h-[2rem] cursor-pointer text-[var(--sec-bg)] transform group-hover:rotate-180 duration-300"
+                                onClick={toggleMenu}
+                            />
+                        </div>
+                    </div>
+
                     <div className="flex justify-center items-center p-2">
                         {signin && !isSignedIn && (
                             <Button
                                 variant="outline"
-                                className={`${open_sans.className} border-2 border-[var(--sec-bg)] text-[var(--sec-bg)] font-bold bg-transparent text-sm hover:bg-transparent hover:text-[var(--sec-bg)]`}
+                                className={`${open_sans.className} relative group border-2 border-[var(--sec-bg)] text-[var(--sec-bg)] font-bold bg-transparent text-sm hover:bg-transparent hover:text-[var(--sec-bg)] transform hover:scale-110 duration-300`}
                                 onClick={() => {
                                     router.push("/signin");
                                     setIsOpen(false);
                                 }}
                             >
-                                Sign In
+                                <div className="absolute -inset-1  rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                                <span className="relative">Sign In</span>
                             </Button>
                         )}
                     </div>
+
                     {isSignedIn && (
                         <div className="flex flex-col justify-center items-center mx-4 cursor-pointer">
-                            <img
-                                src={img ? img : "default_profile.jpg"}
-                                alt="profile pic"
-                                className={`${path === "profile" && "hidden"} w-[4rem] h-[4rem] border-2 border-[var(--sec-bg)] rounded-full my-2`}
-                                onClick={() => {
-                                    CheckAndDirect("/profile")
-                                }}
-                            />
-                            <p
-                                className={`${path === "profile" && "hidden"} text-md text-[var(--sec-bg)] font-semibold my-2`}
-                            >
+                            <div className="relative group">
+                                <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md"></div>
+                                <img
+                                    src={img ? img : "default_profile.jpg"}
+                                    alt="profile pic"
+                                    className={`${path === "profile" && "hidden"} relative w-[4rem] h-[4rem] border-2 border-[var(--sec-bg)] rounded-full my-2 transform group-hover:scale-105 duration-300`}
+                                    onClick={() => {
+                                        CheckAndDirect("/profile")
+                                    }}
+                                />
+                            </div>
+                            <p className={`${path === "profile" && "hidden"} text-md text-[var(--sec-bg)] font-semibold my-2`}>
                                 {name}
                             </p>
                             <Button
                                 variant="outline"
-                                className={`${open_sans.className} border-2 border-red-800 text-red-800 font-bold bg-transparent text-sm md:text-lg m-2 transform hover:scale-110 duration-300 hover:bg-transparent hover:text-red-800`}
+                                className={`${open_sans.className} relative group border-2 border-red-800 text-red-800 font-bold bg-transparent text-sm md:text-lg m-2 transform hover:scale-110 duration-300 hover:bg-transparent hover:text-red-800`}
                                 onClick={logoutHandler}
                             >
-                                Log Out
+                                <div className="absolute -inset-1  rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                                <span className="relative">Log Out</span>
                             </Button>
                         </div>
                     )}
-                    <div
-                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === "mathPractice"
-                                ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
-                                : "text-slate-500"
+
+                    {/* Mobile Menu Items */}
+                    <div className="flex flex-col gap-6 w-full px-4">
+                        <div
+                            className={`p-4 flex items-center justify-center rounded-xl cursor-pointer relative group ${
+                                activeDiv === "mathPractice" ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500" : "text-slate-500"
                             }`}
-                        onClick={() => {
-                            handleDivClick("mathPractice");
-                            // CheckAndDirect("/math_practice");
-                        }}
-                    >
-                        <BiMath className="w-[2rem] h-[2rem]" />
-                        <p className="cursor-pointer text-md ml-3 p-2 font-semibold">
-                            Practice Math
-                        </p>
-                    </div>
-                    <div
-                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === "wordPractice"
-                                ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
-                                : "text-slate-500"
+                            onClick={() => {
+                                handleDivClick("mathPractice");
+                                CheckAndDirect("/math_practice");
+                            }}
+                        >
+                            <div className="absolute inset-0 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                            <BiMath className="w-[2rem] h-[2rem] transform group-hover:rotate-[360deg] duration-500" />
+                            <p className="text-md ml-3 font-semibold">Practice Math</p>
+                        </div>
+
+                        <div
+                            className={`p-4 flex items-center justify-center rounded-xl cursor-pointer relative group ${
+                                activeDiv === "wordPractice" ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500" : "text-slate-500"
                             }`}
-                        onClick={() => {
-                            handleDivClick("wordPractice");
-                            // CheckAndDirect("/word_practice");
-                        }}
-                    >
-                        <LuWholeWord className="w-[2rem] h-[2rem]" />
-                        <p className="cursor-pointer text-md ml-3 p-2 font-semibold">
-                            Practice Word
-                        </p>
-                    </div>
-                    <div
-                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === "arAnimal"
-                                ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
-                                : "text-slate-500"
+                            onClick={() => {
+                                handleDivClick("wordPractice");
+                                // CheckAndDirect("/word_practice");
+                            }}
+                        >
+                            <div className="absolute inset-0 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                            <LuWholeWord className="w-[2rem] h-[2rem] transform group-hover:rotate-[360deg] duration-500" />
+                            <p className="text-md ml-3 font-semibold">Practice Word</p>
+                        </div>
+
+                        <div
+                            className={`p-4 flex items-center justify-center rounded-xl cursor-pointer relative group ${
+                                activeDiv === "arAnimal" ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500" : "text-slate-500"
                             }`}
-                        onClick={() => {
-                            handleDivClick("arAnimal");
-                            CheckAndDirect("/ar_animal");
-                        }}
-                    >
-                        <FaPaw className="w-[2rem] h-[2rem]" />
-                        <p className="cursor-pointer text-md ml-3 p-2  font-semibold">
-                            AR Animals
-                        </p>
-                    </div>
-                    <div
-                        className={`p-2 inline-flex justify-center items-center cursor-pointer ${activeDiv === "storyTelling"
-                                ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500"
-                                : "text-slate-500"
+                            onClick={() => {
+                                handleDivClick("arAnimal");
+                                CheckAndDirect("/ar_animal");
+                            }}
+                        >
+                            <div className="absolute inset-0 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                            <FaPaw className="w-[2rem] h-[2rem] transform group-hover:rotate-[360deg] duration-500" />
+                            <p className="text-md ml-3 font-semibold">AR Animals</p>
+                        </div>
+
+                        <div
+                            className={`p-4 flex items-center justify-center rounded-xl cursor-pointer relative group ${
+                                activeDiv === "storyTelling" ? "text-[var(--sec-bg)] transform rotate-[360deg] duration-500" : "text-slate-500"
                             }`}
-                        onClick={() => {
-                            handleDivClick("storyTelling");
-                            // CheckAndDirect("/story_telling");
-                        }}
-                    >
-                        <FaBookOpen className="w-[2rem] h-[2rem]" />
-                        <p className="cursor-pointer text-md ml-3 p-2  font-semibold">
-                            Story Telling
-                        </p>
+                            onClick={() => {
+                                handleDivClick("storyTelling");
+                                // CheckAndDirect("/story_telling");
+                            }}
+                        >
+                            <div className="absolute inset-0 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                            <FaBookOpen className="w-[2rem] h-[2rem] transform group-hover:rotate-[360deg] duration-500" />
+                            <p className="text-md ml-3 font-semibold">Story Telling</p>
+                        </div>
                     </div>
                 </div>
             )}

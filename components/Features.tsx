@@ -43,7 +43,6 @@ const features = [
 ]
 
 export default function Features() {
-
     const div_context = useContext(Div_Context);
 
     if (!div_context) {
@@ -52,10 +51,17 @@ export default function Features() {
 
     const { setDiv } = div_context;
 
-
     return (
-        <div className="max-w-full min-h-screen overflow-x-hidden flex flex-col justify-start items-center gap-10">
-            <h1 className={`${sriracha.className} mt-5 md:mt-3 text-2xl md:text-4xl text-[var(--sec-bg)] font-bold text-center tracking-wider`}>Our Exclusive Features:</h1>
+        <div id="features" className="max-w-full py-16 md:py-24 overflow-x-hidden flex flex-col justify-start items-center gap-16 md:gap-24 bg-gradient-to-b from-white via-[#fef9f5] to-white">
+            <div className="text-center space-y-4 px-6">
+                <h1 className={`${sriracha.className} text-2xl md:text-4xl text-[var(--sec-bg)] font-bold tracking-wider animate-fade-up`}>
+                    Our Exclusive Features
+                </h1>
+                <p className={`text-slate-600 text-lg md:text-xl max-w-2xl mx-auto animate-fade-up animation-delay-200`}>
+                    Discover a world of interactive learning experiences designed to make education fun and engaging
+                </p>
+            </div>
+            
             {features.map((feature) => {
                 const { ref, inView } = useInView({ threshold: 0.25, triggerOnce: false });
                 const initialTranslate = feature.id % 2 === 0 ? '-translate-x-1/2' : 'translate-x-1/2';
@@ -65,16 +71,32 @@ export default function Features() {
                     <div
                         ref={ref}
                         key={feature.id}
-                        className={`w-full  md:p-4 flex flex-col md:flex-row justify-around items-center transform duration-700 ease-out ${translateClass}`}
+                        className={`w-full max-w-7xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between items-center transform duration-700 ease-out ${translateClass}`}
                     >
-                        <img src={feature.image} alt={feature.name} className="w-[70%] h-[70%] md:w-[40%] md:h-[40%] object-cover rounded-lg" />
-                        <div className="w-[80%] md:w-[50%] p-5 md:p-0 flex flex-col justify-center items-start gap-4">
-                            <h2 className={`text-xl md:text-3xl text-[var(--p-bg)] font-bold tracking-wide`}>{feature.name}</h2>
-                            <p className="text-sm md:text-lg text-slate-600">{feature.description}</p>
-                            <Link href={feature.path} className="text-lg bg-[var(--sec-bg)] text-white font-semibold tracking-wide px-4 py-2" onClick={() => {
-                                setDiv(feature.div);
-                            }}>
-                                Explore
+                        <div className="w-full md:w-[45%] relative group">
+                            <img 
+                                src={feature.image} 
+                                alt={feature.name} 
+                                className="w-full h-auto object-contain rounded-2xl shadow-xl group-hover:scale-[1.02] transition-transform duration-300" 
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        </div>
+                        <div className="w-full md:w-[45%] p-6 md:p-0 flex flex-col justify-center items-start gap-6">
+                            <h2 className={`${sriracha.className} text-2xl md:text-4xl text-[var(--p-bg)] font-bold tracking-wide`}>
+                                {feature.name}
+                            </h2>
+                            <p className="text-base md:text-lg text-slate-600 leading-relaxed">
+                                {feature.description}
+                            </p>
+                            <Link 
+                                href={feature.path} 
+                                className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--sec-bg)] text-white rounded-full font-semibold tracking-wide hover:scale-105 transition-transform duration-300 shadow-lg hover:shadow-xl"
+                                onClick={() => setDiv(feature.div)}
+                            >
+                                Explore Now
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+                                </svg>
                             </Link>
                         </div>
                     </div>
@@ -82,21 +104,37 @@ export default function Features() {
                     <div
                         ref={ref}
                         key={feature.id}
-                        className={`w-full md:p-4 flex flex-col-reverse md:flex-row justify-around items-center transition-transform duration-700 ease-out ${translateClass}`}
+                        className={`w-full max-w-7xl mx-auto px-6 md:px-8 flex flex-col-reverse md:flex-row justify-between items-center transform duration-700 ease-out ${translateClass}`}
                     >
-                        <div className="w-[80%] md:w-[50%] p-5 md:p-0 flex flex-col justify-center items-start gap-4">
-                            <h2 className={`text-xl md:text-3xl text-[var(--p-bg)] font-bold tracking-wide`}>{feature.name}</h2>
-                            <p className="text-sm md:text-lg text-slate-600">{feature.description}</p>
-                            <Link href={feature.path} className="text-lg bg-[var(--sec-bg)] text-white font-semibold tracking-wide px-4 py-2" onClick={() => {
-                                setDiv(feature.div);
-                            }}>
-                                Explore
+                        <div className="w-full md:w-[45%] p-6 md:p-0 flex flex-col justify-center items-start gap-6">
+                            <h2 className={`${sriracha.className} text-2xl md:text-4xl text-[var(--p-bg)] font-bold tracking-wide`}>
+                                {feature.name}
+                            </h2>
+                            <p className="text-base md:text-lg text-slate-600 leading-relaxed">
+                                {feature.description}
+                            </p>
+                            <Link 
+                                href={feature.path} 
+                                className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--sec-bg)] text-white rounded-full font-semibold tracking-wide hover:scale-105 transition-transform duration-300 shadow-lg hover:shadow-xl"
+                                onClick={() => setDiv(feature.div)}
+                            >
+                                Explore Now
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+                                </svg>
                             </Link>
                         </div>
-                        <img src={feature.image} alt={feature.name} className="w-[70%] h-[70%] md:w-[40%] md:h-[40%] object-cover rounded-lg" />
+                        <div className="w-full md:w-[45%] relative group">
+                            <img 
+                                src={feature.image} 
+                                alt={feature.name} 
+                                className="w-full h-auto object-contain rounded-2xl shadow-xl group-hover:scale-[1.02] transition-transform duration-300" 
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        </div>
                     </div>
-                )
+                );
             })}
         </div>
-    )
-};
+    );
+}

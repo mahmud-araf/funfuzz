@@ -1,18 +1,16 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";   
-
 import useAuth from "@/hooks/useAuth";
-
+import SignIn_Context from "@/contexts/SignIn_Context";
+import { sriracha } from "@/lib/font";
 
 export default function SignUp() {
-
     const router = useRouter();
-
     const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
     const [name, setName] = useState("");
@@ -22,11 +20,16 @@ export default function SignUp() {
     const [address, setAddress] = useState("");
 
     const { signUp } = useAuth();
+    const signin_context = useContext(SignIn_Context);
+
+    if (!signin_context) {
+        throw new Error("SignIn_Context must be used within a SignIn_ContextProvider");
+    }
+
+    const { setSignIn } = signin_context;
 
     async function signupHandler() {
-
         const data = await signUp(name, email, password, phone, address);
-
         console.log(data);
 
         if (data?.type && data?.type === "success") {
@@ -43,7 +46,6 @@ export default function SignUp() {
             setTimeout(() => {
                 router.push("/signin");
             }, 2000);
-
         } else {
             toast.error(
                 <div className="flex items-center gap-2">
@@ -57,128 +59,116 @@ export default function SignUp() {
         }
     }
 
+    useEffect(() => {
+        if (typeof setSignIn === "function") {
+            setSignIn(false);
+        }
+    }, [setSignIn]);
+
     return (
-        <div className="max-w-full flex items-center justify-center min-h-screen bg-white p-4 sm:p-8 my-1">
-            <div
-                className="relative w-full md:w-[70%] rounded-lg p-6 shadow-lg bg-[var(--third-bg)]">
-                <p className="text-title mt-5 text-center">
-                    Create a new account
-                </p>
-                <p className="text-dimmed text-color mt-5 text-center text-sm">
-                    Already have an account yet?{" "}
+        <div className="min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4">
+            <div className="w-full max-w-4xl bg-white rounded-2xl shadow-xl p-8 transform hover:scale-[1.01] transition-all duration-300">
+                <h2 className={`${sriracha.className} text-3xl font-bold text-center text-[var(--sec-bg)] mb-6 border-b-2 border-[var(--button-2)] pb-2`}>
+                    Create Your Account
+                </h2>
+                
+                <p className="text-center text-gray-600 mb-8">
+                    Already have an account?{" "}
                     <Button
                         variant="link"
-                        className="text-orange-500"
+                        className="text-[var(--button-1)] hover:text-[var(--button-3)] font-semibold"
                         onClick={() => router.push("/signin")}
                     >
                         Sign in
                     </Button>
                 </p>
-                <form>
-                    <div className="rounded-md p-6 max-w-4xl mx-auto">
-                        <div className="flex flex-col md:flex-row md:-mx-4">
-                            {/* Left Column */}
-                            <div className="w-full md:w-1/2 px-0 md:px-4">
-                                <label className="text-color mb-2 text-sm font-semibold">
+
+                <form className="space-y-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {/* Left Column */}
+                        <div className="space-y-4">
+                            <div className="transform hover:scale-[1.02] transition-all duration-300">
+                                <label className="block text-[var(--sec-bg)] font-semibold mb-2">
                                     Username
                                 </label>
-                                <br />
                                 <input
                                     type="text"
-                                    className="input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
+                                    className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
                                     placeholder="Your name"
                                     required
                                     onChange={(e) => setName(e.target.value)}
                                 />
+                            </div>
 
-                                <label className="text-color mb-2 text-sm font-semibold">
+                            <div className="transform hover:scale-[1.02] transition-all duration-300">
+                                <label className="block text-[var(--sec-bg)] font-semibold mb-2">
                                     Email
                                 </label>
-                                <br />
                                 <input
                                     type="email"
-                                    className="input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
+                                    className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
                                     placeholder="you@email.com"
                                     required
                                     onChange={(e) => setEmail(e.target.value)}
                                 />
+                            </div>
+                        </div>
 
-                                <label className="md:hidden text-color mb-2 text-sm font-semibold">
-                                    Phone
+                        {/* Right Column */}
+                        <div className="space-y-4">
+                            <div className="transform hover:scale-[1.02] transition-all duration-300">
+                                <label className="block text-[var(--sec-bg)] font-semibold mb-2">
+                                    Password
                                 </label>
-                                <br />
                                 <input
-                                    type="tel"
-                                    className="md:hidden input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
-                                    placeholder="Your phone number"
+                                    type="password"
+                                    className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
+                                    placeholder="Your password"
                                     required
-                                    onChange={(e) => setPhone(e.target.value)}
+                                    onChange={(e) => setPassword(e.target.value)}
                                 />
                             </div>
 
-                            {/* Right Column */}
-                            <div className="w-full md:w-1/2 px-0 md:px-4">
-                                <label className="text-color mb-2 text-sm font-semibold">
-                                    Password
-                                </label>
-                                <br />
-                                <input
-                                    type="password"
-                                    className="input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
-                                    placeholder="Your password"
-                                    required
-                                    onChange={(e) =>
-                                        setPassword(e.target.value)
-                                    }
-                                />
-
-                                <label className="text-color mb-2 text-sm font-semibold">
+                            <div className="transform hover:scale-[1.02] transition-all duration-300">
+                                <label className="block text-[var(--sec-bg)] font-semibold mb-2">
                                     Address
                                 </label>
-                                <br />
                                 <input
                                     type="text"
-                                    className="input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
+                                    className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
                                     placeholder="Your address"
                                     required
                                     onChange={(e) => setAddress(e.target.value)}
                                 />
                             </div>
-
-
                         </div>
+                    </div>
 
-                        <label className="hidden md:block text-color text-sm font-semibold">
+                    {/* Full Width Phone Field */}
+                    <div className="transform hover:scale-[1.02] transition-all duration-300">
+                        <label className="block text-[var(--sec-bg)] font-semibold mb-2">
                             Phone
                         </label>
                         <input
                             type="tel"
-                            className="hidden md:block input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
+                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
                             placeholder="Your phone number"
                             required
                             onChange={(e) => setPhone(e.target.value)}
                         />
+                    </div>
 
-                        <div className="flex justify-center mt-6">
-                            <Button type="submit" onClick={signupHandler}>
-                                Create
-                            </Button>
-                        </div>
+                    <div className="mt-8">
+                        <Button
+                            onClick={signupHandler}
+                            className="w-full border-2 border-[var(--button-1)] text-[var(--button-1)] font-bold bg-transparent hover:bg-[var(--button-1)] hover:text-white text-md px-4 py-2 rounded-lg transform hover:scale-105 duration-300"
+                        >
+                            Create Account
+                        </Button>
                     </div>
                 </form>
             </div>
-            <ToastContainer
-                position="bottom-left"
-                autoClose={3000}
-                hideProgressBar={false}
-                newestOnTop={false}
-                closeOnClick
-                rtl={false}
-                pauseOnFocusLoss
-                draggable
-                pauseOnHover
-                theme="light"
-            />
+            <ToastContainer />
         </div>
     );
 }

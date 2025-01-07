@@ -7,13 +7,10 @@ import SignIn_Context from "@/contexts/SignIn_Context";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import useAuth from "@/hooks/useAuth";
-
+import { sriracha } from "@/lib/font";
 
 export default function SignIn() {
-
-
     const router = useRouter();
-
     const signin_context = useContext(SignIn_Context);
 
     if (!signin_context) {
@@ -21,16 +18,13 @@ export default function SignIn() {
     }
 
     const { setSignIn } = signin_context;
-
     const { signIn } = useAuth();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
     async function signInHandler() {
-
         const data = await signIn(email, password);
-
         console.log(data);
 
         if (data?.token && typeof window !== "undefined") {
@@ -67,54 +61,61 @@ export default function SignIn() {
     }, [setSignIn]);
 
     return (
-        <>
-            <div className="flex items-center justify-center min-h-screen bg-white p-4 sm:p-8 my-1">
-                <div className="relative w-full max-w-md rounded-lg p-5 shadow-lg bg-[var(--third-bg)]">
-                    <p className="text-title mt-5 text-center">
-                        Login to your account
-                    </p>
-                    <p className="text-dimmed text-color mt-5 text-center text-sm">
-                        Do not have an account yet?{" "}
-                        <Button
-                            variant="link"
-                            className="text-orange-500"
-                            onClick={() => router.push("/signup")}
-                        >
-                            Create account
-                        </Button>
-                    </p>
+        <div className="min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4">
+            <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 transform hover:scale-[1.01] transition-all duration-300">
+                <h2 className={`${sriracha.className} text-3xl font-bold text-center text-[var(--sec-bg)] mb-6 border-b-2 border-[var(--button-2)] pb-2`}>
+                    Welcome Back
+                </h2>
+                
+                <p className="text-center text-gray-600 mb-8">
+                    Don't have an account yet?{" "}
                     <Button
                         variant="link"
-                        className="w-full flex items-center justify-center text-red-500 text-center"
-                        onClick={() => 
-                            router.push("/forgot_password")
-                        }
+                        className="text-[var(--button-1)] hover:text-[var(--button-3)] font-semibold"
+                        onClick={() => router.push("/signup")}
                     >
-                        Forget Password?
+                        Create account
                     </Button>
-                    <div className=" rounded-md p-6">
+                </p>
+
+                <div className="space-y-6">
+                    <div className="transform hover:scale-[1.02] transition-all duration-300">
                         <input
                             type="email"
                             placeholder="you@gmail.com"
-                            className="input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
+                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
                             onChange={(e) => setEmail(e.target.value)}
                         />
+                    </div>
+                    
+                    <div className="transform hover:scale-[1.02] transition-all duration-300">
                         <input
                             type="password"
                             placeholder="Password"
-                            className="input-border-color text-color mb-4 w-full rounded-md px-3 py-2"
+                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
                             onChange={(e) => setPassword(e.target.value)}
                         />
-                        <div className="flex justify-center mt-6">
-                            <Button type="submit" onClick={signInHandler}>
-                                Sign in
-                            </Button>
-                        </div>
-
                     </div>
                 </div>
-                <ToastContainer />
+
+                <Button
+                    variant="link"
+                    className="w-full text-orange-600 hover:text-orange-500 font-semibold mt-4"
+                    onClick={() => router.push("/forgot_password")}
+                >
+                    Forgot Password?
+                </Button>
+
+                <div className="mt-8">
+                    <Button
+                        onClick={signInHandler}
+                        className="w-full border-2 border-[var(--button-1)] text-[var(--button-1)] font-bold bg-transparent hover:bg-[var(--button-1)] hover:text-white text-md px-4 py-2 rounded-lg transform hover:scale-105 duration-300"
+                    >
+                        Sign In
+                    </Button>
+                </div>
             </div>
-        </>
+            <ToastContainer />
+        </div>
     );
 }

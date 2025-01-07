@@ -3,7 +3,6 @@
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import animation from "@/lottie/math.json";
 import { sriracha, open_sans } from "@/lib/font";
 import useMath from "@/hooks/useMath";
 import { MathQuiz_Details } from "@/types/Math_Type";
@@ -89,10 +88,10 @@ export default function MathDifficulty() {
     };
 
     return (
-        <div className="outer-container flex flex-col min-h-screen p-8 bg-white">
-            <div className="flex justify-center md:justify-around items-center">
-                <div className="difficulty-container flex flex-col items-center bg-gray-100 p-8 relative">
-                    <div className="top-0 left-0 p-8">
+        <div className="outer-container flex flex-col min-h-screen  mt-1 bg-white">
+            <div className="flex justify-between items-center w-full gap-8">
+                <div className="difficulty-container flex flex-col items-center bg-gray-100 pt-2 px-4 relative flex-1 max-w-xl">
+                    <div className="top-0 left-0 pt-2 px-4">
                         <p
                             className={`${sriracha.className} text-3xl text-[var(--p-bg)] font-bold text-nowrap`}
                         >
@@ -127,11 +126,8 @@ export default function MathDifficulty() {
                     </div>
                     {loading && <LoadingComponent />}
                 </div>
-                <div className="hidden md:block mt-5 md:mt-0">
-                    <Lottie
-                        className="w-[100%] h-[100%]"
-                        animationData={animation}
-                    />
+                <div className="hidden md:block mt-2 md:mt-0 flex-1">
+                    <img src="/math.png" alt="Math" className="w-[90%] h-[90%]" />
                 </div>
             </div>
             {/* Toast Container for displaying notifications */}

@@ -9,17 +9,14 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from "./ui/dialog";
 import useAuth from "@/hooks/useAuth";
+import { sriracha } from "@/lib/font";
 
 export default function ForgotPassword() {
-
     const router = useRouter();
-
     const [email, setEmail] = useState("");
     const [name, setName] = useState("");
     const [resetCode, setResetCode] = useState("");
-
     const [isDialogOpen, setIsDialogOpen] = useState(false)
-
     const {forget_password, confirm_code} = useAuth();
 
     async function forgetPasswordHandler() {
@@ -39,7 +36,6 @@ export default function ForgotPassword() {
         }
 
         try {
-
             const data = await forget_password(email, randomFiveDigitNumber);
 
             if (data?.type === "success") {
@@ -55,9 +51,7 @@ export default function ForgotPassword() {
             }
 
             emailsend(email, name, `Your Reset Code is ${randomFiveDigitNumber}`);
-
             setIsDialogOpen(true)
-
         }
         catch (e) {
             console.error("Error occurred while sending reset code:", e);
@@ -71,12 +65,10 @@ export default function ForgotPassword() {
                 }
             )
         }
-
     }
 
     async function confirmCodeHandler() {
         try {
-            
             const data = await confirm_code(email, parseInt(resetCode));
 
             if (data?.type === "success") {
@@ -104,7 +96,6 @@ export default function ForgotPassword() {
                     }
                 )
             }
-
         }
         catch (e) {
             console.error("Error occurred while confirming code:", e);
@@ -120,39 +111,89 @@ export default function ForgotPassword() {
         }
     }
 
-
     return (
-        <div className="w-[90%] md:w-[60%] h-[60%] bg-[var(--third-bg)] rounded-lg shadow-lg flex flex-col items-center justify-center">
-            <div className="w-full flex justify-start items-center p-4">
-                <RiLockPasswordLine className="w-6 h-6 text-[var(--sec-bg)] ml-2 mb-2 mr-2" />
-                <h1 className="text-[var(--sec-bg)] text-xl font-semibold ml-2 mb-2">Forget Password</h1>
-            </div>
-            <p className="text-slate-500 text-xs md:text-lg font-semibold text-nowrap p-1 mb-4">Enter your email address & name to reset your password</p>
-            <input type="email" placeholder="Email" className="w-5/6 md:w-4/6 p-2 my-3 border-2 border-gray-500 rounded-md" onChange={e => setEmail(e.target.value)} />
-            <input type="text" placeholder="Name" className="w-5/6 md:w-4/6 p-2 my-3 border-2 border-gray-500 rounded-md" onChange={e => setName(e.target.value)} />
-            <div className="flex justify-between items-center mt-6 w-5/6 md:w-4/6">
-                <Button className="w-auto bg-red-800 text-sm xl:text-lg text-white p-4 mb-10" onClick={() => {
-                    router.push("/signin");
-                }
-                }>Back</Button>
-                <Button className="w-auto bg-[var(--sec-bg)] text-sm xl:text-lg text-white mb-10" onClick={forgetPasswordHandler}>Sent Code</Button>
-            </div>
-            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-                <DialogTrigger asChild>
-                </DialogTrigger>
-                <DialogContent>
-                    <DialogTitle>Confirm Reset code</DialogTitle>
-                    <DialogDescription>
-                        Write the code that we sent you on your email.
-                    </DialogDescription>
-                    <div className="flex flex-col items-center justify-center">
-                        <input type="text" placeholder="Reset Code" className="w-4/6 p-2 my-3 border-2 border-gray-500 rounded-md" onChange={e => setResetCode(e.target.value)} />
-                        <Button className="bg-[var(--sec-bg)] text-lg xl:text-xl text-white mb-10" onClick={confirmCodeHandler}>Confirm</Button>
+        <div className="w-full min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4">
+            <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 transform hover:scale-[1.01] transition-all duration-300">
+                <div className="flex items-center gap-2 mb-6 border-b-2 border-[var(--button-2)] pb-2">
+                    <RiLockPasswordLine className="w-8 h-8 text-[var(--sec-bg)]" />
+                    <h2 className={`${sriracha.className} text-3xl font-bold text-[var(--sec-bg)]`}>
+                        Forgot Password
+                    </h2>
+                </div>
+
+                <p className="text-center text-gray-600 mb-8">
+                    Enter your email address & name to reset your password
+                </p>
+
+                <form className="space-y-6">
+                    <div className="transform hover:scale-[1.02] transition-all duration-300">
+                        <label className="block text-[var(--sec-bg)] font-semibold mb-2">
+                            Email
+                        </label>
+                        <input
+                            type="email"
+                            placeholder="you@email.com"
+                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
+                            onChange={e => setEmail(e.target.value)}
+                        />
                     </div>
 
-                </DialogContent>
-            </Dialog>
-            <ToastContainer />
+                    <div className="transform hover:scale-[1.02] transition-all duration-300">
+                        <label className="block text-[var(--sec-bg)] font-semibold mb-2">
+                            Name
+                        </label>
+                        <input
+                            type="text"
+                            placeholder="Your name"
+                            className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
+                            onChange={e => setName(e.target.value)}
+                        />
+                    </div>
+
+                    <div className="flex justify-between gap-4 mt-8">
+                        <Button
+                            onClick={() => router.push("/signin")}
+                            className="flex-1 border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-red-500 hover:text-white text-md px-4 py-2 rounded-lg transform hover:scale-105 duration-300"
+                        >
+                            Back
+                        </Button>
+                        <Button
+                            onClick={forgetPasswordHandler}
+                            className="flex-1 border-2 border-[var(--button-1)] text-[var(--button-1)] font-bold bg-transparent hover:bg-[var(--button-1)] hover:text-white text-md px-4 py-2 rounded-lg transform hover:scale-105 duration-300"
+                        >
+                            Send Code
+                        </Button>
+                    </div>
+                </form>
+
+                <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                    <DialogTrigger asChild>
+                    </DialogTrigger>
+                    <DialogContent className="bg-white p-6 rounded-2xl">
+                        <DialogTitle className={`${sriracha.className} text-2xl font-bold text-[var(--sec-bg)] mb-4`}>
+                            Confirm Reset Code
+                        </DialogTitle>
+                        <DialogDescription className="text-gray-600 mb-6">
+                            Enter the code that we sent to your email.
+                        </DialogDescription>
+                        <div className="space-y-4">
+                            <input
+                                type="text"
+                                placeholder="Reset Code"
+                                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:ring-2 focus:ring-[var(--button-2)] focus:border-transparent outline-none transition-all duration-300"
+                                onChange={e => setResetCode(e.target.value)}
+                            />
+                            <Button
+                                onClick={confirmCodeHandler}
+                                className="w-full border-2 border-[var(--button-1)] text-[var(--button-1)] font-bold bg-transparent hover:bg-[var(--button-1)] hover:text-white text-md px-4 py-2 rounded-lg transform hover:scale-105 duration-300"
+                            >
+                                Confirm Code
+                            </Button>
+                        </div>
+                    </DialogContent>
+                </Dialog>
+                <ToastContainer />
+            </div>
         </div>
     )
 }
