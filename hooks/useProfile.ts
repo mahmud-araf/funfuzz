@@ -67,9 +67,26 @@ const useProfile = () => {
             return data
 
     }
+
+    const getUserProfiles = async () => {
+
+        const token = localStorage.getItem("token") || "";
+
+        const response = await fetch(`${ENDPOINT}/user/all`, {
+            method: "GET",
+            headers: {
+                Authorization: token,
+                "Content-Type": "application/json",
+            },
+        });
+
+        const data = await response.json();
+
+        return data;
+    }
     
 
-    return { getProfile, updateProfile, updateProfilePicture };
+    return { getProfile, updateProfile, updateProfilePicture, getUserProfiles };
 }
 
 export default useProfile;

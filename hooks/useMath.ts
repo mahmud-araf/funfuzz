@@ -1,5 +1,5 @@
 "use client";
-import { MathQuiz_Create } from "@/types/Math_Type";
+import { MathQuiz_Request } from "@/types/Math_Type";
 
 const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
@@ -21,7 +21,7 @@ const useMath = () => {
         }
     };
 
-    const createMath = async (mathQuery: MathQuiz_Create) => {
+    const createMath = async (mathQuery: MathQuiz_Request) => {
         try {
             const res = await fetch(`${ENDPOINT}/math-quiz`, {
                 method: 'POST',
@@ -37,6 +37,26 @@ const useMath = () => {
             return data;
         } catch (error) {
             console.error("Error in createMath:", error);
+            throw error;
+        }
+    };
+
+    const updateMath = async (id: number, mathQuery: MathQuiz_Request) => {
+        try {
+            const res = await fetch(`${ENDPOINT}/math-quiz/${id}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(mathQuery),
+            });
+            if (!res.ok) {
+                throw new Error('Failed to update math quiz');
+            }
+            const data = await res.json();
+            return data;
+        } catch (error) {
+            console.error("Error in updateMath:", error);
             throw error;
         }
     };
@@ -57,7 +77,7 @@ const useMath = () => {
         }
     };
 
-    return { getMath, createMath, deleteMath };
+    return { getMath, createMath, updateMath, deleteMath };
 };
 
 export default useMath;

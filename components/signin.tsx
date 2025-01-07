@@ -30,6 +30,7 @@ export default function SignIn() {
         if (data?.token && typeof window !== "undefined") {
             localStorage.setItem("token", "Bearer" + " " + data.token);
             localStorage.setItem("email", data.email);
+            localStorage.setItem("role", data.role);
             toast.success(
                 <div className="flex items-center gap-2">
                     <span>Sign In Successful.</span>
@@ -39,7 +40,11 @@ export default function SignIn() {
                     autoClose: 3000,
                 }
             );
-            router.push("/");
+            if(data.role === "ROLE_ADMIN") {
+                router.push("/admin/dashboard/math-management");
+            } else {
+                router.push("/");
+            }
         }
         else if (data?.type) {
             toast.error(

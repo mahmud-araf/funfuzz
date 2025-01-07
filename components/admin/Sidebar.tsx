@@ -66,9 +66,9 @@ export default function Sidebar({ className }: SidebarProps) {
       <Button
         variant="ghost"
         className={cn(
-          "w-full justify-start gap-4 text-left h-16 relative group transition-all duration-200",
+          "w-full justify-start gap-4 text-left h-20 relative group transition-all duration-200",
           isActive 
-            ? "bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] text-white" 
+            ? "bg-slate-200 hover:bg-gradient-to-r hover:from-pink-50 hover:to-white" 
             : "hover:bg-gradient-to-r hover:from-pink-50 hover:to-white text-gray-600",
           isCollapsed ? "px-4" : "px-4",
           !isBottom && "mb-1"
@@ -81,7 +81,7 @@ export default function Sidebar({ className }: SidebarProps) {
           } />
         </div>
         <span className={cn(
-          "text-sm font-semibold text-slate-500 transition-all duration-300",
+          "text-sm font-semibold  transition-all duration-300",
           isCollapsed ? "opacity-0 w-0" : "opacity-100"
         )}>
           {item.title}
@@ -101,7 +101,7 @@ export default function Sidebar({ className }: SidebarProps) {
         size="icon"
         className={cn(
             "absolute top-1/2 -translate-y-1/2 z-50 transition-all duration-300 h-20 w-8 rounded-full shadow-md bg-white hover:bg-pink-50 group",
-            isCollapsed ? "left-2 opacity-50 hover:opacity-100" : "left-[280px]",
+            isCollapsed ? "left-2 opacity-30 hover:opacity-30 " : "left-[280px] hover:opacity-100 opacity-100",
             "hover:!rounded-r-full" 
           )}
         onClick={() => setIsCollapsed(!isCollapsed)}
@@ -116,7 +116,7 @@ export default function Sidebar({ className }: SidebarProps) {
       {/* Sidebar Content */}
       <div
         className={cn(
-          "absolute top-0 left-0 flex h-full flex-col bg-gradient-to-b from-white via-white to-pink-50/30 text-gray-700 border-r shadow-lg transition-all duration-300 ease-in-out",
+          "absolute top-0 left-0 flex h-full flex-col bg-white text-gray-700 border-r shadow-lg transition-all duration-300 ease-in-out",
           isCollapsed ? "-translate-x-full" : "translate-x-0 w-72",
           className
         )}
@@ -124,7 +124,7 @@ export default function Sidebar({ className }: SidebarProps) {
         <div className="flex flex-1 flex-col justify-between pt-[100px]">
           <nav className="space-y-1 px-3">
             <div className="mb-4 border-b border-pink-100 pb-4">
-              <h2 className="px-4 text-xs font-semibold text-[var(--sec-bg)] uppercase tracking-wider">
+              <h2 className="px-4 text-sm md:text-lg font-extrabold text-[var(--sec-bg)] uppercase tracking-wider">
                 Admin Dashboard
               </h2>
             </div>

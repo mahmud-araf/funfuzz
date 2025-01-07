@@ -22,7 +22,6 @@ export default function NavBar() {
     const signin_context = useContext(SignIn_Context);
     const ar_animal_context = useContext(AR_Context);
     
-
     const { getProfile } = useProfile();
 
     if (!div_context) {
@@ -47,6 +46,12 @@ export default function NavBar() {
     const [isSignedIn, setIsSignedIn] = useState(false);
     const [name, setName] = useState("");
     const [img, setImg] = useState("");
+    const [isAdmin, setIsAdmin] = useState(false);
+
+    useEffect(() => {
+        const role = localStorage.getItem("role");
+        setIsAdmin(role === "ROLE_ADMIN");
+    }, []);
 
     useEffect(() => {
         if (pathName === "/") {
@@ -129,9 +134,11 @@ export default function NavBar() {
     function logoutHandler() {
         localStorage.removeItem("token");
         localStorage.removeItem("email");
+        localStorage.removeItem("role");
         setIsSignedIn(false);
         setIsOpen(false);
         setActiveDiv('');
+        setIsAdmin(false);
         setPreviousDiv(null);
         router.push("/");
     }
@@ -153,72 +160,80 @@ export default function NavBar() {
                         alt="logo"
                         className="relative cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 border-2 border-[var(--sec-bg)] rounded-full transform hover:rotate-[360deg] duration-500"
                         onClick={() => {
-                            router.push("/");
+                            if(isAdmin) {
+                                router.push("/admin/dashboard/math-management");
+                            } else {
+                                router.push("/");
+                            }
                             setActiveDiv("");
                             setIsOpen(false);
                         }}
                     />
                 </div>
 
-                <div className={navItemClass("mathPractice")} onClick={() => {
-                    handleDivClick("mathPractice");
-                    CheckAndDirect("/math_difficulty");
-                }}>
-                    <div className="relative group">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
-                        <div className="relative flex items-center px-4 py-2 rounded-xl">
-                            <BiMath className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
-                            <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
-                                Practice Math
-                            </p>
+                {!isAdmin && (
+                    <>
+                        <div className={navItemClass("mathPractice")} onClick={() => {
+                            handleDivClick("mathPractice");
+                            CheckAndDirect("/math_difficulty");
+                        }}>
+                            <div className="relative group">
+                                <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                                <div className="relative flex items-center px-4 py-2 rounded-xl">
+                                    <BiMath className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
+                                    <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
+                                        Practice Math
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <div className={navItemClass("wordPractice")} onClick={() => {
-                    handleDivClick("wordPractice");
-                    // CheckAndDirect("/word_practice");
-                }}>
-                    <div className="relative group">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
-                        <div className="relative flex items-center px-4 py-2 rounded-xl">
-                            <LuWholeWord className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
-                            <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
-                                Practice Word
-                            </p>
+                        <div className={navItemClass("wordPractice")} onClick={() => {
+                            handleDivClick("wordPractice");
+                            // CheckAndDirect("/word_practice");
+                        }}>
+                            <div className="relative group">
+                                <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                                <div className="relative flex items-center px-4 py-2 rounded-xl">
+                                    <LuWholeWord className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
+                                    <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
+                                        Practice Word
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <div className={navItemClass("arAnimal")} onClick={() => {
-                    handleDivClick("arAnimal");
-                    CheckAndDirect("/ar_animal");
-                }}>
-                    <div className="relative group">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
-                        <div className="relative flex items-center px-4 py-2 rounded-xl">
-                            <FaPaw className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
-                            <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
-                                AR Animals
-                            </p>
+                        <div className={navItemClass("arAnimal")} onClick={() => {
+                            handleDivClick("arAnimal");
+                            CheckAndDirect("/ar_animal");
+                        }}>
+                            <div className="relative group">
+                                <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                                <div className="relative flex items-center px-4 py-2 rounded-xl">
+                                    <FaPaw className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
+                                    <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
+                                        AR Animals
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
 
-                <div className={navItemClass("storyTelling")} onClick={() => {
-                    handleDivClick("storyTelling");
-                    // CheckAndDirect("/story_telling");
-                }}>
-                    <div className="relative group">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
-                        <div className="relative flex items-center px-4 py-2 rounded-xl">
-                            <FaBookOpen className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
-                            <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
-                                Story Telling
-                            </p>
+                        <div className={navItemClass("storyTelling")} onClick={() => {
+                            handleDivClick("storyTelling");
+                            // CheckAndDirect("/story_telling");
+                        }}>
+                            <div className="relative group">
+                                <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                                <div className="relative flex items-center px-4 py-2 rounded-xl">
+                                    <FaBookOpen className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
+                                    <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
+                                        Story Telling
+                                    </p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
+                    </>
+                )}
 
                 {signin && !isSignedIn && (
                     <Button
@@ -258,19 +273,48 @@ export default function NavBar() {
                     </div>
                 )}
 
-                <div className="lg:hidden flex items-center mr-4">
-                    <div className="relative group">
-                        <div className="absolute -inset-2 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
-                        <GiHamburgerMenu
-                            className="relative text-[var(--sec-bg)] w-[2rem] h-[2rem] cursor-pointer transform group-hover:rotate-180 duration-300"
-                            onClick={toggleMenu}
-                        />
+                {!isAdmin && (
+                    <div className="lg:hidden flex items-center mr-4">
+                        <div className="relative group">
+                            <div className="absolute -inset-2 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                            <GiHamburgerMenu
+                                className="relative text-[var(--sec-bg)] w-[2rem] h-[2rem] cursor-pointer transform group-hover:rotate-180 duration-300"
+                                onClick={toggleMenu}
+                            />
+                        </div>
                     </div>
-                </div>
+                )}
+                {
+                    isAdmin && (
+                        <div className="flex lg:hidden justify-center items-center mx-2 gap-4">
+                        <div className="relative group cursor-pointer">
+                            <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md"></div>
+                            <img
+                                src={img ? img : "/default_profile.jpg"}
+                                alt="profile pic"
+                                className={`${path == "profile" && "hidden"} relative w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full transform group-hover:scale-105 duration-300`}
+                                onClick={() => {
+                                    CheckAndDirect("/profile")
+                                }}
+                            />
+                        </div>
+                        <Button
+                            variant="outline"
+                            className={`${open_sans.className} relative group border-2 border-red-800 text-red-800 font-bold bg-transparent text-sm md:text-lg transform hover:scale-110 duration-300 hover:bg-transparent hover:text-red-800`}
+                            onClick={logoutHandler}
+                        >
+                            <div className="absolute -inset-1  rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
+                            <span className="relative">Log Out</span>
+                        </Button>
+                    </div>
+                    )
+                }
+                
+  
             </div>
 
             {/* Mobile Menu */}
-            {isOpen && (
+            {!isAdmin && isOpen && (
                 <div className="fixed shadow-xl top-0 left-0 w-full min-h-screen bg-gradient-to-b from-white via-[var(--third-bg)] to-white flex flex-col justify-start gap-8 items-center z-50 overflow-hidden">
                     <div className="flex justify-between items-center w-full px-4 py-3">
                         <div className="relative group cursor-pointer">
@@ -279,7 +323,11 @@ export default function NavBar() {
                                 src="/logo.png"
                                 alt="logo"
                                 onClick={() => {
-                                    router.push("/");
+                                    if(isAdmin) {
+                                        router.push("/admin/dashboard/math-management");
+                                    } else {
+                                        router.push("/");
+                                    }
                                     setActiveDiv("");
                                     setIsOpen(false);
                                 }}
