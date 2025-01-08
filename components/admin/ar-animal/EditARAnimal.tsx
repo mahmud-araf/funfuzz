@@ -55,15 +55,10 @@ export default function EditARAnimal({ animal, onSuccess, onCancel }: EditARAnim
 
   const handleSubmit = async () => {
     if (!name) {
-      toast.error(
-        <div className="flex items-center gap-2">
-          <span>Please enter a name</span>
-        </div>,
-        {
-          position: "bottom-right",
-          autoClose: 3000,
-        }
-      );
+      toast.error("Please enter a name", {
+        position: "bottom-right",
+        autoClose: 3000,
+      });
       return;
     }
 
@@ -71,15 +66,10 @@ export default function EditARAnimal({ animal, onSuccess, onCancel }: EditARAnim
       setLoading(true);
       const response = await updateAnimalAR(animal.id, name, file || undefined);
       if (response.type === "success") {
-        toast.success(
-          <div className="flex items-center gap-2">
-            <span>AR animal updated successfully</span>
-          </div>,
-          {
-            position: "bottom-right",
-            autoClose: 3000,
-          }
-        );
+        toast.success("AR animal updated successfully", {
+          position: "bottom-right",
+          autoClose: 3000,
+        });
         setTimeout(() => {
           onSuccess();
         }, 2000);
@@ -87,80 +77,73 @@ export default function EditARAnimal({ animal, onSuccess, onCancel }: EditARAnim
         throw new Error(response.message);
       }
     } catch (error) {
-      toast.error(
-        <div className="flex items-center gap-2">
-          <span>{error instanceof Error ? error.message : "Failed to update AR animal"}</span>
-        </div>,
-        {
-          position: "bottom-right",
-          autoClose: 3000,
-        }
-      );
+      toast.error(error instanceof Error ? error.message : "Failed to update AR animal", {
+        position: "bottom-right",
+        autoClose: 3000,
+      });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="space-y-4 p-2 md:p-4 bg-white rounded-lg shadow">
-      <div className="transform hover:scale-[1.02] transition-all duration-300">
-        <label className="block text-[var(--sec-bg)] font-semibold mb-1">
+    <div className="space-y-4 p-4 bg-[var(--admin-bg-primary)] rounded-lg shadow transform hover:scale-[1.02] transition-all duration-300">
+      <div>
+        <label className="block text-[var(--admin-text-primary)] font-semibold mb-2">
           Name
         </label>
         <input
           type="text"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-[var(--button-2)] focus:ring-2 focus:ring-[var(--button-2)] outline-none"
+          className="w-full px-4 py-3 rounded-lg border-2 border-[var(--admin-border)] focus:ring-2 focus:ring-[var(--admin-accent)] outline-none text-[var(--admin-text-secondary)]"
           placeholder="Enter animal name"
         />
       </div>
 
-      <div className="transform hover:scale-[1.02] transition-all duration-300">
-        <label className="block text-[var(--sec-bg)] font-semibold mb-1">
+      <div>
+        <label className="block text-[var(--admin-text-primary)] font-semibold mb-2">
           3D Model File (Optional)
         </label>
         <input
           type="file"
           accept=".glb,.gltf"
           onChange={handleFileChange}
-          className="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-[var(--button-2)] focus:ring-2 focus:ring-[var(--button-2)] outline-none file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[var(--button-2)] file:text-white hover:file:bg-[var(--button-1)]"
+          className="w-full px-4 py-3 rounded-lg border-2 border-[var(--admin-border)] focus:ring-2 focus:ring-[var(--admin-accent)] outline-none file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[var(--admin-accent)] file:text-[var(--admin-text-primary)] hover:file:bg-[var(--admin-accent-hover)]"
         />
       </div>
 
       {previewUrl && (
-        <div className="w-full h-[300px] rounded-xl overflow-hidden border-2 border-[var(--button-2)]">
-          <div className="w-full h-full bg-black/10 backdrop-blur-sm">
-            <model-viewer
-              src={previewUrl}
-              alt="3D model preview"
-              camera-controls
-              auto-rotate
-              shadow-intensity="1"
-              ar
-              ar-modes="webxr scene-viewer quick-look"
-              style={{ width: '100%', height: '100%' }}
-            ></model-viewer>
-          </div>
+        <div className="w-full h-[300px] rounded-lg overflow-hidden border-2 border-[var(--admin-border)]">
+          <model-viewer
+            src={previewUrl}
+            alt="3D model preview"
+            camera-controls
+            auto-rotate
+            shadow-intensity="1"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            style={{ width: '100%', height: '100%' }}
+          ></model-viewer>
         </div>
       )}
 
-      <div className="flex justify-end gap-2 md:gap-4 pt-4">
-        <button
+      <div className="flex justify-end gap-4">
+        <Button
           onClick={onCancel}
-          className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-transparent hover:text-red-500 text-sm md:text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
+          className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-red-500 hover:text-[var(--admin-text-primary)] px-4 py-2 rounded-lg transform hover:scale-110 transition-all duration-300"
         >
           Cancel
-        </button>
-        <button
+        </Button>
+        <Button
           onClick={handleSubmit}
           disabled={loading}
-          className="border-2 border-orange-500 text-orange-500 font-bold bg-transparent hover:bg-transparent hover:text-orange-500 text-sm md:text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
+          className="border-2 border-[var(--admin-accent)] text-[var(--admin-accent)] font-bold bg-transparent hover:bg-[var(--admin-accent)] hover:text-[var(--admin-text-primary)] px-4 py-2 rounded-lg transform hover:scale-110 transition-all duration-300"
         >
           {loading ? "Updating..." : "Update Animal"}
-        </button>
+        </Button>
       </div>
       <ToastContainer />
     </div>
   );
-} 
+}

@@ -32,9 +32,9 @@ export default function MathQueryTable({ queries, onEdit, onRefresh }: MathQuery
   };
 
   return (
-    <div className="w-full overflow-x-auto rounded-xl border-2 border-[var(--sec-bg)] shadow-md transform hover:scale-[1.01] transition-all duration-300">
-      <table className="w-full text-left text-sm text-gray-500">
-        <thead className="bg-[var(--sec-bg)] text-xs uppercase text-white font-bold">
+    <div className="w-full overflow-x-auto rounded-xl border-2 border-[var(--admin-border)] shadow-md transform hover:scale-[1.01] transition-all duration-300">
+      <table className="w-full text-left text-sm text-[var(--admin-text-secondary)]">
+        <thead className="bg-[var(--admin-bg-secondary)] text-xs uppercase text-[var(--admin-text-primary)] font-bold">
           <tr>
             <th scope="col" className="px-6 py-4">Question</th>
             <th scope="col" className="px-6 py-4">Answer</th>
@@ -44,14 +44,14 @@ export default function MathQueryTable({ queries, onEdit, onRefresh }: MathQuery
         </thead>
         <tbody>
           {queries.map((query, index) => (
-            <tr key={index} className="border-b bg-white hover:bg-gray-50 transform hover:scale-[1.01] transition-all duration-300">
-              <td className="px-6 py-4 font-medium">{query.query}</td>
-              <td className="px-6 py-4 font-medium">{query.answer}</td>
+            <tr key={index} className="border-b border-[var(--admin-border)] bg-[var(--admin-bg-primary)] hover:bg-[var(--admin-bg-secondary)] transform hover:scale-[1.01] transition-all duration-300">
+              <td className="px-6 py-4 font-medium text-[var(--admin-text-primary)]">{query.query}</td>
+              <td className="px-6 py-4 font-medium text-[var(--admin-text-primary)]">{query.answer}</td>
               <td className="px-6 py-4">
                 <span className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                  query.type === 'easy' ? 'bg-green-100 text-green-600' :
-                  query.type === 'medium' ? 'bg-yellow-100 text-yellow-600' :
-                  'bg-red-100 text-red-600'
+                  query.type === 'easy' ? 'bg-green-200 text-green-700' :
+                  query.type === 'medium' ? 'bg-yellow-200 text-yellow-700' :
+                  'bg-red-200 text-red-700'
                 }`}>
                   {query.type.charAt(0).toUpperCase() + query.type.slice(1)}
                 </span>
@@ -61,7 +61,7 @@ export default function MathQueryTable({ queries, onEdit, onRefresh }: MathQuery
                   variant="ghost"
                   size="icon"
                   onClick={() => onEdit(query)}
-                  className="border-2 border-blue-500 text-blue-500 font-bold bg-transparent hover:bg-transparent hover:text-blue-500 transform hover:scale-110 duration-300"
+                  className="border-2 border-[var(--admin-accent)] text-[var(--admin-accent)] font-bold bg-transparent hover:bg-[var(--admin-accent)] hover:text-[var(--admin-text-primary)] transform hover:scale-110 duration-300"
                 >
                   <FiEdit className="h-4 w-4" />
                 </Button>
@@ -70,7 +70,7 @@ export default function MathQueryTable({ queries, onEdit, onRefresh }: MathQuery
                   size="icon"
                   onClick={() => handleDelete(query.id)}
                   disabled={loading === query.id}
-                  className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-transparent hover:text-red-500 transform hover:scale-110 duration-300"
+                  className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-red-500 hover:text-[var(--admin-text-primary)] transform hover:scale-110 duration-300"
                 >
                   <FaTrash className="h-4 w-4" />
                 </Button>
@@ -81,4 +81,4 @@ export default function MathQueryTable({ queries, onEdit, onRefresh }: MathQuery
       </table>
     </div>
   );
-} 
+}

@@ -34,29 +34,19 @@ export default function ARAnimalTable({ animals, onEdit, onRefresh }: ARAnimalTa
       setLoading(id);
       const response = await deleteAnimalAR(id);
       if (response.type === "success") {
-        toast.success(
-          <div className="flex items-center gap-2">
-            <span>AR animal deleted successfully</span>
-          </div>,
-          {
-            position: "bottom-right",
-            autoClose: 3000,
-          }
-        );
+        toast.success("AR animal deleted successfully", {
+          position: "bottom-right",
+          autoClose: 3000,
+        });
         onRefresh();
       } else {
         throw new Error(response.message);
       }
     } catch (error) {
-      toast.error(
-        <div className="flex items-center gap-2">
-          <span>{error instanceof Error ? error.message : "Failed to delete AR animal"}</span>
-        </div>,
-        {
-          position: "bottom-right",
-          autoClose: 3000,
-        }
-      );
+      toast.error(error instanceof Error ? error.message : "Failed to delete AR animal", {
+        position: "bottom-right",
+        autoClose: 3000,
+      });
     } finally {
       setLoading(null);
     }
@@ -64,9 +54,9 @@ export default function ARAnimalTable({ animals, onEdit, onRefresh }: ARAnimalTa
 
   return (
     <>
-      <div className="w-full overflow-x-auto rounded-xl border-2 border-[var(--sec-bg)] shadow-md transform hover:scale-[1.01] transition-all duration-300">
-        <table className="w-full text-left text-sm text-gray-500">
-          <thead className="bg-[var(--sec-bg)] text-xs uppercase text-white font-bold">
+      <div className="w-full overflow-x-auto rounded-xl border-2 border-[var(--admin-border)] shadow-md transform hover:scale-[1.01] transition-all duration-300">
+        <table className="w-full text-left text-sm text-[var(--admin-text-secondary)]">
+          <thead className="bg-[var(--admin-bg-secondary)] text-xs uppercase text-[var(--admin-text-primary)] font-bold">
             <tr>
               <th scope="col" className="px-6 py-4">Name</th>
               <th scope="col" className="px-6 py-4">Model</th>
@@ -75,14 +65,17 @@ export default function ARAnimalTable({ animals, onEdit, onRefresh }: ARAnimalTa
           </thead>
           <tbody>
             {animals.map((animal) => (
-              <tr key={animal.id} className="border-b bg-white hover:bg-gray-50 transform hover:scale-[1.01] transition-all duration-300">
-                <td className="px-6 py-4 font-medium">{animal.name}</td>
+              <tr
+                key={animal.id}
+                className="border-b border-[var(--admin-border)] bg-[var(--admin-bg-primary)] hover:bg-[var(--admin-bg-secondary)] transform hover:scale-[1.01] transition-all duration-300"
+              >
+                <td className="px-6 py-4 font-medium text-[var(--admin-text-primary)]">{animal.name}</td>
                 <td className="px-6 py-4">
                   <Button
                     variant="ghost"
                     size="icon"
                     onClick={() => setSelectedModel(animal)}
-                    className="border-2 border-purple-500 text-purple-500 font-bold bg-transparent hover:bg-transparent hover:text-purple-500 transform hover:scale-110 duration-300"
+                    className="border-2 border-[var(--admin-accent)] text-[var(--admin-accent)] font-bold bg-transparent hover:bg-[var(--admin-accent)] hover:text-[var(--admin-text-primary)] transform hover:scale-110 duration-300"
                   >
                     <FaEye className="h-4 w-4" />
                   </Button>
@@ -92,7 +85,7 @@ export default function ARAnimalTable({ animals, onEdit, onRefresh }: ARAnimalTa
                     variant="ghost"
                     size="icon"
                     onClick={() => onEdit(animal)}
-                    className="border-2 border-blue-500 text-blue-500 font-bold bg-transparent hover:bg-transparent hover:text-blue-500 transform hover:scale-110 duration-300"
+                    className="border-2 border-[var(--admin-accent)] text-[var(--admin-accent)] font-bold bg-transparent hover:bg-[var(--admin-accent)] hover:text-[var(--admin-text-primary)] transform hover:scale-110 duration-300"
                   >
                     <FiEdit className="h-4 w-4" />
                   </Button>
@@ -101,7 +94,7 @@ export default function ARAnimalTable({ animals, onEdit, onRefresh }: ARAnimalTa
                     size="icon"
                     onClick={() => handleDelete(animal.id)}
                     disabled={loading === animal.id}
-                    className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-transparent hover:text-red-500 transform hover:scale-110 duration-300"
+                    className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-red-500 hover:text-[var(--admin-text-primary)] transform hover:scale-110 duration-300"
                   >
                     <FaTrash className="h-4 w-4" />
                   </Button>
@@ -113,9 +106,9 @@ export default function ARAnimalTable({ animals, onEdit, onRefresh }: ARAnimalTa
       </div>
 
       <Dialog open={!!selectedModel} onOpenChange={() => setSelectedModel(null)}>
-        <DialogContent className="sm:max-w-[600px] h-[600px] p-0 bg-transparent border-none">
+        <DialogContent className="sm:max-w-[600px] h-[600px] p-0 bg-[var(--admin-bg-secondary)] border-[var(--admin-border)] rounded-lg shadow-lg">
           <DialogTitle className="sr-only">
-            {selectedModel ? `Preview of ${selectedModel.name}` : 'Model Preview'}
+            {selectedModel ? `3D Model View - ${selectedModel.name}` : '3D Model View'}
           </DialogTitle>
           {selectedModel && (
             <div className="w-full h-full bg-black/10 backdrop-blur-sm rounded-lg">
@@ -127,7 +120,7 @@ export default function ARAnimalTable({ animals, onEdit, onRefresh }: ARAnimalTa
                 shadow-intensity="1"
                 ar
                 ar-modes="webxr scene-viewer quick-look"
-                style={{ width: '100%', height: '100%' }}
+                style={{ width: "100%", height: "100%" }}
               ></model-viewer>
             </div>
           )}
@@ -135,4 +128,4 @@ export default function ARAnimalTable({ animals, onEdit, onRefresh }: ARAnimalTa
       </Dialog>
     </>
   );
-} 
+}

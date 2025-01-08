@@ -28,7 +28,7 @@ export default function DashboardLayout({
   return (
     <div className="h-screen flex">
       <Sidebar className="w-[300px] border-r" />
-      <main className="flex-1 overflow-y-auto p-1 md:p-8">
+      <main className="flex-1 overflow-y-auto p-1 md:p-5">
         {children}
       </main>
     </div>

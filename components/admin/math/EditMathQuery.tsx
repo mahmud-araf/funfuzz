@@ -25,58 +25,43 @@ export default function EditMathQuery({ query, onSuccess, onCancel }: EditMathQu
 
   const handleSubmit = async () => {
     if (!formData.type || !formData.query || !formData.answer) {
-      toast.error(
-        <div className="flex items-center gap-2">
-          <span>Please fill in all fields</span>
-        </div>,
-        {
-          position: "bottom-right",
-          autoClose: 3000,
-        }
-      );
+      toast.error("Please fill in all fields", {
+        position: "bottom-right",
+        autoClose: 3000,
+      });
       return;
     }
 
     try {
       setLoading(true);
       await updateMath(query.id, formData);
-      toast.success(
-        <div className="flex items-center gap-2">
-          <span>Math query updated successfully</span>
-        </div>,
-        {
-          position: "bottom-right",
-          autoClose: 3000,
-        }
-      );
+      toast.success("Math query updated successfully", {
+        position: "bottom-right",
+        autoClose: 3000,
+      });
       setTimeout(() => {
         onSuccess();
       }, 2000);
     } catch (error) {
-      toast.error(
-        <div className="flex items-center gap-2">
-          <span>Failed to update math query</span>
-        </div>,
-        {
-          position: "bottom-right",
-          autoClose: 3000,
-        }
-      );
+      toast.error("Failed to update math query", {
+        position: "bottom-right",
+        autoClose: 3000,
+      });
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="space-y-4 p-2 md:p-4 bg-white rounded-lg shadow">
-      <div className="transform hover:scale-[1.02] transition-all duration-300">
-        <label className="block text-[var(--sec-bg)] font-semibold mb-1">
+    <div className="space-y-4 p-4 bg-[var(--admin-bg-secondary)] rounded-lg shadow transform hover:scale-[1.02] transition-all duration-300">
+      <div>
+        <label className="block text-[var(--admin-text-primary)] font-semibold mb-2">
           Type
         </label>
         <select
           value={formData.type}
           onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-          className="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-[var(--button-2)] focus:ring-2 focus:ring-[var(--button-2)] outline-none"
+          className="w-full px-4 py-3 rounded-lg border-2 border-[var(--admin-border)] focus:ring-2 focus:ring-[var(--admin-accent)] outline-none text-[var(--admin-text-secondary)]"
         >
           <option value="">Select Type</option>
           <option value="easy">Easy</option>
@@ -85,46 +70,46 @@ export default function EditMathQuery({ query, onSuccess, onCancel }: EditMathQu
         </select>
       </div>
 
-      <div className="transform hover:scale-[1.02] transition-all duration-300">
-        <label className="block text-[var(--sec-bg)] font-semibold mb-1">
+      <div>
+        <label className="block text-[var(--admin-text-primary)] font-semibold mb-2">
           Question
         </label>
         <input
           type="text"
           value={formData.query}
           onChange={(e) => setFormData({ ...formData, query: e.target.value })}
-          className="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-[var(--button-2)] focus:ring-2 focus:ring-[var(--button-2)] outline-none"
+          className="w-full px-4 py-3 rounded-lg border-2 border-[var(--admin-border)] focus:ring-2 focus:ring-[var(--admin-accent)] outline-none text-[var(--admin-text-secondary)]"
         />
       </div>
 
-      <div className="transform hover:scale-[1.02] transition-all duration-300">
-        <label className="block text-[var(--sec-bg)] font-semibold mb-1">
+      <div>
+        <label className="block text-[var(--admin-text-primary)] font-semibold mb-2">
           Answer
         </label>
         <input
           type="text"
           value={formData.answer}
           onChange={(e) => setFormData({ ...formData, answer: e.target.value })}
-          className="w-full px-3 md:px-4 py-2 md:py-3 rounded-xl border-2 border-[var(--button-2)] focus:ring-2 focus:ring-[var(--button-2)] outline-none"
+          className="w-full px-4 py-3 rounded-lg border-2 border-[var(--admin-border)] focus:ring-2 focus:ring-[var(--admin-accent)] outline-none text-[var(--admin-text-secondary)]"
         />
       </div>
 
-      <div className="flex justify-end gap-2 md:gap-4 pt-4">
-        <button
+      <div className="flex justify-end gap-4">
+        <Button
           onClick={onCancel}
-          className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-transparent hover:text-red-500 text-sm md:text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
+          className="border-2 border-red-500 text-red-500 bg-transparent hover:bg-red-500 hover:text-[var(--admin-text-primary)] px-4 py-2 rounded-lg font-bold transform hover:scale-110 transition-all duration-300"
         >
           Cancel
-        </button>
-        <button
+        </Button>
+        <Button
           onClick={handleSubmit}
           disabled={loading}
-          className="border-2 border-orange-500 text-orange-500 font-bold bg-transparent hover:bg-transparent hover:text-orange-500 text-sm md:text-md px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
+          className="border-2 border-[var(--admin-accent)] text-[var(--admin-accent)] bg-transparent hover:bg-[var(--admin-accent)] hover:text-[var(--admin-text-primary)] px-4 py-2 rounded-lg font-bold transform hover:scale-110 transition-all duration-300"
         >
           {loading ? "Updating..." : "Update Query"}
-        </button>
+        </Button>
       </div>
       <ToastContainer />
     </div>
   );
-} 
+}

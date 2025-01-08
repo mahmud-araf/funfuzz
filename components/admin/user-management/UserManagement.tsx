@@ -54,9 +54,9 @@ export default function UserManagement() {
   }, [searchQuery, users]);
 
   return (
-    <div className="w-full min-h-screen flex flex-col p-1 md:p-5 bg-[var(--third-bg)] rounded-lg shadow-lg">
-      <div className="bg-white p-4 md:p-8 rounded-2xl shadow-xl transform hover:scale-[1.01] transition-all duration-300">
-        <h2 className={`${sriracha.className} text-xl md:text-3xl font-bold mb-4 md:mb-6 text-[var(--sec-bg)] border-b-2 border-[var(--button-2)] pb-2`}>
+    <div className="w-full min-h-screen flex flex-col p-1 md:p-5 bg-[var(--admin-bg-primary)] rounded-lg shadow-lg">
+      <div className="bg-[var(--admin-bg-secondary)] p-4 md:p-8 rounded-2xl shadow-xl transform hover:scale-[1.01] transition-all duration-300">
+        <h2 className={`${sriracha.className} text-xl md:text-3xl font-bold mb-4 md:mb-6 text-[var(--admin-text-primary)] border-b-2 border-[var(--admin-accent)] pb-2`}>
           User Management
         </h2>
 
@@ -67,16 +67,16 @@ export default function UserManagement() {
               placeholder="Search users..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full px-3 md:px-4 py-2 md:py-3 pl-8 md:pl-10 text-sm md:text-base rounded-xl border-2 border-[var(--sec-bg)] focus:ring-2 focus:ring-[var(--button-2)] outline-none"
+              className="w-full px-3 md:px-4 py-2 md:py-3 pl-8 md:pl-10 text-sm md:text-base rounded-xl border-2 border-[var(--admin-border)] bg-[var(--admin-input-bg)] text-[var(--admin-text-primary)] focus:ring-2 focus:ring-[var(--admin-accent)] outline-none"
             />
-            <FiSearch className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 text-gray-400 h-4 w-4 md:h-5 md:w-5" />
+            <FiSearch className="absolute left-2 md:left-3 top-1/2 -translate-y-1/2 text-[var(--admin-text-secondary)] h-4 w-4 md:h-5 md:w-5" />
           </div>
         </div>
 
         {loading ? (
           <div className="text-center py-8">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--button-1)] mx-auto"></div>
-            <p className="mt-4 text-gray-600">Loading users...</p>
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--admin-accent)] mx-auto"></div>
+            <p className="mt-4 text-[var(--admin-text-secondary)]">Loading users...</p>
           </div>
         ) : (
           <UserTable

@@ -51,7 +51,7 @@ export default function NavBar() {
     useEffect(() => {
         const role = localStorage.getItem("role");
         setIsAdmin(role === "ROLE_ADMIN");
-    }, []);
+    }, [pathName]);
 
     useEffect(() => {
         if (pathName === "/") {
@@ -152,13 +152,13 @@ export default function NavBar() {
 
     return (
         <div className={`${sriracha.className}`}>
-            <div className="bg-gradient-to-r from-white via-[var(--third-bg)] to-white w-full flex justify-between items-center shadow-xl p-2 overflow-x-hidden sticky top-0 z-50">
+            <div className={`${isAdmin?"bg-[var(--admin-bg-primary)] border-2 border-[var(--admin-border)]":"bg-gradient-to-r from-white via-[var(--third-bg)] to-white"}  w-full flex justify-between items-center shadow-xl p-2 overflow-x-hidden sticky top-0 z-50 `}>
                 <div className="relative group">
                     <div className="absolute -inset-1  rounded-full opacity-0 group-hover:opacity-70 transition-all duration-500 blur-md"></div>
                     <img
                         src="/logo.png"
                         alt="logo"
-                        className="relative cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 border-2 border-[var(--sec-bg)] rounded-full transform hover:rotate-[360deg] duration-500"
+                        className={`relative cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 border-2 ${isAdmin?"border-[var(--admin-accent)]":"border-[var(--sec-bg)]"} rounded-full transform hover:rotate-[360deg] duration-500`}
                         onClick={() => {
                             if(isAdmin) {
                                 router.push("/admin/dashboard/math-management");
@@ -252,11 +252,11 @@ export default function NavBar() {
                 {isSignedIn && (
                     <div className="hidden lg:flex justify-center items-center mx-2 gap-4">
                         <div className="relative group cursor-pointer">
-                            <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md"></div>
+                            <div className={`absolute -inset-1 bg-gradient-to-r ${isAdmin ? "from-[var(--admin-accent)] to-[var(--admin-accent-hover)]" : "from-[var(--button-2)] to-[var(--button-1)]"}  rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md`}></div>
                             <img
                                 src={img ? img : "/default_profile.jpg"}
                                 alt="profile pic"
-                                className={`${path == "profile" && "hidden"} relative w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full transform group-hover:scale-105 duration-300`}
+                                className={`${path == "profile" && "hidden"} relative w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 ${isAdmin ? "border-[var(--admin-accent)]" : "border-[var(--sec-bg)]"} rounded-full transform group-hover:scale-105 duration-300`}
                                 onClick={() => {
                                     CheckAndDirect("/profile")
                                 }}
@@ -288,11 +288,11 @@ export default function NavBar() {
                     isAdmin && (
                         <div className="flex lg:hidden justify-center items-center mx-2 gap-4">
                         <div className="relative group cursor-pointer">
-                            <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md"></div>
+                            <div className="absolute -inset-1 bg-gradient-to-r from-[var(--admin-accent)] to-[var(--admin-accent-hover)] rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md"></div>
                             <img
                                 src={img ? img : "/default_profile.jpg"}
                                 alt="profile pic"
-                                className={`${path == "profile" && "hidden"} relative w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--sec-bg)] rounded-full transform group-hover:scale-105 duration-300`}
+                                className={`${path == "profile" && "hidden"} relative w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--admin-accent)] rounded-full transform group-hover:scale-105 duration-300`}
                                 onClick={() => {
                                     CheckAndDirect("/profile")
                                 }}

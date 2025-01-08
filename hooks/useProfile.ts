@@ -84,6 +84,8 @@ const useProfile = () => {
 
         return data;
     }
+
+    
     
 
     return { getProfile, updateProfile, updateProfilePicture, getUserProfiles };
