@@ -22,6 +22,9 @@ export default function MathQuiz() {
     const [correctAnswers, setCorrectAnswers] = useState(0);
 
     useEffect(() => {
+        // Clear stored questions when type changes
+        sessionStorage.removeItem("mathQuizQuestions");
+        
         const storedQuestions = sessionStorage.getItem("mathQuizQuestions");
 
         if (storedQuestions) {

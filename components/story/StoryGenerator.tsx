@@ -148,14 +148,18 @@ export default function StoryGenerator() {
     if (!storyData || !currentStory) return;
 
     // Check if audio already exists
-    if (currentStory.audio_url) {
+    if (currentStory.audio_url || audioFile) {
       if (audioRef.current) {
         if (isPlaying) {
           audioRef.current.pause();
           setIsPlaying(false);
         } else {
           try {
-            audioRef.current.src = `/speech/${currentStory.audio_url}`;
+            const audioPath = currentStory.audio_url || audioFile;
+            // Only set src if it's not already set or if it's empty
+            if (!audioRef.current.src || audioRef.current.src.endsWith('/speech/')) {
+              audioRef.current.src = `/speech/${audioPath}`;
+            }
             await audioRef.current.play();
             setIsPlaying(true);
           } catch (error) {
@@ -170,6 +174,11 @@ export default function StoryGenerator() {
     try {
       const filename = await generateSpeech(storyData.content);
       await updateStoryAudio(currentStory.id, filename);
+      
+      // Refetch story to get updated data
+      const updatedStory = await getStory(currentStory.id);
+      setCurrentStory(updatedStory);
+      
       setAudioFile(filename);
       
       if (audioRef.current) {
@@ -359,6 +368,10 @@ export default function StoryGenerator() {
 
         // Update story with PDF URL
         await updateStoryPdf(currentStory.id, pdfFileName);
+        
+        // Refetch story to get updated data
+        const updatedStory = await getStory(currentStory.id);
+        setCurrentStory(updatedStory);
 
         // Open the PDF in a new tab
         window.open(`/pdfs/${pdfFileName}`, '_blank');
@@ -437,9 +450,8 @@ export default function StoryGenerator() {
           </div>
         ) : (
           <div className="bg-white rounded-2xl shadow-lg p-8 relative">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className={`text-3xl font-bold text-[var(--sec-bg)] ${sriracha.className}`}>{storyData?.title}</h3>
-              <div className="flex gap-2">
+            <div className="flex flex-col gap-4">
+              <div className="flex justify-end gap-2">
                 <Button
                   onClick={handlePlayVoice}
                   variant="outline"
@@ -455,7 +467,7 @@ export default function StoryGenerator() {
                     <FaPlay className="h-5 w-5" />
                   )}
                 </Button>
-                {audioFile && (
+                {isPlaying && (
                   <Button
                     onClick={handleStopVoice}
                     variant="outline"
@@ -487,6 +499,7 @@ export default function StoryGenerator() {
                   <FaRedo className="h-5 w-5" />
                 </Button>
               </div>
+              <h3 className={`text-3xl font-bold text-[var(--sec-bg)] pb-4 ${sriracha.className}`}>{storyData?.title}</h3>
             </div>
             
             <div className="prose max-w-none text-lg leading-relaxed text-[var(--sec-bg)]">

@@ -21,6 +21,10 @@ export default function MathDifficulty() {
     const handleDifficultySelect = async (type: string) => {
         setLoading(true);
         setError(null); // Clear any existing errors
+        
+        // Clear any existing quiz data
+        sessionStorage.removeItem("mathQuizQuestions");
+        sessionStorage.removeItem("mathData");
 
         try {
             const data = await getMath(type);
