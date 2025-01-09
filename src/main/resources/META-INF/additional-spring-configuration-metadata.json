@@ -13,5 +13,10 @@
     "name": "application.security.jwt.expiration",
     "type": "java.lang.String",
     "description": "expiration time of the JWT token"
+  },
+  {
+    "name": "spring.openai.api-key",
+    "type": "java.lang.String",
+    "description": "A description for 'spring.openai.api-key'"
   }
 ]}

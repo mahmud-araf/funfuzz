@@ -22,10 +22,8 @@ public class StoryImage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String image_url;
-    private Long story_id;
 
     @ManyToOne
     @JoinColumn(name = "story_id", nullable = false)
     private Story story;
-    
 }

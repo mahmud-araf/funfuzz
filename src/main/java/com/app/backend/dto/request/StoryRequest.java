@@ -10,6 +10,5 @@ import lombok.NoArgsConstructor;
 public class StoryRequest {
     private String title;
     private String content;
-    private String pdfURL;
-    private String videoURL;
+    
 }

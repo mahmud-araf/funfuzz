@@ -38,6 +38,9 @@ public class User implements UserDetails {
 
     private String dpURL;
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Story> stories;
+
 
     @Enumerated(EnumType.STRING)
     private Role role;

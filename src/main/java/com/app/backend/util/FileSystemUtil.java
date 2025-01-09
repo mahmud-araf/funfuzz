@@ -10,11 +10,15 @@ import org.springframework.web.multipart.MultipartFile;
 public class FileSystemUtil {
 
     public void store(String directory, MultipartFile file, String filename) throws IOException {
-        
         String currentDir = System.getProperty("user.dir");
-
         
-        File uploadDir = new File(currentDir, directory);
+        // Ensure we're using the backend directory
+        File backendDir = new File(currentDir, "backend");
+        if (!backendDir.exists()) {
+            backendDir = new File(currentDir); // If already in backend directory
+        }
+        
+        File uploadDir = new File(backendDir, directory);
         if (!uploadDir.exists()) {
             if (!uploadDir.mkdirs()) {
                 throw new IOException("Failed to create upload directory");
@@ -22,18 +26,23 @@ public class FileSystemUtil {
         }
 
         File destFile = new File(uploadDir, filename);
-
         file.transferTo(destFile);
     }
 
     public void delete(String path) throws IOException {
         String currentDir = System.getProperty("user.dir");
-        File file = new File(currentDir, path);
+        
+        // Ensure we're using the backend directory
+        File backendDir = new File(currentDir, "backend");
+        if (!backendDir.exists()) {
+            backendDir = new File(currentDir); // If already in backend directory
+        }
+        
+        File file = new File(backendDir, path);
         if (file.exists()) {
             if (!file.delete()) {
                 throw new IOException("Failed to delete file: " + path);
             }
         }
     }
-    
 }
