@@ -138,7 +138,7 @@ export default function Profile() {
 
                 setTimeout(() => {
                     cancelEditing();
-                    // window.location.reload();
+                    window.location.reload();
                 }, 2000);
 
                 return;

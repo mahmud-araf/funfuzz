@@ -14,7 +14,7 @@ const StorySchema = z.object({
 export async function generateStory(prompt: string) {
     const systemPrompt = {
         role: "system" as const,
-        content: "You are a creative children's story writer.Keep the story child-friendly, easy to understand, and with a positive message. title should not be more than 6 words. and the content should not be more than 200 words."
+        content: "You are a creative children's story writer. Keep the story child-friendly, easy to understand, and with a positive message. title should not be more than 10 words. and the content should not be more than 400 words."
     };
 
     const userPrompt = {
