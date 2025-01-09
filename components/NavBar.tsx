@@ -220,7 +220,7 @@ export default function NavBar() {
 
                         <div className={navItemClass("storyTelling")} onClick={() => {
                             handleDivClick("storyTelling");
-                            // CheckAndDirect("/story_telling");
+                            CheckAndDirect("/story_telling");
                         }}>
                             <div className="relative group">
                                 <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
@@ -436,7 +436,7 @@ export default function NavBar() {
                             }`}
                             onClick={() => {
                                 handleDivClick("storyTelling");
-                                // CheckAndDirect("/story_telling");
+                                CheckAndDirect("/story_telling");
                             }}
                         >
                             <div className="absolute inset-0 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>

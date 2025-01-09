@@ -1,0 +1,23 @@
+export interface Story_Request {
+    title: string;
+    content: string;
+}
+
+export interface Story_Response {
+    id: number;
+    title: string;
+    content: string;
+    audio_url?: string;
+    pdf_url?: string;
+    video_url?: string;
+    images?: StoryImage[];
+}
+
+export interface StoryImage {
+    id: number;
+    image_url: string;
+}
+
+export interface StoryImages_Request {
+    image_urls: string[];
+} 
