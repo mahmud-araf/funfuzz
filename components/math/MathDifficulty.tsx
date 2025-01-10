@@ -6,7 +6,7 @@ import { useState } from "react";
 import { sriracha, open_sans } from "@/lib/font";
 import useMath from "@/hooks/useMath";
 import { MathQuiz_Details } from "@/types/Math_Type";
-import LoadingComponent from "./LoadingComponent";
+import LoadingComponent from "../LoadingComponent";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 

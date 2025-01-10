@@ -1,6 +1,6 @@
 "use client";
 
-import MathDifficulty from "@/components/MathDifficulty";
+import MathDifficulty from "@/components/math/MathDifficulty";
 
 export default function page() {
     return (

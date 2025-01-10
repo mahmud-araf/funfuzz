@@ -1,7 +1,7 @@
 "use client"
 import { useState } from "react";
 import { MdOutlineLockReset } from "react-icons/md";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";

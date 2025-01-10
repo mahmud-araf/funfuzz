@@ -1,13 +1,13 @@
 "use client"
 
 import { RiLockPasswordLine } from "react-icons/ri";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import emailsend from "@/lib/emailsend";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from "./ui/dialog";
+import { Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription } from "../ui/dialog";
 import useAuth from "@/hooks/useAuth";
 import { sriracha } from "@/lib/font";
 

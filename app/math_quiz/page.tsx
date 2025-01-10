@@ -1,6 +1,6 @@
 "use client";
 
-import MathQuiz from "@/components/MathQuiz";
+import MathQuiz from "@/components/math/MathQuiz";
 
 export default function page() {
     return (

@@ -25,7 +25,9 @@ export default function AR_Animal() {
     const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
     useEffect(() => {
+       if(ar_animal.modelURL){
         setUrl(`${ENDPOINT}/${ar_animal.modelURL}`);
+       }
     }, [ar_animal]);
 
     return (

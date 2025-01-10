@@ -50,7 +50,12 @@ export default function NavBar() {
 
     useEffect(() => {
         const role = localStorage.getItem("role");
-        setIsAdmin(role === "ROLE_ADMIN");
+        if(role === "ROLE_ADMIN"){
+            setIsAdmin(true);
+        }
+        else{
+            setIsAdmin(false);
+        }
     }, [pathName]);
 
     useEffect(() => {

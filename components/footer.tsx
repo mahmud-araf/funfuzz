@@ -15,6 +15,9 @@ export default function Footer() {
         if (role === "ROLE_ADMIN") {
             setIsAdmin(true);
         }
+        else{
+            setIsAdmin(false);
+        }
     }, [pathname]);
 
     return (

@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import useMath from "@/hooks/useMath"
 import { MathQuiz_Details } from "@/types/Math_Type";
 import { useRouter } from "next/navigation";
-import LoadingComponent from "./LoadingComponent";
+import LoadingComponent from "../LoadingComponent";
 
 export default function MathQuiz() {
     const router = useRouter();
