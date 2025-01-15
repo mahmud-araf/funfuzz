@@ -44,9 +44,8 @@ export const generateStoryImage = async (
     }
 
     const data = await response.json();
-    const imageFile = '/story-images/' + data.filename;
     await updateStoryImages(currentStoryId, {
-      image_urls: [imageFile],
+      image_urls: [data.filename],
     });
 
     return data.filename;
@@ -172,7 +171,7 @@ export const generateStoryVideo = async (
       clips.push({
         asset: {
           type: "image",
-          src: `${process.env.NEXT_PUBLIC_NGROK_URL}/${section.image}`,
+          src: `${process.env.NEXT_PUBLIC_NGROK_URL}/story-images/${section.image}`,
         },
         start: startTime,
         length: timePerSection,

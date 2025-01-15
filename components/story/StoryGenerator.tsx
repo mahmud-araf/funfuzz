@@ -249,18 +249,29 @@ export default function StoryGenerator() {
     try {
       const sections = splitContentIntoSections(storyData.content);
       const storyParts: StorySection[] = [];
-
-      for (const section of sections) {
-        const visualPrompt = await generateVisualPrompt(section);
-        const imageFilename = await generateStoryImage(
-          visualPrompt,
-          currentStory.id,
-          currentStory.images
-        );
-        storyParts.push({
-          text: section,
-          image: imageFilename,
-        });
+      
+      // Only generate new images if there are no existing images
+      if(!currentStory?.images || currentStory.images.length === 0) {
+        for (const section of sections) {
+          const visualPrompt = await generateVisualPrompt(section);
+          const imageFilename = await generateStoryImage(
+            visualPrompt,
+            currentStory.id,
+            currentStory.images
+          );
+          storyParts.push({
+            text: section,
+            image: imageFilename,
+          });
+        }
+      } else {
+        // Use existing images
+        for(let i = 0; i < sections.length; i++) {
+          storyParts.push({
+            text: sections[i],
+            image: currentStory.images[i].image_url,
+          });
+        } 
       }
 
       const pdfBlob = await generatePDF(storyData, storyParts);
@@ -284,7 +295,7 @@ export default function StoryGenerator() {
       await updateStoryPdf(currentStory.id, pdfFileName);
       const updatedStory = await getStory(currentStory.id);
       setCurrentStory(updatedStory);
-
+        
       window.open(`/pdfs/${pdfFileName}`, "_blank");
     } catch (error) {
       console.error("Error generating PDF:", error);
@@ -310,44 +321,48 @@ export default function StoryGenerator() {
   const handleGenerateVideo = async () => {
     if (!storyData || !currentStory) return;
 
-    // Check if audio is available
-    if (!audioFile) {
-      toast.warning(
-        <div className="flex items-center gap-2">
-          <span>Please generate audio first by clicking the play button</span>
-        </div>,
-        {
-          position: "bottom-right",
-          autoClose: 3000,
-        }
-      );
-      return;
-    }
-
-    // Check if images are available
-    if (!currentStory.images || !Array.isArray(currentStory.images) || currentStory.images.length === 0) {
-      toast.warning(
-        <div className="flex items-center gap-2">
-          <span>Please generate PDF first to create the required images</span>
-        </div>,
-        {
-          position: "bottom-right",
-          autoClose: 3000,
-        }
-      );
-      return;
-    }
-
     setIsGeneratingVideo(true);
-    try {
-      const sections = splitContentIntoSections(storyData.content);
-      const storyParts = sections.map((section, index) => ({
-        text: section,
-        image: currentStory.images![index].image_url
-      }));
 
+    try {
+      // Check if audio is available and generate if needed
+      let currentAudioFile = audioFile;
+      if (!currentAudioFile) {
+        const filename = await generateSpeech(storyData.content);
+        await updateStoryAudio(currentStory.id, filename);
+        const updatedStory = await getStory(currentStory.id);
+        setCurrentStory(updatedStory);
+        setAudioFile(filename);
+        currentAudioFile = filename;
+      }
+
+      const sections = splitContentIntoSections(storyData.content);
+      const storyParts: StorySection[] = [];
+
+      // Check if images are available
+      if (!currentStory?.images || currentStory.images.length === 0) {
+        for (const section of sections) {
+          const visualPrompt = await generateVisualPrompt(section);
+          const imageFilename = await generateStoryImage(
+            visualPrompt,
+            currentStory.id,
+            currentStory.images
+          );
+          storyParts.push({
+            text: section,
+            image: imageFilename,
+          });
+        }
+      } else {
+        for(let i = 0; i < sections.length; i++) {
+          storyParts.push({
+            text: sections[i],
+            image: currentStory.images[i].image_url,
+          });
+        }
+      }
+      
       const videoFilename = await generateStoryVideo(
-        audioFile,
+        currentAudioFile,
         storyParts,
         currentStory
       );
@@ -467,7 +482,7 @@ export default function StoryGenerator() {
                   onClick={handlePlayVoice}
                   variant="outline"
                   size="icon"
-                  disabled={isGeneratingVoice}
+                  disabled={isGeneratingVideo}
                   className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                 >
                   {isGeneratingVoice ? (
@@ -483,6 +498,7 @@ export default function StoryGenerator() {
                     onClick={handleStopVoice}
                     variant="outline"
                     size="icon"
+                    disabled={isGeneratingVideo}
                     className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                   >
                     <FaStop className="h-5 w-5" />
@@ -492,7 +508,7 @@ export default function StoryGenerator() {
                   onClick={handleGeneratePDF}
                   variant="outline"
                   size="icon"
-                  disabled={isGeneratingPDF}
+                  disabled={isGeneratingVideo}
                   className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                 >
                   {isGeneratingPDF ? (
@@ -505,7 +521,7 @@ export default function StoryGenerator() {
                   onClick={handleGenerateVideo}
                   variant="outline"
                   size="icon"
-                  disabled={!audioFile || !currentStory?.images || currentStory.images.length === 0}
+                  disabled={isGeneratingPDF || isGeneratingVoice}
                   className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                 >
                   {isGeneratingVideo ? (
@@ -519,6 +535,7 @@ export default function StoryGenerator() {
                     onClick={handleRegenerate}
                     variant="outline"
                     size="icon"
+                    disabled={isGeneratingVideo || isGeneratingPDF || isGeneratingVoice}
                     className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                   >
                     <FaRedo className="h-5 w-5" />
