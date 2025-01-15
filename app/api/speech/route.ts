@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
         // Create directory if it doesn't exist
         const publicDir = path.join(process.cwd(), 'public');
-        const speechDir = path.join(publicDir, 'speech');
+        const speechDir = path.join(publicDir, 'speeches');
         
         try {
             if (!fs.existsSync(publicDir)) {

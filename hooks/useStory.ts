@@ -146,6 +146,26 @@ const useStory = () => {
         }
     };
 
+    const updateStoryVideo = async (id: number, videoUrl: string): Promise<void> => {
+        try {
+            const token = localStorage.getItem('token');
+            const res = await fetch(`${ENDPOINT}/story-telling/${id}/video`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `${token}`,
+                },
+                body: JSON.stringify({url: videoUrl}),
+            });
+            if (!res.ok) {
+                throw new Error('Failed to update story video');
+            }
+        } catch (error) {
+            console.error("Error in updateStoryVideo:", error);
+            throw error;
+        }
+    };
+
     const deleteStory = async (id: number): Promise<void> => {
         try {
             const token = localStorage.getItem('token');
@@ -173,6 +193,7 @@ const useStory = () => {
         updateStoryImages,
         updateStoryAudio,
         updateStoryPdf,
+        updateStoryVideo,
         deleteStory
     };
 };

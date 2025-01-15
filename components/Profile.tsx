@@ -9,6 +9,7 @@ import useAuth from "@/hooks/useAuth";
 import { Story_Response } from "@/types/Story_Type";
 import { useRouter } from "next/navigation";
 import useStory from "@/hooks/useStory";
+import { deleteStoryFiles } from "@/lib/storyUtils";
 
 export default function Profile() {
     const [isEditing, setIsEditing] = useState(false);
@@ -27,7 +28,7 @@ export default function Profile() {
     const [isAdmin, setIsAdmin] = useState(false);
     const [stories, setStories] = useState<Story_Response[]>([]);
     const router = useRouter();
-    const { getUserStories } = useStory();
+    const { getUserStories, deleteStory } = useStory();
 
     const { getProfile, updateProfile, updateProfilePicture } = useProfile();
     const { change_password } = useAuth();
@@ -195,6 +196,41 @@ export default function Profile() {
 
     const handleViewStory = (storyId: number) => {
         router.push(`/story_telling?id=${storyId}`);
+    };
+
+    const handleDeleteStory = async (story: Story_Response) => {
+        try {
+            // First delete the story from the database
+            await deleteStory(story.id);
+            
+            // Then delete the story files
+            await deleteStoryFiles(story);
+            
+            // Update the stories list
+            const updatedStories = stories.filter(s => s.id !== story.id);
+            setStories(updatedStories);
+            
+            toast.success(
+                <div className="flex items-center gap-2">
+                    <span>Story deleted successfully</span>
+                </div>,
+                {
+                    position: "bottom-right",
+                    autoClose: 3000,
+                }
+            );
+        } catch (error) {
+            console.error("Error deleting story:", error);
+            toast.error(
+                <div className="flex items-center gap-2">
+                    <span>Failed to delete story</span>
+                </div>,
+                {
+                    position: "bottom-right",
+                    autoClose: 3000,
+                }
+            );
+        }
     };
 
     return (
@@ -418,12 +454,18 @@ export default function Profile() {
                                         <h3 className={`${sriracha.className} text-xl font-semibold text-[var(--sec-bg)] mb-3`}>
                                             {story.title}
                                         </h3>
-                                        <div className="flex justify-end">
+                                        <div className="flex justify-end gap-2">
                                             <button
                                                 onClick={() => handleViewStory(story.id)}
                                                 className="border-2 border-[var(--button-2)] text-[var(--button-2)] font-bold bg-transparent hover:bg-[var(--button-2)] hover:text-white text-sm px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
                                             >
                                                 View Story
+                                            </button>
+                                            <button
+                                                onClick={() => handleDeleteStory(story)}
+                                                className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-red-500 hover:text-white text-sm px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
+                                            >
+                                                Delete
                                             </button>
                                         </div>
                                     </div>

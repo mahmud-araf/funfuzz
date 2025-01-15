@@ -1,6 +1,13 @@
+import { ReactNode } from 'react';
+
 export interface Story_Request {
     title: string;
     content: string;
+}
+
+export interface StoryImage {
+    id: number;
+    image_url: string;
 }
 
 export interface Story_Response {
@@ -13,11 +20,21 @@ export interface Story_Response {
     images?: StoryImage[];
 }
 
-export interface StoryImage {
-    id: number;
-    image_url: string;
-}
-
 export interface StoryImages_Request {
     image_urls: string[];
+}
+
+export interface StoryType {
+    name: string;
+    icon: ReactNode;
+}
+
+export interface StoryData {
+    title: string;
+    content: string;
+}
+
+export interface StorySection {
+    text: string;
+    image: string;
 } 

@@ -36,14 +36,14 @@ export default function NavBar() {
         throw new Error("AR_Context must be used within an AR_ContextProvider");
     }
 
-    const { signin } = signin_context;
+    const { signin, isSignIn, setIsSignIn } = signin_context;
     const { div, setDiv } = div_context;
     const { setAR_Animal } = ar_animal_context;
 
     const [isOpen, setIsOpen] = useState(false);
     const [activeDiv, setActiveDiv] = useState<string | null>(null);
     const [previousDiv, setPreviousDiv] = useState<string | null>(null);
-    const [isSignedIn, setIsSignedIn] = useState(false);
+    
     const [name, setName] = useState("");
     const [img, setImg] = useState("");
     const [isAdmin, setIsAdmin] = useState(false);
@@ -108,23 +108,23 @@ export default function NavBar() {
             try {
                 let token = typeof window !== undefined ? localStorage.getItem("token") : "";
                 if (token) {
-                    setIsSignedIn(true);
+                    setIsSignIn(true);
 
                     const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
                     const data = await getProfile();
 
                     if (data?.id) {
-                        setIsSignedIn(true);
+                        setIsSignIn(true);
                         if (data.dpURL) {
                             setImg(ENDPOINT + "/" + data.dpURL);
                         }
                         setName(data.name);
                     } else {
-                        setIsSignedIn(false);
+                        setIsSignIn(false);
                     }
                 } else {
-                    setIsSignedIn(false);
+                    setIsSignIn(false);
                 }
             } catch (e) {
                 console.error(e);
@@ -140,7 +140,7 @@ export default function NavBar() {
         localStorage.removeItem("token");
         localStorage.removeItem("email");
         localStorage.removeItem("role");
-        setIsSignedIn(false);
+        setIsSignIn(false);
         setIsOpen(false);
         setActiveDiv('');
         setIsAdmin(false);
@@ -240,7 +240,7 @@ export default function NavBar() {
                     </>
                 )}
 
-                {signin && !isSignedIn && (
+                {signin && !isSignIn && (
                     <Button
                         variant="outline"
                         className={`${open_sans.className} hidden lg:flex relative group border-2 border-[var(--sec-bg)] text-[var(--sec-bg)] font-bold bg-transparent text-sm md:text-lg m-2 transform hover:scale-110 duration-300 hover:bg-transparent hover:text-[var(--sec-bg)]`}
@@ -254,7 +254,7 @@ export default function NavBar() {
                     </Button>
                 )}
 
-                {isSignedIn && (
+                {isSignIn && (
                     <div className="hidden lg:flex justify-center items-center mx-2 gap-4">
                         <div className="relative group cursor-pointer">
                             <div className={`absolute -inset-1 bg-gradient-to-r ${isAdmin ? "from-[var(--admin-accent)] to-[var(--admin-accent-hover)]" : "from-[var(--button-2)] to-[var(--button-1)]"}  rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md`}></div>
@@ -349,7 +349,7 @@ export default function NavBar() {
                     </div>
 
                     <div className="flex justify-center items-center p-2">
-                        {signin && !isSignedIn && (
+                        {signin && !isSignIn && (
                             <Button
                                 variant="outline"
                                 className={`${open_sans.className} relative group border-2 border-[var(--sec-bg)] text-[var(--sec-bg)] font-bold bg-transparent text-sm hover:bg-transparent hover:text-[var(--sec-bg)] transform hover:scale-110 duration-300`}
@@ -364,7 +364,7 @@ export default function NavBar() {
                         )}
                     </div>
 
-                    {isSignedIn && (
+                    {isSignIn && (
                         <div className="flex flex-col justify-center items-center mx-4 cursor-pointer">
                             <div className="relative group">
                                 <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md"></div>
