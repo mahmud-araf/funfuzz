@@ -99,9 +99,17 @@ public class StoryTellingService implements BasicService {
     }
 
     @Transactional(readOnly = true)
-    public List<StoryResponse> getStoriesByUser() {
+    public List<StoryResponse> getStoriesByUser() throws NoSuchElementException {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        User user = (User) authentication.getPrincipal();
+        User user = null;
+        if (authentication != null && authentication.getPrincipal() instanceof User) {
+            user = (User) authentication.getPrincipal();
+        }
+
+        if (user == null) {
+            throw new NoSuchElementException("User not authenticated");
+        }
+    
         List<Story> stories = storyRepository.findByUserId(user.getId());
         List<StoryResponse> storyResponses = stories.stream()
             .map(story -> modelMapper.map(story, StoryResponse.class))

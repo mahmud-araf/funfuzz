@@ -14,9 +14,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @OpenAPIDefinition(
         info = @Info(
-                title = "Project Rest API Documentation",
+                title = "FunFuzz Rest API Documentation",
                 version = "1.0",
-                description = "REST API documentation",
+                description = "Backend API documentation for FunFuzz. These endpoints are used to manage the backend of the FunFuzz application.",
                 contact = @Contact(
                         name = "Abdullah Al Mahmud",
                         email = "almahmudaraf@gmail.com"

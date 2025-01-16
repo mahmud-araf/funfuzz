@@ -98,7 +98,11 @@ public class StoryTellingController {
 
     @GetMapping("/story-telling/user")
     public ResponseEntity<?> getStoriesByUser() {
-        return ResponseEntity.ok(storyTellingService.getStoriesByUser());
+        try {
+            return ResponseEntity.ok(storyTellingService.getStoriesByUser());
+        } catch (NoSuchElementException e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(), HttpStatus.NOT_FOUND);
+        }
     }
 
     @DeleteMapping("/story-telling/{id}")
