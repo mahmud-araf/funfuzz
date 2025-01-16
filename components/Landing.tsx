@@ -1,6 +1,7 @@
 "use client";
 
-import animation from "@/lottie/baby_welcoming.json";
+import girl_animation from "@/lottie/girl_landing.json";
+import boy_animation from "@/lottie/boy_landing.json";
 import { sriracha, open_sans } from "@/lib/font";
 import dynamic from "next/dynamic";
 import { useContext, useEffect, useState } from "react";
@@ -62,7 +63,7 @@ export default function Landing() {
         </div>
       </div>
       <div className="w-full md:w-[45%] lg:w-[40%] flex justify-center items-center animate-fade-left">
-        <Lottie animationData={animation} className="max-w-[400px] w-full" />
+        <Lottie animationData={girl_animation} className="max-w-[400px] w-full" />
       </div>
     </div>
   );

@@ -212,15 +212,23 @@ export const generateStoryVideo = async (
             family: "Times",
             size: 30,
             color: "#000000",
-            weight: 900
+            weight: 500
+          },
+          background: {
+            color: "#ffffff",
+            borderRadius: 10,
+            padding: 5,
+            opacity: 0.5
           },
           alignment: {
-            vertical: "bottom",
+            vertical: "center",
             horizontal: "left",
           },
+          height: 300
         },
         start: currentTime + 0.5, // Small delay for text appearance
-        length: sectionDuration - 0.5 // Slightly shorter than image to ensure smooth transition
+        length: sectionDuration - 0.5,// Slightly shorter than image to ensure smooth transition
+        position:"bottom"
       });
 
       currentTime += sectionDuration;
