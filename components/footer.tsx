@@ -24,7 +24,7 @@ export default function Footer() {
         <footer className={`shadow-lg mt-5 rounded-t-3xl border-t-2 ${
             isAdmin 
             ? 'bg-[var(--admin-bg-primary)] border-[var(--admin-border)]' 
-            : 'bg-gradient-to-r from-[var(--footer-1)] to-[var(--footer-2)] border-pink-200'
+            : 'bg-gradient-to-r from-[var(--footer-1)] to-[var(--footer-2)] border-[var(--sec-bg)]'
         }`}>
             <div className="flex flex-col gap-6 w-full max-w-screen-xl mx-auto p-6 md:py-10 overflow-x-hidden">
                 <div className="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-4">

@@ -50,7 +50,23 @@ body {
         --button-3: #f20232;
         --footer-1: #ee9ca7;
         --footer-2: #ffdde1;
-        /* Admin Dashboard Theme Colors */
+    }
+
+    /* Boy Theme */
+    .boy {
+        --p-bg: #ff6b2b;          /* Vibrant Orange */
+        --sec-bg: #c84c1e;        /* Darker Orange */
+        --third-bg: #fff4ed;      /* Light Orange Background */
+        --table: #ffe4d3;         /* Soft Orange Table */
+        --button-1: #e85d2a;      /* Orange Button */
+        --button-2: #ffa375;      /* Light Orange Button */
+        --button-3: #ff4500;      /* Deep Orange Button */
+        --footer-1: #f09b86;      /* Footer Gradient Start - Lighter, more whitish */
+        --footer-2: #f8e0d7;      /* Footer Gradient End - Even lighter, more whitish */
+    }
+
+    /* Admin Theme */
+    .admin {
         --admin-bg-primary: #1e293b;    /* Dark blue-gray for primary background */
         --admin-bg-secondary: #334155;   /* Lighter blue-gray for secondary background */
         --admin-text-primary: #f8fafc;   /* Light color for primary text */
@@ -64,40 +80,44 @@ body {
         --admin-card-bg: #1e293b;        /* Card background */
         --admin-input-bg: #334155;       /* Input background */
     }
-    .dark {
-        --background: 222.2 84% 4.9%;
-        --foreground: 210 40% 98%;
-        --card: 222.2 84% 4.9%;
-        --card-foreground: 210 40% 98%;
-        --popover: 222.2 84% 4.9%;
-        --popover-foreground: 210 40% 98%;
-        --primary: 210 40% 98%;
-        --primary-foreground: 222.2 47.4% 11.2%;
-        --secondary: 217.2 32.6% 17.5%;
-        --secondary-foreground: 210 40% 98%;
-        --muted: 217.2 32.6% 17.5%;
-        --muted-foreground: 215 20.2% 65.1%;
-        --accent: 217.2 32.6% 17.5%;
-        --accent-foreground: 210 40% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 210 40% 98%;
-        --border: 217.2 32.6% 17.5%;
-        --input: 217.2 32.6% 17.5%;
-        --ring: 212.7 26.8% 83.9%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
-        --sidebar-background: 240 5.9% 10%;
-        --sidebar-foreground: 240 4.8% 95.9%;
-        --sidebar-primary: 224.3 76.3% 48%;
-        --sidebar-primary-foreground: 0 0% 100%;
-        --sidebar-accent: 240 3.7% 15.9%;
-        --sidebar-accent-foreground: 240 4.8% 95.9%;
-        --sidebar-border: 240 3.7% 15.9%;
-        --sidebar-ring: 217.2 91.2% 59.8%;
-    }
+
+    
+}
+
+/* Dark mode theme remains unchanged */
+.dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
 }
 
 @layer base {
@@ -128,14 +148,14 @@ body {
     list-style: none;
     width: 200px;
     padding: 15px;
-    background: #fde7e9;
+    background: var(--table);
     z-index: calc(1 * var(--i));
     transition: 0.5s;
     margin-bottom: 60px;
 }
 
 .li:hover {
-    background: #91436a;
+    background: var(--sec-bg);
     transform: translateX(-50px);
 }
 
@@ -151,14 +171,14 @@ body {
     left: -40px;
     width: 40px;
     height: 100%;
-    background: #fde7e9;
+    background: var(--table);
     transform-origin: right;
     transform: skewY(45deg);
     transition: 0.5s;
 }
 
 .li:hover::before {
-    background: #91436a;
+    background: var(--sec-bg);
 }
 
 .li::after {
@@ -168,14 +188,14 @@ body {
     left: 0px;
     width: 100%;
     height: 40px;
-    background: #fde7e9;
+    background: var(--table);
     transform-origin: bottom;
     transform: skewX(45deg);
     transition: 0.5s;
 }
 
 .li:hover::after {
-    background: #91436a;
+    background: var(--sec-bg);
 }
 
 .li a {

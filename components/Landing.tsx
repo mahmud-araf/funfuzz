@@ -7,11 +7,13 @@ import dynamic from "next/dynamic";
 import { useContext, useEffect, useState } from "react";
 import SignIn_Context from "@/contexts/SignIn_Context";
 import Link from "next/link";
+import { useTheme } from '@/contexts/ThemeContext';
 
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 export default function Landing() {
   const signin_context = useContext(SignIn_Context);
+  const { theme } = useTheme();
 
   if (!signin_context) {
     throw new Error("SignIn_Context must be inside a Provider");
@@ -63,7 +65,10 @@ export default function Landing() {
         </div>
       </div>
       <div className="w-full md:w-[45%] lg:w-[40%] flex justify-center items-center animate-fade-left">
-        <Lottie animationData={girl_animation} className="max-w-[400px] w-full" />
+        <Lottie 
+          animationData={theme === 'girl' ? girl_animation : boy_animation} 
+          className="max-w-[400px] w-full" 
+        />
       </div>
     </div>
   );

@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import "./globals.css";
 import { AR_ContextProvider } from "@/contexts/AR_Context";
@@ -7,6 +6,8 @@ import { Div_ContextProvider } from "@/contexts/Div_Context";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { SignIn_ContextProvider } from "@/contexts/SignIn_Context";
+import { ThemeProvider } from '@/contexts/ThemeContext'
+
 export const metadata: Metadata = {
   title: "FunFuzz",
   description: "A Web app for kids",
@@ -20,15 +21,17 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${open_sans.className} antialiased`}>
-        <AR_ContextProvider>
-          <Div_ContextProvider>
-            <SignIn_ContextProvider>
-              <NavBar />
-              {children}
-              <Footer />
-            </SignIn_ContextProvider>
-          </Div_ContextProvider>
-        </AR_ContextProvider>
+        <ThemeProvider>
+          <AR_ContextProvider>
+            <Div_ContextProvider>
+              <SignIn_ContextProvider>
+                <NavBar />
+                {children}
+                <Footer />
+              </SignIn_ContextProvider>
+            </Div_ContextProvider>
+          </AR_ContextProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

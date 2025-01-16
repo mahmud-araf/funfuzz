@@ -449,7 +449,7 @@ export default function Profile() {
                                 {stories.map((story) => (
                                     <div 
                                         key={story.id}
-                                        className="bg-[var(--third-bg)] p-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+                                        className="bg-[var(--third-bg)] p-4 flex flex-col justify-between rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
                                     >
                                         <h3 className={`${sriracha.className} text-xl font-semibold text-[var(--sec-bg)] mb-3`}>
                                             {story.title}
