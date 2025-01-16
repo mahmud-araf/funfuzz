@@ -124,6 +124,21 @@ export const splitContentIntoSections = (
   return combinedSections;
 };
 
+// Helper function to count words in a text
+const countWords = (text: string): number => {
+  return text.trim().split(/\s+/).length;
+};
+
+// Helper function to estimate speech duration for a section
+// Average speech rate is about 150 words per minute (or 2.5 words per second)
+// Adding 20% buffer for pauses and natural speech variations
+const estimateSpeechDuration = (text: string): number => {
+  const words = countWords(text);
+  const wordsPerSecond = 2.5;
+  const buffer = 1.2; // 20% buffer
+  return (words / wordsPerSecond) * buffer;
+};
+
 export const generateStoryVideo = async (
   audioFile: string | null,
   sections: StorySection[],
@@ -142,10 +157,15 @@ export const generateStoryVideo = async (
     // Get audio duration
     const audioResponse = await fetch(`/speeches/${audioFile}`);
     const audioBlob = await audioResponse.blob();
-    const audioDuration = await getAudioDuration(audioBlob);
+    const totalAudioDuration = await getAudioDuration(audioBlob);
 
-    // Calculate time per section
-    const timePerSection = (audioDuration / sections.length)+2;
+    // Calculate durations for each section based on word count
+    const sectionDurations = sections.map(section => estimateSpeechDuration(section.text));
+    const totalEstimatedDuration = sectionDurations.reduce((sum, duration) => sum + duration, 0);
+    
+    // Adjust durations proportionally to match total audio duration
+    const durationScale = totalAudioDuration / totalEstimatedDuration;
+    const adjustedDurations = sectionDurations.map(duration => duration * durationScale);
 
     // Prepare clips array
     const clips: any[] = [];
@@ -160,12 +180,13 @@ export const generateStoryVideo = async (
         effect: "fadeOut",
       },
       start: 0,
-      length: audioDuration,
+      length: totalAudioDuration,
     });
 
     // Add sections with images and text
+    let currentTime = 0;
     sections.forEach((section, index) => {
-      const startTime = index * timePerSection;
+      const sectionDuration = adjustedDurations[index];
 
       // Add image clip
       clips.push({
@@ -173,8 +194,8 @@ export const generateStoryVideo = async (
           type: "image",
           src: `${process.env.NEXT_PUBLIC_NGROK_URL}/story-images/${section.image}`,
         },
-        start: startTime,
-        length: timePerSection,
+        start: currentTime,
+        length: sectionDuration,
         fit: "cover",
         transition: {
           in: "fade",
@@ -182,9 +203,7 @@ export const generateStoryVideo = async (
         }
       });
 
-      console.log(section.text);
-
-      // Add text clip to separate array
+      // Add text clip
       textClips.push({
         asset: {
           type: "text",
@@ -200,9 +219,11 @@ export const generateStoryVideo = async (
             horizontal: "left",
           },
         },
-        start: startTime+1,
-        length: timePerSection-1
+        start: currentTime + 0.5, // Small delay for text appearance
+        length: sectionDuration - 0.5 // Slightly shorter than image to ensure smooth transition
       });
+
+      currentTime += sectionDuration;
     });
 
     // Prepare Shotstack payload

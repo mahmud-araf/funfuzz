@@ -163,7 +163,7 @@ export default function NavBar() {
                     <img
                         src="/logo.png"
                         alt="logo"
-                        className={`relative cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 border-2 ${isAdmin?"border-[var(--admin-accent)]":"border-[var(--sec-bg)]"} rounded-full transform hover:rotate-[360deg] duration-500`}
+                        className={`relative cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 border-2 ${isAdmin?"border-[var(--admin-accent)]":"border-[var(--sec-bg)]"} rounded-full transform hover:rotate-[360deg] hover:scale-105 duration-500`}
                         onClick={() => {
                             if(isAdmin) {
                                 router.push("/admin/dashboard/math-management");
@@ -336,7 +336,7 @@ export default function NavBar() {
                                     setActiveDiv("");
                                     setIsOpen(false);
                                 }}
-                                className="relative w-[3rem] h-[3rem] rounded-full border-2 border-[var(--sec-bg)] transform group-hover:rotate-[360deg] duration-500"
+                                className="relative w-[3rem] h-[3rem] rounded-full border-2 border-[var(--sec-bg)] transform group-hover:rotate-[360deg] group-hover:scale-105 duration-500"
                             />
                         </div>
                         <div className="relative group">

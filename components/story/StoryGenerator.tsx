@@ -251,7 +251,8 @@ export default function StoryGenerator() {
       const storyParts: StorySection[] = [];
       
       // Only generate new images if there are no existing images
-      if(!currentStory?.images || currentStory.images.length === 0) {
+      if(!currentStory?.images || currentStory.images.length === 0 || currentStory.images.length < sections.length) {
+
         for (const section of sections) {
           const visualPrompt = await generateVisualPrompt(section);
           const imageFilename = await generateStoryImage(
@@ -339,7 +340,8 @@ export default function StoryGenerator() {
       const storyParts: StorySection[] = [];
 
       // Check if images are available
-      if (!currentStory?.images || currentStory.images.length === 0) {
+      if (!currentStory?.images || currentStory.images.length === 0 || currentStory.images.length < sections.length) {
+
         for (const section of sections) {
           const visualPrompt = await generateVisualPrompt(section);
           const imageFilename = await generateStoryImage(
