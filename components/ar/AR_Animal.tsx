@@ -16,7 +16,6 @@ export default function AR_Animal() {
     const context = useContext(AR_Context);
     const modelViewerRef = useRef<any>(null);
     const [url, setUrl] = useState<string>('');
-    const [currentAnimation, setCurrentAnimation] = useState<string>('');
     const [animations, setAnimations] = useState<string[]>([]);
     const currentIndexRef = useRef(0);
 
@@ -39,10 +38,9 @@ export default function AR_Animal() {
     useEffect(() => {
         if (modelViewerRef.current) {
             const modelAnimations = modelViewerRef.current.availableAnimations;
-            // console.log('Available animations:', modelAnimations);
             setAnimations(modelAnimations);
         }
-    }, [url]);
+    }, [ar_animal]);
 
     useEffect(() => {
         if (!animations.length) return; // Don't proceed if no animations
@@ -61,7 +59,6 @@ export default function AR_Animal() {
         const handleAnimationFinish = () => {
             isPlaying = false;
             // Update the index for the next animation
-            // console.log("finished animation", currentIndexRef.current)
             const nextIndex = (currentIndexRef.current + 1) % animations.length;
             currentIndexRef.current = nextIndex;
     
@@ -83,7 +80,7 @@ export default function AR_Animal() {
                 modelViewerRef.current.removeEventListener('animation-finish', handleAnimationFinish);
             }
         };
-    }, [animations]); // Dependency array only depends on animations
+    }, [ar_animal]); // Dependency array only depends on animations
 
     return (
         <div className="w-full flex flex-1 justify-center items-center">
