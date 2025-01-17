@@ -78,6 +78,55 @@ export const generatePDF = async (
     pdf.text(line, x, y);
   });
 
+  // Add logo
+  try {
+    // Create a circular clipping path
+    pdf.saveGraphicsState();
+    
+    const centerX = (pageWidth - 30) / 2 + 15;
+    const centerY = pageHeight - 45;
+    const radius = 15;
+    
+    // Draw white background circle
+    pdf.setFillColor(255, 255, 255);
+    pdf.circle(centerX, centerY, radius, 'F');
+
+    // Draw border
+    pdf.setDrawColor(255, 255, 255); 
+    pdf.setLineWidth(0.5);
+    pdf.circle(centerX, centerY, radius, 'S');
+
+    // Create clipping mask
+    pdf.clip('evenodd');
+
+    // Add the image with adjusted position to fit perfectly in the circle
+    const imageSize = radius * 2;
+    pdf.addImage(
+      "/logo.png",
+      "PNG",
+      centerX - radius, // Left position
+      centerY - radius, // Top position
+      imageSize, // Width
+      imageSize  // Height
+    );
+
+    pdf.restoreGraphicsState();
+  } catch (error) {
+    console.error("Error adding logo to PDF:", error);
+  }
+
+  // Add "Created by Funfuzz" text
+  pdf.setFont("times", "italic");
+  pdf.setFontSize(16);
+  const createdByText = "Created by Funfuzz";
+  const textWidth = pdf.getTextWidth(createdByText);
+  pdf.text(
+    createdByText,
+    (pageWidth - textWidth) / 2, // Center text horizontally
+    pageHeight - 15 // 15px from bottom
+  );
+
+
   // Add sections with images
   for (const section of sections) {
     pdf.addPage();

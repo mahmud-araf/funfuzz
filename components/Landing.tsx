@@ -26,7 +26,7 @@ export default function Landing() {
   }, []);
 
   return (
-    <div className="bg-gradient-to-b from-white via-[#fef9f5] to-white w-full min-h-screen flex flex-col-reverse md:flex-row items-center justify-center px-4 md:px-8 lg:px-12 py-8 md:py-12 gap-6">
+    <div className="mt-10 bg-gradient-to-b from-white via-[#fef9f5] to-white w-full min-h-screen flex flex-col-reverse md:flex-row items-center justify-center px-4 md:px-8 lg:px-12 py-8 md:py-12 gap-6">
       <div className="w-full md:w-[50%] flex flex-col items-center md:items-start justify-center">
         <div className="space-y-6 w-full max-w-xl">
           <h1

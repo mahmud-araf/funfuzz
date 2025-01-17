@@ -12,31 +12,28 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("girl");
+  const [theme, setTheme] = useState<Theme>("girl"); // Default to "girl"
 
   useEffect(() => {
-    // Remove all theme classes first
-    document.body.classList.remove("boy", "admin");
-
-    // Add the appropriate class based on selected theme
-    // Note: 'girl' theme is default (root) so no class needed
-    if (theme !== "girl") {
-      document.body.classList.add(theme);
-    }
-
-    if (theme !== "admin") {
-      // Store theme preference in localStorage
-      localStorage.setItem("theme", theme);
-    }
-  }, [theme]);
-
-  // Load theme preference from localStorage on initial mount
-  useEffect(() => {
+    // Load theme from localStorage only on the client
     const savedTheme = localStorage.getItem("theme") as Theme;
     if (savedTheme) {
       setTheme(savedTheme);
     }
   }, []);
+
+  useEffect(() => {
+    // Update body class and localStorage when theme changes
+    document.body.classList.remove("boy", "admin");
+
+    if (theme !== "girl") {
+      document.body.classList.add(theme);
+    }
+
+    if (theme !== "admin") {
+      localStorage.setItem("theme", theme);
+    }
+  }, [theme]);
 
   return (
     <ThemeContext.Provider value={{ theme, setTheme }}>

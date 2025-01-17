@@ -410,7 +410,7 @@ export default function StoryGenerator() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--third-bg)] py-6 md:py-12">
+    <div className="min-h-screen bg-[var(--third-bg)] py-6 md:py-12 mt-16">
       <div className="max-w-4xl mx-auto px-2 md:px-6">
         {!storyData && !searchParams.get("id") ? (
           <div className="space-y-8 bg-white rounded-2xl shadow-lg p-8">
@@ -478,7 +478,7 @@ export default function StoryGenerator() {
           </div>
         ) : (
           <div className="bg-white rounded-2xl shadow-lg relative">
-            <div className="sticky top-[3.5rem] md:top-[4.5rem] bg-white z-40 p-8 pb-2 border-b-2 border-[var(--third-bg)]">
+            <div className="sticky rounded-t-2xl top-[3.5rem] md:top-[4.5rem] bg-white z-40 p-8 pb-2 border-b-2 border-[var(--third-bg)]">
               <div className="flex flex-col gap-4">
                 <div className="flex justify-end gap-2">
                   <Button

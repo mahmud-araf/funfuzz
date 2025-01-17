@@ -199,7 +199,7 @@ export default function NavBar() {
           isAdmin
             ? "bg-[var(--admin-bg-primary)] border-2 border-[var(--admin-border)]"
             : "bg-gradient-to-r from-white via-[var(--third-bg)] to-white"
-        }  w-full flex justify-between items-center shadow-xl p-2 overflow-x-hidden fixed top-0 left-0 z-50`}
+        }  w-full flex justify-between items-center shadow-xl p-2 md:p-3 overflow-x-hidden fixed top-0 left-0 z-50`}
       >
         <div className="relative group">
           <div className="absolute -inset-1  rounded-full opacity-0 group-hover:opacity-70 transition-all duration-500 blur-md"></div>
@@ -317,7 +317,7 @@ export default function NavBar() {
           <div className="hidden lg:flex justify-between items-center lg:mx-2 gap-4">
             {!isAdmin && (
               <div
-                className="relative w-[2rem] h-[2rem] lg:w-[4rem] lg:h-[4rem] cursor-pointer"
+                className="relative w-[1rem] h-[1rem] lg:w-[3.5rem] lg:h-[3rem]  xl:w-[4rem] xl:h-[4rem] cursor-pointer"
                 onClick={handleThemeChange}
               >
                 {/* Fixed border */}
@@ -332,9 +332,9 @@ export default function NavBar() {
                     }`}
                   >
                     {theme === "girl" ? (
-                      <PiGenderFemaleFill className="w-[1.5rem] h-[1.5rem] lg:w-[2.5rem] lg:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <PiGenderFemaleFill className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
                     ) : (
-                      <PiGenderMaleFill className="w-[1.5rem] h-[1.5rem] lg:w-[2.5rem] lg:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <PiGenderMaleFill className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
                     )}
                   </div>
 
@@ -346,9 +346,9 @@ export default function NavBar() {
                     style={{ top: "100%", height: "100%" }}
                   >
                     {theme === "girl" ? (
-                      <PiGenderMaleFill className="w-[1.5rem] h-[1.5rem]  lg:w-[2.5rem] lg:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <PiGenderMaleFill className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
                     ) : (
-                      <PiGenderFemaleFill className="w-[1.5rem] h-[1.5rem] lg:w-[2.5rem] lg:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <PiGenderFemaleFill className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
                     )}
                   </div>
                 </div>
@@ -367,7 +367,7 @@ export default function NavBar() {
                 alt="profile pic"
                 className={`${
                   path == "profile" && "hidden"
-                } relative w-[1.5rem] h-[1.5rem] lg:w-[4rem] lg:h-[4rem] border-2 ${
+                } relative w-[1rem] h-[1rem] lg:w-[3.5rem] lg:h-[3rem] xl:w-[4rem] xl:h-[4rem] border-2 ${
                   isAdmin
                     ? "border-[var(--admin-accent)]"
                     : "border-[var(--sec-bg)]"

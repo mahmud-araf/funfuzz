@@ -234,7 +234,7 @@ export default function Profile() {
     };
 
     return (
-        <div className="min-h-screen p-2 md:p-5 bg-[var(--third-bg)] rounded-lg shadow-lg">
+        <div className="min-h-screen mt-20 p-2 md:p-5 bg-[var(--third-bg)] rounded-lg shadow-lg">
             <div className="flex flex-col gap-6">
                 {/* Profile Section */}
                 <div className="flex flex-col md:flex-row lg:w-full gap-6">
@@ -249,7 +249,7 @@ export default function Profile() {
                                         : profileData?.dpURL ? `${process.env.NEXT_PUBLIC_ENDPOINT}/${profileData?.dpURL}` : "/default_profile.jpg"
                                 }
                                 alt="Profile Pic"
-                                className={`relative w-36 h-36 md:w-60 md:h-60 rounded-full object-cover border-4 ${isAdmin ? "border-[var(--admin-accent)]" : "border-white"} shadow-xl transform group-hover:scale-105 duration-300`}
+                                className={`relative w-36 h-36 md:w-48 md:h-48 lg:w-60 lg:h-60 rounded-full object-cover border-4 ${isAdmin ? "border-[var(--admin-accent)]" : "border-white"} shadow-xl transform group-hover:scale-105 duration-300`}
                             />
                             {isEditing && (
                                 <div className="absolute bottom-2 right-2">
