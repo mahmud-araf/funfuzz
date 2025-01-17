@@ -485,7 +485,7 @@ export default function StoryGenerator() {
                     onClick={handlePlayVoice}
                     variant="outline"
                     size="icon"
-                    disabled={isGeneratingVideo}
+                    disabled={isGeneratingVideo || isGeneratingVoice}
                     className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                   >
                     {isGeneratingVoice ? (
@@ -501,7 +501,7 @@ export default function StoryGenerator() {
                       onClick={handleStopVoice}
                       variant="outline"
                       size="icon"
-                      disabled={isGeneratingVideo}
+                      disabled={isGeneratingVideo || isGeneratingVoice}
                       className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                     >
                       <FaStop className="h-5 w-5" />
@@ -511,7 +511,7 @@ export default function StoryGenerator() {
                     onClick={handleGeneratePDF}
                     variant="outline"
                     size="icon"
-                    disabled={isGeneratingVideo}
+                    disabled={isGeneratingVideo || isGeneratingPDF}
                     className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                   >
                     {isGeneratingPDF ? (
@@ -524,7 +524,7 @@ export default function StoryGenerator() {
                     onClick={handleGenerateVideo}
                     variant="outline"
                     size="icon"
-                    disabled={isGeneratingPDF || isGeneratingVoice}
+                    disabled={isGeneratingPDF || isGeneratingVoice || isGeneratingVideo}
                     className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                   >
                     {isGeneratingVideo ? (

@@ -13,7 +13,7 @@ import SignIn_Context from "@/contexts/SignIn_Context";
 import AR_Context from "@/contexts/AR_Context";
 import useProfile from "@/hooks/useProfile";
 import { useTheme } from "@/contexts/ThemeContext";
-import { PiGenderFemaleFill, PiGenderMaleFill } from "react-icons/pi";
+import { FaMale, FaFemale } from "react-icons/fa";
 
 export default function NavBar() {
   const router = useRouter();
@@ -56,14 +56,14 @@ export default function NavBar() {
 
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflow = "hidden";
     } else {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     }
-    
+
     // Cleanup function to reset overflow when component unmounts
     return () => {
-      document.body.style.overflow = 'unset';
+      document.body.style.overflow = "unset";
     };
   }, [isOpen]);
 
@@ -172,7 +172,7 @@ export default function NavBar() {
     setActiveDiv("");
     setIsAdmin(false);
     setPreviousDiv(null);
-    setTheme('girl');
+    setTheme("girl");
     router.push("/");
   }
 
@@ -332,9 +332,9 @@ export default function NavBar() {
                     }`}
                   >
                     {theme === "girl" ? (
-                      <PiGenderFemaleFill className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <FaFemale className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
                     ) : (
-                      <PiGenderMaleFill className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <FaMale className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
                     )}
                   </div>
 
@@ -346,9 +346,9 @@ export default function NavBar() {
                     style={{ top: "100%", height: "100%" }}
                   >
                     {theme === "girl" ? (
-                      <PiGenderMaleFill className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <FaMale className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
                     ) : (
-                      <PiGenderFemaleFill className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <FaFemale className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
                     )}
                   </div>
                 </div>
@@ -463,6 +463,43 @@ export default function NavBar() {
                 className="relative w-[3rem] h-[3rem] rounded-full border-2 border-[var(--sec-bg)] bg-[var(--p-bg)] transform group-hover:rotate-[360deg] group-hover:scale-105 duration-500"
               />
             </div>
+            <div
+              className="relative w-[3rem] h-[3rem] cursor-pointer"
+              onClick={handleThemeChange}
+            >
+              {/* Fixed border */}
+              <div className="absolute inset-0 border-2 border-[var(--sec-bg)] rounded-full bg-white" />
+
+              {/* Icon Container */}
+              <div className="absolute inset-0 overflow-hidden rounded-full">
+                {/* Current Icon */}
+                <div
+                  className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-in-out ${
+                    isThemeChanging ? "-translate-y-[200%]" : "translate-y-0"
+                  }`}
+                >
+                  {theme === "girl" ? (
+                    <FaFemale className="w-[2rem] h-[2rem]  text-[var(--sec-bg)]" />
+                  ) : (
+                    <FaMale className="w-[2rem] h-[2rem] text-[var(--sec-bg)]" />
+                  )}
+                </div>
+
+                {/* Next Icon */}
+                <div
+                  className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-in-out ${
+                    isThemeChanging ? "translate-y-0" : "translate-y-[200%]"
+                  }`}
+                  style={{ top: "100%", height: "100%" }}
+                >
+                  {theme === "girl" ? (
+                    <FaMale className="w-[2rem] h-[2rem]  text-[var(--sec-bg)]" />
+                  ) : (
+                    <FaFemale className="w-[2rem] h-[2rem]  text-[var(--sec-bg)]" />
+                  )}
+                </div>
+              </div>
+            </div>
             <div className="relative group">
               <div className="absolute -inset-2  rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
               <RxCross2
@@ -490,43 +527,6 @@ export default function NavBar() {
 
           {isSignIn && (
             <div className="flex flex-col justify-center items-center mx-4 cursor-pointer">
-              <div
-                className="relative w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] cursor-pointer"
-                onClick={handleThemeChange}
-              >
-                {/* Fixed border */}
-                <div className="absolute inset-0 border-2 border-[var(--sec-bg)] rounded-full bg-white" />
-
-                {/* Icon Container */}
-                <div className="absolute inset-0 overflow-hidden rounded-full">
-                  {/* Current Icon */}
-                  <div
-                    className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-in-out ${
-                      isThemeChanging ? "-translate-y-[200%]" : "translate-y-0"
-                    }`}
-                  >
-                    {theme === "girl" ? (
-                      <PiGenderFemaleFill className="w-[2rem] h-[2rem] md:w-[2.5rem] md:h-[2.5rem] text-[var(--sec-bg)]" />
-                    ) : (
-                      <PiGenderMaleFill className="w-[2rem] h-[2rem] md:w-[2.5rem] md:h-[2.5rem] text-[var(--sec-bg)]" />
-                    )}
-                  </div>
-
-                  {/* Next Icon */}
-                  <div
-                    className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-in-out ${
-                      isThemeChanging ? "translate-y-0" : "translate-y-[200%]"
-                    }`}
-                    style={{ top: "100%", height: "100%" }}
-                  >
-                    {theme === "girl" ? (
-                      <PiGenderMaleFill className="w-[2rem] h-[2rem] md:w-[2.5rem] md:h-[2.5rem] text-[var(--sec-bg)]" />
-                    ) : (
-                      <PiGenderFemaleFill className="w-[2rem] h-[2rem] md:w-[2.5rem] md:h-[2.5rem] text-[var(--sec-bg)]" />
-                    )}
-                  </div>
-                </div>
-              </div>
               <div className="relative group">
                 <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-full opacity-0 group-hover:opacity-70 transition-all duration-300 blur-md"></div>
                 <img
