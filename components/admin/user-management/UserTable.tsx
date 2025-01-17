@@ -18,7 +18,7 @@ export default function UserTable({ users, onRefresh }: UserTableProps) {
   return (
     <>
       <div className="w-full overflow-x-auto rounded-xl border-2 border-[var(--admin-border)] shadow-md transform hover:scale-[1.01] transition-all duration-300">
-        <table className="w-full text-left text-sm text-[var(--admin-text-secondary)]">
+        <table className="w-full text-left text-xs md:text-sm text-[var(--admin-text-secondary)]">
           <thead className="bg-[var(--admin-bg-secondary)] text-xs uppercase text-[var(--admin-text-primary)] font-bold">
             <tr>
               <th scope="col" className="px-6 py-4">Profile</th>

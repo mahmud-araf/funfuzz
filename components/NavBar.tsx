@@ -55,6 +55,19 @@ export default function NavBar() {
   const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    
+    // Cleanup function to reset overflow when component unmounts
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
     const role = localStorage.getItem("role");
     if (role === "ROLE_ADMIN") {
       setIsAdmin(true);
@@ -159,7 +172,7 @@ export default function NavBar() {
     setActiveDiv("");
     setIsAdmin(false);
     setPreviousDiv(null);
-    // setTheme('girl');
+    setTheme('girl');
     router.push("/");
   }
 
@@ -186,7 +199,7 @@ export default function NavBar() {
           isAdmin
             ? "bg-[var(--admin-bg-primary)] border-2 border-[var(--admin-border)]"
             : "bg-gradient-to-r from-white via-[var(--third-bg)] to-white"
-        }  w-full flex justify-between items-center shadow-xl p-2 overflow-x-hidden sticky top-0 z-50 `}
+        }  w-full flex justify-between items-center shadow-xl p-2 overflow-x-hidden fixed top-0 left-0 z-50`}
       >
         <div className="relative group">
           <div className="absolute -inset-1  rounded-full opacity-0 group-hover:opacity-70 transition-all duration-500 blur-md"></div>
@@ -195,8 +208,8 @@ export default function NavBar() {
             alt="logo"
             className={`relative cursor-pointer w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] mx-4 border-2 ${
               isAdmin
-                ? "border-[var(--admin-accent)]"
-                : "border-[var(--sec-bg)]"
+                ? "border-[var(--admin-accent)] bg-[var(--admin-accent)]"
+                : "border-[var(--sec-bg)] bg-[var(--p-bg)]"
             } rounded-full transform hover:rotate-[360deg] hover:scale-105 duration-500`}
             onClick={() => {
               if (isAdmin) {
@@ -223,7 +236,7 @@ export default function NavBar() {
                 <div className="absolute -inset-1 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
                 <div className="relative flex items-center px-4 py-2 rounded-xl">
                   <BiMath className="w-[1.5rem] h-[1.5rem] md:w-[2rem] md:h-[2rem] transform duration-500 group-hover:rotate-[360deg]" />
-                  <p className="cursor-pointer text-sm md:text-lg ml-2 font-semibold">
+                  <p className="cursor-pointer text-sm lg:text-lg ml-2 font-semibold">
                     Practice Math
                   </p>
                 </div>
@@ -301,10 +314,10 @@ export default function NavBar() {
         )}
 
         {isSignIn && (
-          <div className="hidden lg:flex justify-center items-center mx-2 gap-4">
+          <div className="hidden lg:flex justify-between items-center lg:mx-2 gap-4">
             {!isAdmin && (
               <div
-                className="relative w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] cursor-pointer"
+                className="relative w-[2rem] h-[2rem] lg:w-[4rem] lg:h-[4rem] cursor-pointer"
                 onClick={handleThemeChange}
               >
                 {/* Fixed border */}
@@ -319,9 +332,9 @@ export default function NavBar() {
                     }`}
                   >
                     {theme === "girl" ? (
-                      <PiGenderFemaleFill className="w-[2rem] h-[2rem] md:w-[2.5rem] md:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <PiGenderFemaleFill className="w-[1.5rem] h-[1.5rem] lg:w-[2.5rem] lg:h-[2.5rem] text-[var(--sec-bg)]" />
                     ) : (
-                      <PiGenderMaleFill className="w-[2rem] h-[2rem] md:w-[2.5rem] md:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <PiGenderMaleFill className="w-[1.5rem] h-[1.5rem] lg:w-[2.5rem] lg:h-[2.5rem] text-[var(--sec-bg)]" />
                     )}
                   </div>
 
@@ -333,9 +346,9 @@ export default function NavBar() {
                     style={{ top: "100%", height: "100%" }}
                   >
                     {theme === "girl" ? (
-                      <PiGenderMaleFill className="w-[2rem] h-[2rem] md:w-[2.5rem] md:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <PiGenderMaleFill className="w-[1.5rem] h-[1.5rem]  lg:w-[2.5rem] lg:h-[2.5rem] text-[var(--sec-bg)]" />
                     ) : (
-                      <PiGenderFemaleFill className="w-[2rem] h-[2rem] md:w-[2.5rem] md:h-[2.5rem] text-[var(--sec-bg)]" />
+                      <PiGenderFemaleFill className="w-[1.5rem] h-[1.5rem] lg:w-[2.5rem] lg:h-[2.5rem] text-[var(--sec-bg)]" />
                     )}
                   </div>
                 </div>
@@ -354,7 +367,7 @@ export default function NavBar() {
                 alt="profile pic"
                 className={`${
                   path == "profile" && "hidden"
-                } relative w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 ${
+                } relative w-[1.5rem] h-[1.5rem] lg:w-[4rem] lg:h-[4rem] border-2 ${
                   isAdmin
                     ? "border-[var(--admin-accent)]"
                     : "border-[var(--sec-bg)]"
@@ -370,7 +383,7 @@ export default function NavBar() {
                 isAdmin
                   ? "border-[var(--admin-accent)] text-[var(--admin-accent)]"
                   : "border-[var(--sec-bg)] text-[var(--sec-bg)]"
-              } font-bold bg-transparent text-sm md:text-lg transform hover:scale-110 duration-300 hover:bg-transparent ${
+              } font-bold bg-transparent text-sm md:text-md lg:text-lg transform hover:scale-110 duration-300 hover:bg-transparent ${
                 isAdmin
                   ? "hover:text-[var(--admin-accent)]"
                   : "hover:text-[var(--sec-bg)]"
@@ -403,7 +416,7 @@ export default function NavBar() {
                 alt="profile pic"
                 className={`${
                   path == "profile" && "hidden"
-                } relative w-[3rem] h-[3rem] md:w-[4rem] md:h-[4rem] border-2 border-[var(--admin-accent)] rounded-full transform group-hover:scale-105 duration-300`}
+                } relative w-[2.5rem] h-[2.5rem] lg:w-[4rem] lg:h-[4rem] border-2 border-[var(--admin-accent)] rounded-full transform group-hover:scale-105 duration-300`}
                 onClick={() => {
                   CheckAndDirect("/profile");
                 }}
@@ -447,7 +460,7 @@ export default function NavBar() {
                   setActiveDiv("");
                   setIsOpen(false);
                 }}
-                className="relative w-[3rem] h-[3rem] rounded-full border-2 border-[var(--sec-bg)] transform group-hover:rotate-[360deg] group-hover:scale-105 duration-500"
+                className="relative w-[3rem] h-[3rem] rounded-full border-2 border-[var(--sec-bg)] bg-[var(--p-bg)] transform group-hover:rotate-[360deg] group-hover:scale-105 duration-500"
               />
             </div>
             <div className="relative group">

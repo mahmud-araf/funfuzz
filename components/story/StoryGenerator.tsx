@@ -477,93 +477,97 @@ export default function StoryGenerator() {
             </Button>
           </div>
         ) : (
-          <div className="bg-white rounded-2xl shadow-lg p-8 relative">
-            <div className="flex flex-col gap-4">
-              <div className="flex justify-end gap-2">
-                <Button
-                  onClick={handlePlayVoice}
-                  variant="outline"
-                  size="icon"
-                  disabled={isGeneratingVideo}
-                  className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
-                >
-                  {isGeneratingVoice ? (
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                  ) : isPlaying ? (
-                    <FaPause className="h-5 w-5" />
-                  ) : (
-                    <FaPlay className="h-5 w-5" />
-                  )}
-                </Button>
-                {isPlaying && (
+          <div className="bg-white rounded-2xl shadow-lg relative">
+            <div className="sticky top-[3.5rem] md:top-[4.5rem] bg-white z-40 p-8 pb-2 border-b-2 border-[var(--third-bg)]">
+              <div className="flex flex-col gap-4">
+                <div className="flex justify-end gap-2">
                   <Button
-                    onClick={handleStopVoice}
+                    onClick={handlePlayVoice}
                     variant="outline"
                     size="icon"
                     disabled={isGeneratingVideo}
                     className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                   >
-                    <FaStop className="h-5 w-5" />
+                    {isGeneratingVoice ? (
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                    ) : isPlaying ? (
+                      <FaPause className="h-5 w-5" />
+                    ) : (
+                      <FaPlay className="h-5 w-5" />
+                    )}
                   </Button>
-                )}
-                <Button
-                  onClick={handleGeneratePDF}
-                  variant="outline"
-                  size="icon"
-                  disabled={isGeneratingVideo}
-                  className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
-                >
-                  {isGeneratingPDF ? (
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                  ) : (
-                    <FaFilePdf className="h-5 w-5" />
+                  {isPlaying && (
+                    <Button
+                      onClick={handleStopVoice}
+                      variant="outline"
+                      size="icon"
+                      disabled={isGeneratingVideo}
+                      className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
+                    >
+                      <FaStop className="h-5 w-5" />
+                    </Button>
                   )}
-                </Button>
-                <Button
-                  onClick={handleGenerateVideo}
-                  variant="outline"
-                  size="icon"
-                  disabled={isGeneratingPDF || isGeneratingVoice}
-                  className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
-                >
-                  {isGeneratingVideo ? (
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                  ) : (
-                    <FaVideo className="h-5 w-5" />
-                  )}
-                </Button>
-                {!searchParams.get("id") && (
                   <Button
-                    onClick={handleRegenerate}
+                    onClick={handleGeneratePDF}
                     variant="outline"
                     size="icon"
-                    disabled={isGeneratingVideo || isGeneratingPDF || isGeneratingVoice}
+                    disabled={isGeneratingVideo}
                     className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
                   >
-                    <FaRedo className="h-5 w-5" />
+                    {isGeneratingPDF ? (
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                    ) : (
+                      <FaFilePdf className="h-5 w-5" />
+                    )}
                   </Button>
-                )}
+                  <Button
+                    onClick={handleGenerateVideo}
+                    variant="outline"
+                    size="icon"
+                    disabled={isGeneratingPDF || isGeneratingVoice}
+                    className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
+                  >
+                    {isGeneratingVideo ? (
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                    ) : (
+                      <FaVideo className="h-5 w-5" />
+                    )}
+                  </Button>
+                  {!searchParams.get("id") && (
+                    <Button
+                      onClick={handleRegenerate}
+                      variant="outline"
+                      size="icon"
+                      disabled={isGeneratingVideo || isGeneratingPDF || isGeneratingVoice}
+                      className="rounded-full bg-[var(--sec-bg)] hover:bg-[var(--sec-bg)/90] text-white border-none transform hover:scale-110"
+                    >
+                      <FaRedo className="h-5 w-5" />
+                    </Button>
+                  )}
+                </div>
+                <h3
+                  className={`text-xl md:text-3xl font-bold text-[var(--sec-bg)] ${sriracha.className}`}
+                >
+                  {storyData?.title}
+                </h3>
               </div>
-              <h3
-                className={`text-3xl font-bold text-[var(--sec-bg)] pb-4 ${sriracha.className}`}
-              >
-                {storyData?.title}
-              </h3>
             </div>
 
-            <div className="prose max-w-none text-lg leading-relaxed text-[var(--sec-bg)]">
-              {storyData?.content.split("\n").map((paragraph, index) => (
-                <p key={index} className="mb-4">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
+            <div className="p-4 md:p-8 pt-4 mt-4 md:mt-1">
+              <div className="prose max-w-none text-sm lg:text-lg leading-relaxed text-[var(--sec-bg)]">
+                {storyData?.content.split("\n").map((paragraph, index) => (
+                  <p key={index} className="mb-4">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
 
-            <audio
-              ref={audioRef}
-              onEnded={() => setIsPlaying(false)}
-              className="hidden"
-            />
+              <audio
+                ref={audioRef}
+                onEnded={() => setIsPlaying(false)}
+                className="hidden"
+              />
+            </div>
           </div>
         )}
       </div>
