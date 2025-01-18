@@ -457,7 +457,7 @@ export default function Profile() {
                                         <div className="flex justify-end gap-2">
                                             <button
                                                 onClick={() => handleViewStory(story.id)}
-                                                className="border-2 border-[var(--button-2)] text-[var(--button-2)] font-bold bg-transparent hover:bg-[var(--button-2)] hover:text-white text-sm px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
+                                                className="border-2 border-[var(--button-1)] text-[var(--button-1)] font-bold bg-transparent hover:bg-[var(--button-1)] hover:text-white text-sm px-4 py-2 rounded-lg transform hover:scale-110 duration-300"
                                             >
                                                 View Story
                                             </button>
