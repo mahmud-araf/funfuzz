@@ -20,12 +20,12 @@ export async function generateAnimalDetails(type: AR_Animal ) : Promise<AR_Anima
     diet: string;
     unique_features: string;
     }. Just give the JSON data, no extra text needed and no  needed.`;
-    console.log(prompt);
+    // console.log(prompt);
   
     try {
       const result = await model.generateContent(prompt);
       const response = await result.response.text();
-      console.log(response);
+      // console.log(response);
 
       const cleanedResponse = response.replace(/```json|```/g, "").trim();
       const jsonResponse: AR_AnimalDetails = JSON.parse(cleanedResponse);
