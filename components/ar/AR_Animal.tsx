@@ -38,24 +38,17 @@ export default function AR_Animal() {
                 modelViewerRef.current.animationName = nextAnimation;
                 modelViewerRef.current.currentTime = 0;  // Reset the animation time
                 modelViewerRef.current.timeScale = 1.0;  // Ensure normal playback speed
-                modelViewerRef.current.play();
+                modelViewerRef.current.pause();
+                await new Promise(resolve => setTimeout(resolve, 100));
 
                 const duration = modelViewerRef.current.duration;
 
-                let modifiedDuration = duration;
-                if (duration < 5 && duration > 0) {
-                    while (modifiedDuration < 5) {
-                        modifiedDuration += duration;
-                    }
-                }
+                console.log(`Playing ${ar_animal.name} - ${nextAnimation}`);
 
-                console.log(`Played ${ar_animal.name} - ${nextAnimation} (Original: ${duration.toFixed(2)}s, Modified: ${modifiedDuration.toFixed(2)}s)`);
-
-                
-
+                modelViewerRef.current.play();
                 // Set up a timer with the modified duration as fallback
                 if (availableAnimations.length > 1 && duration > 0) {
-                    const timerDuration = (modifiedDuration) * 1000;
+                    const timerDuration = (duration) * 1000;
                     if (animationTimerRef.current) {
                         clearInterval(animationTimerRef.current);
                         animationTimerRef.current = null;
@@ -99,15 +92,8 @@ export default function AR_Animal() {
                 if (modelAnimations.length > 0) {
                     const firstAnimation = modelAnimations[0];
                     const duration = modelViewerRef.current.duration;
-                    let modifiedDuration = duration;
-                    
-                    if (duration < 5 && duration > 0) {
-                        while (modifiedDuration < 5) {
-                            modifiedDuration += duration;
-                        }
-                    }
-                    
-                    console.log(`Playing ${ar_animal.name} - ${firstAnimation} (Original: ${duration.toFixed(2)}s, Modified: ${modifiedDuration.toFixed(2)}s)`);
+
+                    console.log(`Playing ${ar_animal.name} - ${firstAnimation}`);
                     
                     modelViewerRef.current.animationName = firstAnimation;
                     modelViewerRef.current.currentTime = 0;
@@ -116,7 +102,7 @@ export default function AR_Animal() {
 
                     // Set up a timer with the modified duration as fallback
                     if (modelAnimations.length > 1 && duration > 0) {
-                        const timerDuration = (modifiedDuration) * 1000;
+                        const timerDuration = (duration) * 1000;
                         animationTimerRef.current = setInterval(playNextAnimation, timerDuration);
                     }
                 }
