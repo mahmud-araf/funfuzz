@@ -114,7 +114,6 @@ export default function AddARAnimal({ onSuccess, onCancel }: AddARAnimalProps) {
             camera-controls
             auto-rotate
             shadow-intensity="1"
-            autoplay
             ar
             ar-modes="webxr scene-viewer quick-look"
             style={{ width: '100%', height: '100%' }}
