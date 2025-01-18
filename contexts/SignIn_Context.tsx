@@ -6,6 +6,8 @@ type SignIn_ContextType = {
     setSignIn: (value: boolean) => void;
     isSignIn: boolean;
     setIsSignIn: (value: boolean) => void;
+    redirectLink : string | null;
+    setRedirectLink: (value: string | null) => void;
 }
 
 const SignIn_Context = createContext<SignIn_ContextType| undefined>(undefined);
@@ -14,9 +16,10 @@ const SignIn_Context = createContext<SignIn_ContextType| undefined>(undefined);
 export const SignIn_ContextProvider = ({ children }: { children: ReactNode }) => {
     const [signin, setSignIn] = useState<boolean>(true);
     const [isSignIn, setIsSignIn] = useState<boolean>(false);
+    const [redirectLink,setRedirectLink] = useState<string | null>(null);
     
     return (
-        <SignIn_Context.Provider value={{ signin, setSignIn, isSignIn, setIsSignIn}}>
+        <SignIn_Context.Provider value={{ signin, setSignIn, isSignIn, setIsSignIn, redirectLink, setRedirectLink}}>
             {children}
         </SignIn_Context.Provider>
     );

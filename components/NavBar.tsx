@@ -42,7 +42,7 @@ export default function NavBar() {
     throw new Error("AR_Context must be used within an AR_ContextProvider");
   }
 
-  const { signin, isSignIn, setIsSignIn } = signin_context;
+  const { signin, isSignIn, setIsSignIn, setRedirectLink } = signin_context;
   const { div, setDiv } = div_context;
   const { setAR_Animal } = ar_animal_context;
 
@@ -84,6 +84,17 @@ export default function NavBar() {
       setActiveDiv(div);
       setPreviousDiv(null);
     }
+    else if(activeDiv!==div)
+    {
+      setPreviousDiv(activeDiv);
+      setActiveDiv(div);
+    }
+    else if(activeDiv && pathName==="/profile")
+    {
+      setPreviousDiv(activeDiv);
+      setActiveDiv("");
+      setDiv("");
+    }
   }, [pathName]);
 
   const toggleMenu = () => {
@@ -109,10 +120,11 @@ export default function NavBar() {
       let token =
         typeof window !== undefined ? localStorage.getItem("token") : "";
       if (!token) {
-        router.push("/signin");
+        setRedirectLink(pathName);
+        router.push("/signin"); 
         setActiveDiv("");
       }
-    }
+    } 
   }, [pathName]);
 
   function CheckAndDirect(url: string) {
@@ -120,8 +132,9 @@ export default function NavBar() {
       typeof window !== undefined ? localStorage.getItem("token") : "";
     setTimeout(() => {
       if (!token) {
+        setRedirectLink(url);
         router.push("/signin");
-        setActiveDiv("");
+        // setActiveDiv("");
       } else {
         router.push(url);
       }
@@ -173,6 +186,7 @@ export default function NavBar() {
     setIsAdmin(false);
     setPreviousDiv(null);
     setTheme("girl");
+    setRedirectLink(null);
     router.push("/");
   }
 
@@ -217,6 +231,7 @@ export default function NavBar() {
               } else {
                 router.push("/");
               }
+              setPreviousDiv(activeDiv);
               setActiveDiv("");
               setIsOpen(false);
             }}
@@ -299,6 +314,46 @@ export default function NavBar() {
           </>
         )}
 
+        {!isAdmin && (
+          <div
+            className={`hidden lg:block relative w-[1rem] h-[1rem] ${isSignIn?"lg:w-[3.15rem]":"lg:w-[3rem]"} lg:h-[3rem] xl:w-[4rem] xl:h-[4rem] cursor-pointer`}
+            onClick={handleThemeChange}
+          >
+            {/* Fixed border */}
+            <div className="absolute inset-0 border-2 border-[var(--sec-bg)] rounded-full bg-white" />
+
+            {/* Icon Container */}
+            <div className="absolute inset-0 overflow-hidden rounded-full">
+              {/* Current Icon */}
+              <div
+                className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-in-out ${
+                  isThemeChanging ? "-translate-y-[200%]" : "translate-y-0"
+                }`}
+              >
+                {theme === "girl" ? (
+                  <FaFemale className="w-[2rem] h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
+                ) : (
+                  <FaMale className="w-[2rem] h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
+                )}
+              </div>
+
+              {/* Next Icon */}
+              <div
+                className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-in-out ${
+                  isThemeChanging ? "translate-y-0" : "translate-y-[200%]"
+                }`}
+                style={{ top: "100%", height: "100%" }}
+              >
+                {theme === "girl" ? (
+                  <FaMale className="w-[2rem] h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
+                ) : (
+                  <FaFemale className="w-[2rem] h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
+                )}
+              </div>
+            </div>
+          </div>
+        )}
+
         {signin && !isSignIn && (
           <Button
             variant="outline"
@@ -315,45 +370,6 @@ export default function NavBar() {
 
         {isSignIn && (
           <div className="hidden lg:flex justify-between items-center lg:mx-2 gap-4">
-            {!isAdmin && (
-              <div
-                className="relative w-[1rem] h-[1rem] lg:w-[3.5rem] lg:h-[3rem]  xl:w-[4rem] xl:h-[4rem] cursor-pointer"
-                onClick={handleThemeChange}
-              >
-                {/* Fixed border */}
-                <div className="absolute inset-0 border-2 border-[var(--sec-bg)] rounded-full bg-white" />
-
-                {/* Icon Container */}
-                <div className="absolute inset-0 overflow-hidden rounded-full">
-                  {/* Current Icon */}
-                  <div
-                    className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-in-out ${
-                      isThemeChanging ? "-translate-y-[200%]" : "translate-y-0"
-                    }`}
-                  >
-                    {theme === "girl" ? (
-                      <FaFemale className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
-                    ) : (
-                      <FaMale className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
-                    )}
-                  </div>
-
-                  {/* Next Icon */}
-                  <div
-                    className={`absolute inset-0 flex items-center justify-center transition-transform duration-300 ease-in-out ${
-                      isThemeChanging ? "translate-y-0" : "translate-y-[200%]"
-                    }`}
-                    style={{ top: "100%", height: "100%" }}
-                  >
-                    {theme === "girl" ? (
-                      <FaMale className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
-                    ) : (
-                      <FaFemale className="w-[1rem] h-[1rem] lg:w-[2rem] lg:h-[2rem] xl:w-[2.5rem] xl:h-[2.5rem] text-[var(--sec-bg)]" />
-                    )}
-                  </div>
-                </div>
-              </div>
-            )}
             <div className="relative group cursor-pointer">
               <div
                 className={`absolute -inset-1 bg-gradient-to-r ${
@@ -457,6 +473,7 @@ export default function NavBar() {
                   } else {
                     router.push("/");
                   }
+                  setPreviousDiv(activeDiv);
                   setActiveDiv("");
                   setIsOpen(false);
                 }}

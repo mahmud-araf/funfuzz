@@ -54,7 +54,7 @@ export default function UserManagement() {
   }, [searchQuery, users]);
 
   return (
-    <div className="w-full min-h-screen flex flex-col p-1 md:p-5 bg-[var(--admin-bg-primary)] rounded-lg shadow-lg">
+    <div className="w-full min-h-screen flex flex-col mt-20 p-1 md:p-5 bg-[var(--admin-bg-primary)] rounded-lg shadow-lg">
       <div className="bg-[var(--admin-bg-secondary)] p-4 md:p-8 rounded-2xl shadow-xl transform hover:scale-[1.01] transition-all duration-300">
         <h2 className={`${sriracha.className} text-xl md:text-3xl font-bold mb-4 md:mb-6 text-[var(--admin-text-primary)] border-b-2 border-[var(--admin-accent)] pb-2`}>
           User Management
