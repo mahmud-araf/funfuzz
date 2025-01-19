@@ -12,10 +12,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Entity
-@Table(name = "story_images")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(name = "story_images")
 public class StoryImage {
 
     @Id

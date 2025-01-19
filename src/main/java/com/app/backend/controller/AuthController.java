@@ -37,7 +37,10 @@ public class AuthController {
     @PostMapping("/token")
     public ResponseEntity<?> getToken(@RequestParam String username, @RequestParam String password) {
         try {
-            SignInRequest signInRequest = new SignInRequest(username, password);
+            SignInRequest signInRequest = SignInRequest.builder()
+                .email(username)
+                .password(password)
+                .build();
             SignInResponse signInResponse = authService.signIn(signInRequest);
             return ResponseEntity.ok(new TokenResponse(signInResponse.getToken(), "bearer"));
         } catch (Exception e) {
