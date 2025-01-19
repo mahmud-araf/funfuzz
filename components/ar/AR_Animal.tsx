@@ -18,7 +18,6 @@ export default function AR_Animal() {
     const [url, setUrl] = useState<string>('');
     const [animations, setAnimations] = useState<string[]>([]);
     const currentIndexRef = useRef(0);
-    const animationTimerRef = useRef<NodeJS.Timeout | null>(null);
 
     if (!context) {
         throw new Error("AR_Context must be used within an AR_ContextProvider");
@@ -34,27 +33,18 @@ export default function AR_Animal() {
                 currentIndexRef.current = (currentIndexRef.current + 1) % availableAnimations.length;
                 const nextAnimation = availableAnimations[currentIndexRef.current];
                 
-                // If duration is less than 5 seconds, multiply it until it's greater than 5
-                modelViewerRef.current.animationName = nextAnimation;
-                modelViewerRef.current.currentTime = 0;  // Reset the animation time
-                modelViewerRef.current.timeScale = 1.0;  // Ensure normal playback speed
-                modelViewerRef.current.pause();
-                await new Promise(resolve => setTimeout(resolve, 100));
+                
+                
+                // Set animation name through attribute
+                modelViewerRef.current.setAttribute('animation-name', nextAnimation);
+                modelViewerRef.current.currentTime = 0;
+                modelViewerRef.current.timeScale = 1.0;
 
-                const duration = modelViewerRef.current.duration;
-
-                console.log(`Playing ${ar_animal.name} - ${nextAnimation}`);
-
-                modelViewerRef.current.play();
-                // Set up a timer with the modified duration as fallback
-                if (availableAnimations.length > 1 && duration > 0) {
-                    const timerDuration = (duration) * 1000;
-                    if (animationTimerRef.current) {
-                        clearInterval(animationTimerRef.current);
-                        animationTimerRef.current = null;
-                    }
-                    animationTimerRef.current = setInterval(playNextAnimation, timerDuration);
-                }
+                // Wait for model-viewer to complete any pending updates
+                await modelViewerRef.current.updateComplete;
+                
+                // Play with single repetition
+                modelViewerRef.current.play({ repetitions: 1 });
             }
         }
     };
@@ -64,12 +54,6 @@ export default function AR_Animal() {
         setUrl(`${ENDPOINT}/${ar_animal.modelURL}`);
         currentIndexRef.current = 0;
         setAnimations([]); // Reset animations when model changes
-        
-        // Clear any existing animation timer
-        if (animationTimerRef.current) {
-            clearInterval(animationTimerRef.current);
-            animationTimerRef.current = null;
-        }
         
         // Reset the model-viewer animations if it exists
         if (modelViewerRef.current) {
@@ -82,7 +66,7 @@ export default function AR_Animal() {
 
     // Effect to initialize animations when model loads
     useEffect(() => {
-        const handleLoad = () => {
+        const handleLoad = async () => {
             if (modelViewerRef.current) {
                 const modelAnimations = modelViewerRef.current.availableAnimations;
                 setAnimations(modelAnimations);
@@ -91,20 +75,16 @@ export default function AR_Animal() {
                 currentIndexRef.current = 0;
                 if (modelAnimations.length > 0) {
                     const firstAnimation = modelAnimations[0];
-                    const duration = modelViewerRef.current.duration;
-
-                    console.log(`Playing ${ar_animal.name} - ${firstAnimation}`);
                     
-                    modelViewerRef.current.animationName = firstAnimation;
+                    // Set animation name through attribute
+                    modelViewerRef.current.setAttribute('animation-name', firstAnimation);
                     modelViewerRef.current.currentTime = 0;
                     modelViewerRef.current.timeScale = 1.0;
-                    modelViewerRef.current.play();
 
-                    // Set up a timer with the modified duration as fallback
-                    if (modelAnimations.length > 1 && duration > 0) {
-                        const timerDuration = (duration) * 1000;
-                        animationTimerRef.current = setInterval(playNextAnimation, timerDuration);
-                    }
+                    await modelViewerRef.current.updateComplete;
+                    
+                    // Play with single repetition
+                    modelViewerRef.current.play({ repetitions: 1 });
                 }
             }
         };
@@ -117,10 +97,6 @@ export default function AR_Animal() {
             if (modelViewerRef.current) {
                 modelViewerRef.current.removeEventListener('load', handleLoad);
             }
-            if (animationTimerRef.current) {
-                clearInterval(animationTimerRef.current);
-                animationTimerRef.current = null;
-            }
         };
     }, [ar_animal]);
 
@@ -129,13 +105,13 @@ export default function AR_Animal() {
 
         const handlePlay = () => {
             if (modelViewerRef.current) {
-                const duration = modelViewerRef.current.duration;
-                console.log(`Now playing - ${ar_animal.name}: ${modelViewerRef.current.animationName} (duration: ${duration.toFixed(2)}s)`);
+                console.log(`Playing - ${ar_animal.name}: ${modelViewerRef.current.getAttribute('animation-name')}`);
             }
         };
 
         const handleAnimationFinish = () => {
-            console.log(`Finished playing - ${ar_animal.name} - ${modelViewerRef.current.animationName}`)
+            console.log(`Finished - ${ar_animal.name}: ${modelViewerRef.current.getAttribute('animation-name')}`);
+            playNextAnimation();
         }
 
         if (modelViewerRef.current) {
@@ -148,12 +124,8 @@ export default function AR_Animal() {
                 modelViewerRef.current.removeEventListener('play', handlePlay);
                 modelViewerRef.current.removeEventListener('finished', handleAnimationFinish);
             }
-            if (animationTimerRef.current) {
-                clearInterval(animationTimerRef.current);
-                animationTimerRef.current = null;
-            }
         };
-    }, [ar_animal]);
+    }, [animations]);
 
     return (
         <div className="w-full flex flex-1 justify-center items-center">

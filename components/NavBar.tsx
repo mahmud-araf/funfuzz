@@ -84,7 +84,7 @@ export default function NavBar() {
       setActiveDiv(div);
       setPreviousDiv(null);
     }
-    else if(activeDiv!==div)
+    else if(activeDiv!==div && div!==null && div!=="")
     {
       setPreviousDiv(activeDiv);
       setActiveDiv(div);
