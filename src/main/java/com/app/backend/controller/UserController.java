@@ -88,4 +88,14 @@ public class UserController {
 
         return new ResponseEntity<>(userResponse, HttpStatus.OK);
     }
+
+    @PutMapping("/{userId}/toggle-ban")
+    public ResponseEntity<?> toggleBan(@PathVariable Long userId) {
+        try {
+            AppResponse response = userService.toggleBan(userId);
+            return new ResponseEntity<>(response, HttpStatus.OK);
+        } catch (NoSuchElementException e) {
+            return new ResponseEntity<>(AppResponse.builder().type("error").message(e.getMessage()).build(), HttpStatus.BAD_REQUEST);
+        }
+    }
 }

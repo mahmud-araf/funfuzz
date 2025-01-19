@@ -17,4 +17,5 @@ public class UserResponse {
     private String phone;
     private String address;
     private String dpURL;
+    private boolean banned;
 }

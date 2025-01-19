@@ -7,6 +7,7 @@ import java.util.NoSuchElementException;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.app.backend.dto.request.UserUpdateRequest;
+import com.app.backend.dto.response.AppResponse;
 import com.app.backend.dto.response.UserResponse;
 import com.app.backend.model.User;
 import com.app.backend.repo.UserRepository;
@@ -112,7 +114,20 @@ public class UserService implements BasicService {
         }
     }
 
-    
-        
+    @CacheEvict(value = "user-all", allEntries = true)
+    public AppResponse toggleBan(Long userId) throws NoSuchElementException {
+        User user = userRepository.findById(userId).orElseThrow(() -> new NoSuchElementException("User with id " + userId + " does not exist"));
+        user.setBanned(!user.isBanned());
+        userRepository.save(user);
 
+        if(user.isBanned())
+        {
+            return AppResponse.builder().type("success").message("User banned successfully").build();
+        }
+        else
+        {
+            return AppResponse.builder().type("success").message("User unbanned successfully").build();
+        }
+    }
 }
+
