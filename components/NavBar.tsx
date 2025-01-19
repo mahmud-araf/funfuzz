@@ -389,7 +389,11 @@ export default function NavBar() {
                     : "border-[var(--sec-bg)]"
                 } rounded-full transform group-hover:scale-105 duration-300`}
                 onClick={() => {
-                  CheckAndDirect("/profile");
+                  if(isAdmin){
+                    CheckAndDirect("/admin/profile");
+                  }else{
+                    CheckAndDirect("/profile");
+                  }
                 }}
               />
             </div>
@@ -434,7 +438,11 @@ export default function NavBar() {
                   path == "profile" && "hidden"
                 } relative w-[2.5rem] h-[2.5rem] lg:w-[4rem] lg:h-[4rem] border-2 border-[var(--admin-accent)] rounded-full transform group-hover:scale-105 duration-300`}
                 onClick={() => {
-                  CheckAndDirect("/profile");
+                  if(isAdmin){
+                    CheckAndDirect("/admin/profile");
+                  }else{
+                    CheckAndDirect("/profile");
+                  }
                 }}
               />
             </div>
@@ -553,7 +561,11 @@ export default function NavBar() {
                     path === "profile" && "hidden"
                   } relative w-[4rem] h-[4rem] border-2 border-[var(--sec-bg)] rounded-full my-2 transform group-hover:scale-105 duration-300`}
                   onClick={() => {
-                    CheckAndDirect("/profile");
+                    if(isAdmin){
+                      CheckAndDirect("/admin/profile");
+                    }else{
+                      CheckAndDirect("/profile");
+                    }
                   }}
                 />
               </div>

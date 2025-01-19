@@ -5,4 +5,6 @@ export type UserProfile = {
     address: string ;
     phone: string ;
     dpURL: string ;
+    role: string ;
+    banned: boolean ;
 }

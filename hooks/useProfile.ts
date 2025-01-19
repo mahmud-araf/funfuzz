@@ -1,5 +1,3 @@
-
-
 const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
 const useProfile = () => {
@@ -85,10 +83,47 @@ const useProfile = () => {
         return data;
     }
 
-    
-    
+    const toggleUserBan = async (userId:number) => {
 
-    return { getProfile, updateProfile, updateProfilePicture, getUserProfiles };
+        const token = localStorage.getItem("token") || "";
+
+        const response = await fetch(`${ENDPOINT}/user/${userId}/toggle-ban`, {
+            method: "PUT",
+            headers: {
+                Authorization: token,
+            },
+        });
+
+        const data = await response.json();
+
+        return data;
+    }
+
+    const adminSignup = async (email: string, name: string, password: string, phone: string, address: string) => {
+        const token = localStorage.getItem("token") || "";
+
+        const input = {
+            email,
+            name,
+            password,
+            phone,
+            address
+        };
+
+        const response = await fetch(`${ENDPOINT}/auth/admin/signup`, {
+            method: "POST",
+            body: JSON.stringify(input),
+            headers: {
+                Authorization: token,
+                "Content-Type": "application/json",
+            },
+        });
+
+        const data = await response.json();
+        return data;
+    }
+
+    return { getProfile, updateProfile, updateProfilePicture, getUserProfiles, toggleUserBan, adminSignup };
 }
 
 export default useProfile;

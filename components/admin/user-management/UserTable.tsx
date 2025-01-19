@@ -6,14 +6,27 @@ import { UserProfile } from "@/types/User_Type";
 import { toast } from "react-toastify";
 import { FaUser } from "react-icons/fa";
 import { Dialog, DialogContent, DialogTitle } from "../../ui/dialog";
+import { Switch } from "@/components/ui/switch";
 
 interface UserTableProps {
   users: UserProfile[];
   onRefresh: () => void;
+  onToggleBan: (id: number) => void;
+  toggleLoading: number | null;
 }
 
-export default function UserTable({ users, onRefresh }: UserTableProps) {
+export default function UserTable({ users, onRefresh, onToggleBan, toggleLoading }: UserTableProps) {
   const [selectedUser, setSelectedUser] = useState<UserProfile | null>(null);
+
+  const formatRole = (role: string) => {
+    return role.replace('ROLE_', '');
+  };
+
+  const getRoleBadgeClass = (role: string) => {
+    return role.includes('ADMIN')
+      ? "bg-blue-500 text-white"
+      : "bg-green-500 text-white";
+  };
 
   return (
     <>
@@ -26,6 +39,8 @@ export default function UserTable({ users, onRefresh }: UserTableProps) {
               <th scope="col" className="px-6 py-4">Email</th>
               <th scope="col" className="px-6 py-4">Phone</th>
               <th scope="col" className="px-6 py-4">Address</th>
+              <th scope="col" className="px-6 py-4">Role</th>
+              <th scope="col" className="px-6 py-4">Status</th>
             </tr>
           </thead>
           <tbody>
@@ -45,6 +60,36 @@ export default function UserTable({ users, onRefresh }: UserTableProps) {
                 <td className="px-6 py-4 font-medium text-[var(--admin-text-primary)]">{user.email}</td>
                 <td className="px-6 py-4 font-medium text-[var(--admin-text-primary)]">{user.phone || "-"}</td>
                 <td className="px-6 py-4 font-medium text-[var(--admin-text-primary)]">{user.address || "-"}</td>
+                <td className="px-6 py-4">
+                  <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getRoleBadgeClass(user.role)}`}>
+                    {formatRole(user.role)}
+                  </span>
+                </td>
+                <td className="px-6 py-4">
+                  <div className="flex items-center gap-2">
+                    <Switch
+                      checked={!user.banned}
+                      onCheckedChange={() => onToggleBan(user.id)}
+                      disabled={toggleLoading === user.id}
+                      className={`${
+                        user.banned ? 'bg-red-500' : 'bg-green-500'
+                      } relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-[var(--admin-accent)] focus:ring-offset-2`}
+                    >
+                      <span
+                        className={`${
+                          !user.banned ? 'translate-x-6' : 'translate-x-1'
+                        } inline-block h-4 w-4 transform rounded-full bg-white transition-transform`}
+                      />
+                    </Switch>
+                    <span className="text-xs font-medium text-[var(--admin-text-secondary)]">
+                      {toggleLoading === user.id ? (
+                        <span className="animate-pulse">Loading...</span>
+                      ) : (
+                        user.banned ? "Banned" : "Active"
+                      )}
+                    </span>
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>
@@ -69,6 +114,9 @@ export default function UserTable({ users, onRefresh }: UserTableProps) {
                 <div className="text-center">
                   <h3 className="text-xl font-bold text-[var(--admin-accent)]">{selectedUser.name}</h3>
                   <p className="text-[var(--admin-text-secondary)]">{selectedUser.email}</p>
+                  <span className={`mt-2 inline-block px-3 py-1 rounded-full text-xs font-semibold ${getRoleBadgeClass(selectedUser.role)}`}>
+                    {formatRole(selectedUser.role)}
+                  </span>
                 </div>
                 <div className="w-full space-y-2">
                   <div>
