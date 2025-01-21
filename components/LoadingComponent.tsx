@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import girl_animation from "@/lottie/girl_loading.json";
 import boy_animation from "@/lottie/boy_loading.json";
 import admin_animation from "@/lottie/admin_loading.json";
-import { useTheme } from "@/contexts/ThemeContext";
+import { useTheme } from "@/contexts/Theme_Context";
 
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
