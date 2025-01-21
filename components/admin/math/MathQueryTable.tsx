@@ -77,6 +77,13 @@ export default function MathQueryTable({ queries, onEdit, onRefresh }: MathQuery
               </td>
             </tr>
           ))}
+          {
+            queries.length === 0 && (
+              <tr>
+                <td colSpan={4} className="px-6 py-4 font-bold text-center text-sm text-[var(--admin-text-secondary)]">No math query found.</td>
+              </tr>
+            )
+          }
         </tbody>
       </table>
     </div>

@@ -40,7 +40,7 @@ export default function Sidebar({ className }: SidebarProps) {
     {
       title: "Word Practice Management",
       icon: LuWholeWord,
-      href: "/admin/dashboard/word-management",
+      href: "/admin/dashboard/word-practice-management",
     },
     {
       title: "User Management",

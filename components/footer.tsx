@@ -87,7 +87,7 @@ export default function Footer() {
                                     </li>
                                     <li>
                                         <Link
-                                            href="/admin/dashboard/word-management"
+                                            href="/admin/dashboard/word-practice-management"
                                             className="text-[var(--admin-text-primary)] hover:text-[var(--admin-accent)] hover:underline transition-colors duration-300"
                                         >
                                             Word Management

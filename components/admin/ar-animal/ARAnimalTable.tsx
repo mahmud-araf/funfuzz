@@ -101,6 +101,13 @@ export default function ARAnimalTable({ animals, onEdit, onRefresh }: ARAnimalTa
                 </td>
               </tr>
             ))}
+            {
+              animals.length === 0 && (
+                <tr>
+                  <td colSpan={3} className="px-6 py-4 font-bold text-center text-sm text-[var(--admin-text-secondary)]">No AR animal found.</td>
+                </tr>
+              )
+            }
           </tbody>
         </table>
       </div>

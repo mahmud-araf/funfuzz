@@ -92,6 +92,13 @@ export default function UserTable({ users, onRefresh, onToggleBan, toggleLoading
                 </td>
               </tr>
             ))}
+            {
+              users.length === 0 && (
+                <tr>
+                  <td colSpan={7} className="px-6 py-4 font-bold text-center text-sm text-[var(--admin-text-secondary)]">No user found.</td>
+                </tr>
+              )
+            }
           </tbody>
         </table>
       </div>

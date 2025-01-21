@@ -19,7 +19,7 @@ export default function MathManagement() {
   const [loading, setLoading] = useState(true);
   const [showAddForm, setShowAddForm] = useState(false);
   const [editQuery, setEditQuery] = useState<MathQuiz_Details | null>(null);
-  const [selectedType, setSelectedType] = useState<string>("easy");
+  const [selectedType, setSelectedType] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const { getMath } = useMath();
@@ -93,6 +93,7 @@ export default function MathManagement() {
               onChange={(e) => setSelectedType(e.target.value)}
               className="w-full sm:w-auto px-3 md:px-4 py-2 md:py-3 text-sm md:text-base rounded-xl text-[var(--admin-text-primary)] font-semibold bg-[var(--admin-bg-secondary)] border-2 border-[var(--admin-border)] hover:bg-[var(--admin-bg-primary)] transition-all duration-300"
             >
+              <option value="all">All</option>
               <option value="easy">Easy</option>
               <option value="medium">Medium</option>
               <option value="hard">Hard</option>
