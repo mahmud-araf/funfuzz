@@ -77,6 +77,14 @@ export default function NavBar() {
   }, [pathName]);
 
   useEffect(() => {
+
+    const role = localStorage.getItem("role");
+    if(role === "ROLE_ADMIN" && !pathName.includes("admin")){
+      router.push("/admin/dashboard/math-management");
+    }
+  },[pathName])
+    
+  useEffect(() => {
     if (pathName === "/") {
       setActiveDiv("");
       setDiv("");

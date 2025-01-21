@@ -5,32 +5,33 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 type Theme = "girl" | "boy" | "admin";
 
 interface ThemeContextType {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
+  theme: Theme | null;
+  setTheme: (theme: Theme | null) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("girl"); // Default to "girl"
+  const [theme, setTheme] = useState<Theme | null>(null); 
 
   useEffect(() => {
-    // Load theme from localStorage only on the client
     const savedTheme = localStorage.getItem("theme") as Theme;
     if (savedTheme) {
       setTheme(savedTheme);
     }
+    else{
+      setTheme("girl");
+    }
   }, []);
 
   useEffect(() => {
-    // Update body class and localStorage when theme changes
     document.body.classList.remove("boy", "admin");
 
-    if (theme !== "girl") {
+    if (theme !== "girl" && theme !== null) {
       document.body.classList.add(theme);
     }
 
-    if (theme !== "admin") {
+    if (theme !== "admin" && theme !== null) {
       localStorage.setItem("theme", theme);
     }
   }, [theme]);

@@ -7,6 +7,7 @@ import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { SignIn_ContextProvider } from "@/contexts/SignIn_Context";
 import { ThemeProvider } from '@/contexts/ThemeContext'
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: "FunFuzz",
@@ -25,9 +26,11 @@ export default function RootLayout({
           <AR_ContextProvider>
             <Div_ContextProvider>
               <SignIn_ContextProvider>
-                <NavBar />
-                {children}
-                <Footer />
+                <Suspense fallback={<div>Loading...</div>}>
+                  <NavBar />
+                  {children}
+                  <Footer />
+                </Suspense>
               </SignIn_ContextProvider>
             </Div_ContextProvider>
           </AR_ContextProvider>
