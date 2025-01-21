@@ -3,25 +3,19 @@
 import { useContext, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
-import SignIn_Context from "@/contexts/SignIn_Context";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import useAuth from "@/hooks/useAuth";
 import { sriracha } from "@/lib/font";
+import { useSignIn } from "@/contexts/SignIn_Context";
+import { useTheme } from "@/contexts/Theme_Context";
 
 export default function SignIn() {
   const router = useRouter();
-  const signin_context = useContext(SignIn_Context);
 
-  if (!signin_context) {
-    throw new Error(
-      "SignIn_Context must be used within a SignIn_ContextProvider"
-    );
-  }
-
-  const { setSignIn, redirectLink, setRedirectLink } = signin_context;
+  const { setSignIn, redirectLink, setRedirectLink } = useSignIn();
   const { signIn } = useAuth();
-
+  const { setTheme } = useTheme();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
@@ -44,6 +38,7 @@ export default function SignIn() {
       );
       if (data.role === "ROLE_ADMIN") {
         router.push("/admin/dashboard/math-management");
+        setTheme("admin");
       } else {
         if (redirectLink) {
           router.push(redirectLink);
@@ -72,7 +67,7 @@ export default function SignIn() {
   }, [setSignIn]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4">
+    <div className="min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4 mt-10">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 transform hover:scale-[1.01] transition-all duration-300">
         <h2
           className={`${sriracha.className} text-3xl font-bold text-center text-[var(--sec-bg)] mb-6 border-b-2 border-[var(--button-2)] pb-2`}

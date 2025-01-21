@@ -112,7 +112,7 @@ export default function ForgotPassword() {
     }
 
     return (
-        <div className="w-full min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4">
+        <div className="w-full min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4 mt-10">
             <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 transform hover:scale-[1.01] transition-all duration-300">
                 <div className="flex items-center gap-2 mb-6 border-b-2 border-[var(--button-2)] pb-2">
                     <RiLockPasswordLine className="w-8 h-8 text-[var(--sec-bg)]" />

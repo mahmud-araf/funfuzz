@@ -6,7 +6,7 @@ import { Div_ContextProvider } from "@/contexts/Div_Context";
 import NavBar from "@/components/NavBar";
 import Footer from "@/components/Footer";
 import { SignIn_ContextProvider } from "@/contexts/SignIn_Context";
-import { ThemeProvider } from '@/contexts/ThemeContext'
+import { ThemeProvider } from '@/contexts/Theme_Context'
 import { Suspense } from 'react';
 
 export const metadata: Metadata = {

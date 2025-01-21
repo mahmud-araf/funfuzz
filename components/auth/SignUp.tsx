@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";   
 import useAuth from "@/hooks/useAuth";
-import SignIn_Context from "@/contexts/SignIn_Context";
 import { sriracha } from "@/lib/font";
+import { useSignIn } from "@/contexts/SignIn_Context";
 
 export default function SignUp() {
     const router = useRouter();
@@ -20,13 +20,7 @@ export default function SignUp() {
     const [address, setAddress] = useState("");
 
     const { signUp } = useAuth();
-    const signin_context = useContext(SignIn_Context);
-
-    if (!signin_context) {
-        throw new Error("SignIn_Context must be used within a SignIn_ContextProvider");
-    }
-
-    const { setSignIn } = signin_context;
+    const { setSignIn } = useSignIn();
 
     async function signupHandler() {
         // Check for empty fields
@@ -88,7 +82,6 @@ export default function SignUp() {
         }
 
         const data = await signUp(name, email, password, phone, address);
-        console.log(data);
 
         if (data?.type && data?.type === "success") {
             toast.success(
@@ -124,7 +117,7 @@ export default function SignUp() {
     }, [setSignIn]);
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4">
+        <div className="min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4 mt-12">
             <div className="w-full max-w-4xl bg-white rounded-2xl shadow-xl p-8 transform hover:scale-[1.01] transition-all duration-300">
                 <h2 className={`${sriracha.className} text-3xl font-bold text-center text-[var(--sec-bg)] mb-6 border-b-2 border-[var(--button-2)] pb-2`}>
                     Create Your Account

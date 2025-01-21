@@ -1,9 +1,9 @@
 "use client";
-import Div_Context from "@/contexts/Div_Context";
+
 import { sriracha } from "@/lib/font"
 import Link from "next/link"
-import { useContext } from "react";
 import { useInView } from "react-intersection-observer"
+import { useDiv } from "@/contexts/Div_Context";
 
 const features = [
     {
@@ -43,13 +43,7 @@ const features = [
 ]
 
 export default function Features() {
-    const div_context = useContext(Div_Context);
-
-    if (!div_context) {
-        throw new Error("Div_Context must be inside a Provider");
-    }
-
-    const { setDiv } = div_context;
+    const { setDiv } = useDiv();
 
     return (
         <div id="features" className="max-w-full py-16 md:py-24 overflow-x-hidden flex flex-col justify-start items-center gap-16 md:gap-24 bg-gradient-to-b from-white via-[#fef9f5] to-white">

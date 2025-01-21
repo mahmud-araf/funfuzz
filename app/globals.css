@@ -67,6 +67,9 @@ body {
 
     /* Admin Theme */
     .admin {
+        --p-bg: #1e293b; /* Dark blue-gray for primary background */
+        --sec-bg: #334155; /* Lighter blue-gray for secondary background */
+        --third-bg: #f8fafc; /* White color */
         --admin-bg-primary: #1e293b;    /* Dark blue-gray for primary background */
         --admin-bg-secondary: #334155;   /* Lighter blue-gray for secondary background */
         --admin-text-primary: #f8fafc;   /* Light color for primary text */

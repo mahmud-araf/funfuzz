@@ -1,5 +1,5 @@
 "use client";
-import { createContext, ReactNode, useState } from "react";
+import { createContext, ReactNode, useContext, useState } from "react";
 
 type SignIn_ContextType = {
     signin: boolean;
@@ -25,4 +25,10 @@ export const SignIn_ContextProvider = ({ children }: { children: ReactNode }) =>
     );
 }
 
-export default SignIn_Context;
+export function useSignIn() {
+    const context = useContext(SignIn_Context);
+    if (context === undefined) {
+        throw new Error("useSignIn must be used within a SignIn_ContextProvider");
+    }
+    return context;
+}

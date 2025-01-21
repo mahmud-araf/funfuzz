@@ -1,5 +1,5 @@
 "use client";
-import { createContext, ReactNode, useState } from "react";
+import { createContext, ReactNode, useContext, useState } from "react";
 
 type Div_ContextType = {
     div: string;
@@ -19,4 +19,10 @@ export const Div_ContextProvider = ({ children }: { children: ReactNode }) => {
     );
 }
 
-export default Div_Context;
+export function useDiv() {
+    const context = useContext(Div_Context);
+        if (context === undefined) {
+            throw new Error("useDiv must be used within a Div_ContextProvider");
+    }
+    return context;
+}

@@ -5,13 +5,12 @@ import { sriracha } from "@/lib/font";
 import { useContext, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Div_Context from "@/contexts/Div_Context";
-
+import { useDiv } from "@/contexts/Div_Context";
 export default function Footer() {
     const [isAdmin, setIsAdmin] = useState(false);
     const pathname = usePathname();
-    const { setDiv } = useContext(Div_Context)!;
 
+    const { setDiv } = useDiv();
     useEffect(() => {
         const role = localStorage.getItem("role");
         if (role === "ROLE_ADMIN") {

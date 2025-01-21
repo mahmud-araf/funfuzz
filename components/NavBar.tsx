@@ -7,12 +7,12 @@ import { Button } from "./ui/button";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { RxCross2 } from "react-icons/rx";
 import { usePathname, useRouter } from "next/navigation";
-import Div_Context from "@/contexts/Div_Context";
+import { useSignIn } from "@/contexts/SignIn_Context";
+import { useDiv } from "@/contexts/Div_Context";
+import { useAR } from "@/contexts/AR_Context";
 import { open_sans, sriracha } from "@/lib/font";
-import SignIn_Context from "@/contexts/SignIn_Context";
-import AR_Context from "@/contexts/AR_Context";
 import useProfile from "@/hooks/useProfile";
-import { useTheme } from "@/contexts/ThemeContext";
+import { useTheme } from "@/contexts/Theme_Context";
 import { FaMale, FaFemale } from "react-icons/fa";
 
 export default function NavBar() {
@@ -20,31 +20,13 @@ export default function NavBar() {
   const pathName = usePathname();
   const path = pathName.split("/").pop();
 
-  const div_context = useContext(Div_Context);
-  const signin_context = useContext(SignIn_Context);
-  const ar_animal_context = useContext(AR_Context);
-
   const { getProfile } = useProfile();
   const { theme, setTheme } = useTheme();
   const [isThemeChanging, setIsThemeChanging] = useState(false);
 
-  if (!div_context) {
-    throw new Error("Div_Context must be used within a Div_ContextProvider");
-  }
-
-  if (!signin_context) {
-    throw new Error(
-      "SignIn_Context must be used within a SignIn_ContextProvider"
-    );
-  }
-
-  if (!ar_animal_context) {
-    throw new Error("AR_Context must be used within an AR_ContextProvider");
-  }
-
-  const { signin, isSignIn, setIsSignIn, setRedirectLink } = signin_context;
-  const { div, setDiv } = div_context;
-  const { setAR_Animal } = ar_animal_context;
+  const { signin, isSignIn, setIsSignIn, setRedirectLink } = useSignIn();
+  const { div, setDiv } = useDiv();
+  const { setAR_Animal } = useAR();
 
   const [isOpen, setIsOpen] = useState(false);
   const [activeDiv, setActiveDiv] = useState<string | null>(null);

@@ -5,21 +5,15 @@ import boy_animation from "@/lottie/boy_landing.json";
 import { sriracha, open_sans } from "@/lib/font";
 import dynamic from "next/dynamic";
 import { useContext, useEffect, useState } from "react";
-import SignIn_Context from "@/contexts/SignIn_Context";
+import { useSignIn } from "@/contexts/SignIn_Context";
 import Link from "next/link";
-import { useTheme } from '@/contexts/ThemeContext';
+import { useTheme } from '@/contexts/Theme_Context';
 
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 export default function Landing() {
-  const signin_context = useContext(SignIn_Context);
   const { theme } = useTheme();
-
-  if (!signin_context) {
-    throw new Error("SignIn_Context must be inside a Provider");
-  }
-
-  const { setSignIn, isSignIn } = signin_context;
+  const { setSignIn, isSignIn } = useSignIn();
 
   useEffect(() => {
     setSignIn(true);
