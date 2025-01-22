@@ -3,7 +3,6 @@ import { Story_Response, StorySection } from "@/types/Story_Type";
 import jsPDF from "jspdf";
 import  useStory from "@/hooks/useStory";
 
-const { updateStoryImages } = useStory();
 
 export const generateVisualPrompt = async (text: string): Promise<string> => {
   try {
@@ -29,6 +28,8 @@ export const generateStoryImage = async (
   if (currentStoryImages && currentStoryImages.length > 0) {
     return currentStoryImages[0].image_url;
   }
+
+  const { updateStoryImages } = useStory();
 
   try {
     const response = await fetch("/api/story-image", {

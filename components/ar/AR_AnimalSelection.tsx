@@ -1,26 +1,24 @@
 "use client";
-import AR_Context from "@/contexts/AR_Context";
-import useAR from "@/hooks/useAR";
+import { useARC } from "@/contexts/AR_Context";
 import { sriracha } from "@/lib/font";
 import { AR_Animal } from "@/types/AR_Type";
-import { useContext, useEffect, useState, useRef } from "react";
+
+import { useEffect, useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
+import useAR from "@/hooks/useAR";
 
 export default function AR_AnimalSelection() {
-    const context = useContext(AR_Context);
+    const { setAR_Animal } = useARC();
     const containerRef = useRef<HTMLDivElement>(null);
     const [searchTerm, setSearchTerm] = useState("");
 
-    if(!context) {
-        throw new Error("AR_Context must be used within an AR_ContextProvider");
-    }
+    const { getArAnimals } = useAR();
 
-    const { setAR_Animal } = context;
+
     const [ar_animals, setAR_Animals] = useState<AR_Animal[]>([]);
     const [selectedAnimal, setSelectedAnimal] = useState<string>("");
-    const { getArAnimals } = useAR();
 
     useEffect(() => {
         const fetchData = async () => {

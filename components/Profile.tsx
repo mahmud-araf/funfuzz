@@ -20,6 +20,8 @@ export default function Profile() {
         phone: "",
         address: "",
         dpURL: "",
+        role: "",
+        banned: false
     });
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [isPasswordChanging, setIsPasswordChanging] = useState(false);

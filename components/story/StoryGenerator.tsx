@@ -217,12 +217,12 @@ export default function StoryGenerator() {
           }, 1000);
         }
       }
-    } catch (error: any) {
+    } catch (error: Error | unknown) {
       console.error("Error generating speech:", error);
       const errorMessage =
-        error.response?.data?.error ||
-        error.message ||
-        "Failed to generate speech";
+        error instanceof Error
+          ? error.message
+          : "Failed to generate speech";
       alert(`Error: ${errorMessage}`);
     } finally {
       setIsGeneratingVoice(false);
@@ -393,7 +393,7 @@ export default function StoryGenerator() {
         window.open(`/videos/${videoFilename}`, "_blank");
       }, 1000);
 
-    } catch (error: any) {
+    } catch (error: Error | unknown) {
       console.error("Error generating video:", error);
       toast.error(
         <div className="flex items-center gap-2">

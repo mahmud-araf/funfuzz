@@ -1,23 +1,17 @@
 "use client";
 
-import AR_Context from "@/contexts/AR_Context";
+import { useARC } from "@/contexts/AR_Context";
 import { generateAnimalDetails } from "@/lib/gemini";
 import type { AR_AnimalDetails } from "@/types/AR_Type";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import { sriracha } from "@/lib/font";
 
 
 export default function AR_AnimalDetails() {
-    const context = useContext(AR_Context);
+    const { ar_animal } = useARC();
     const [animalDetails, setAnimalDetails] = useState<AR_AnimalDetails | null>(null);
     const [isLoading, setIsLoading] = useState(false);
-
-    if (!context) {
-        throw new Error('AR_Context must be used within an AR_ContextProvider');
-    }
-
-    const { ar_animal } = context;
 
     useEffect(() => {
         const fetchAnimalDetails = async () => {

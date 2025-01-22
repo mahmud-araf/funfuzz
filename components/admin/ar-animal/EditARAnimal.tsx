@@ -8,10 +8,22 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import '@google/model-viewer';
 
+interface ModelViewerJSX {
+    src?: string;
+    alt?: string;
+    'camera-controls'?: boolean;
+    'shadow-intensity'?: string;
+    ar?: boolean;
+    'auto-rotate'?: boolean;
+    'ar-modes'?: string;
+    style?: React.CSSProperties;
+}
+
 declare global {
     namespace JSX {
         interface IntrinsicElements {
-            'model-viewer': any;
+            // @ts-ignore - Ignore the type conflict for model-viewer
+            'model-viewer': ModelViewerJSX;
         }
     }
 }

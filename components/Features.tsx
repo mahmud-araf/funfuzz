@@ -4,12 +4,13 @@ import { sriracha } from "@/lib/font"
 import Link from "next/link"
 import { useInView } from "react-intersection-observer"
 import { useDiv } from "@/contexts/Div_Context";
+import Image from 'next/image';
 
 const features = [
     {
         id: 1,
         name: "Math Practice",
-        description: "Children can explore math through engaging, interactive exercises tailored to their interests and skill levels. They choose their favorite problem types, adjust the difficulty, and receive instant feedback with correct solutions. At the end, they’ll see their total score, offering a fun way to track progress and celebrate improvement.",
+        description: "Children can explore math through engaging, interactive exercises tailored to their interests and skill levels. They choose their favorite problem types, adjust the difficulty, and receive instant feedback with correct solutions. At the end, they'll see their total score, offering a fun way to track progress and celebrate improvement.",
         image: "/math_practice.png",
         path: "/math_difficulty",
         div: "mathPractice"
@@ -17,7 +18,7 @@ const features = [
     {
         id: 2,
         name: "Word Practice",
-        description: "Young learners can strengthen their spelling abilities with an enjoyable, hands-on approach. They select word categories and difficulty settings, submit their answers, and discover the correct spellings right away. As each session concludes, they’ll view their final score, encouraging confidence and continuous learning.",
+        description: "Young learners can strengthen their spelling abilities with an enjoyable, hands-on approach. They select word categories and difficulty settings, submit their answers, and discover the correct spellings right away. As each session concludes, they'll view their final score, encouraging confidence and continuous learning.",
         image: "/word_practice.png",
         path: "/word_practice",
         div: "wordPractice"
@@ -25,11 +26,10 @@ const features = [
     {
         id: 3,
         name: "Animal AR",
-        description: "Through captivating augmented reality, children can bring animals to life in their own space. They’ll view each creature from different angles, experiment with various sizes, and imagine the animal thriving in diverse habitats. This immersive experience transforms their surroundings into a magical, interactive wildlife adventure.",
+        description: "Through captivating augmented reality, children can bring animals to life in their own space. They'll view each creature from different angles, experiment with various sizes, and imagine the animal thriving in diverse habitats. This immersive experience transforms their surroundings into a magical, interactive wildlife adventure.",
         image: "/ar_animals.png",
         path: "/ar_animal",
         div: "arAnimal"
-
     },
     {
         id: 4,
@@ -38,12 +38,14 @@ const features = [
         image: "/story_telling.png",
         path: "/story_telling",
         div: "storyTelling"
-
     }
 ]
 
 export default function Features() {
-    const { setDiv } = useDiv();
+    const { setActiveDiv, setPreviousDiv } = useDiv();
+    
+    // Create refs for each feature outside of the map function
+    const featureRefs = features.map(() => useInView({ threshold: 0.25, triggerOnce: false }));
 
     return (
         <div id="features" className="max-w-full py-16 md:py-24 overflow-x-hidden flex flex-col justify-start items-center gap-16 md:gap-24 bg-gradient-to-b from-white via-[#fef9f5] to-white">
@@ -56,8 +58,8 @@ export default function Features() {
                 </p>
             </div>
             
-            {features.map((feature) => {
-                const { ref, inView } = useInView({ threshold: 0.25, triggerOnce: false });
+            {features.map((feature, index) => {
+                const { ref, inView } = featureRefs[index];
                 const initialTranslate = feature.id % 2 === 0 ? '-translate-x-1/2' : 'translate-x-1/2';
                 const translateClass = inView ? 'translate-x-0 opacity-100' : `${initialTranslate} opacity-0`;
 
@@ -68,9 +70,11 @@ export default function Features() {
                         className={`w-full max-w-7xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between items-center transform duration-700 ease-out ${translateClass}`}
                     >
                         <div className="w-full md:w-[45%] relative group">
-                            <img 
+                            <Image 
                                 src={feature.image} 
-                                alt={feature.name} 
+                                alt={feature.name}
+                                width={500}
+                                height={300}
                                 className="w-full h-auto object-contain rounded-2xl shadow-xl group-hover:scale-[1.02] transition-transform duration-300" 
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -85,7 +89,10 @@ export default function Features() {
                             <Link 
                                 href={feature.path} 
                                 className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--sec-bg)] text-white rounded-full font-semibold tracking-wide hover:scale-105 transition-transform duration-300 shadow-lg hover:shadow-xl"
-                                onClick={() => setDiv(feature.div)}
+                                onClick={() => {
+                                    setActiveDiv(feature.div);
+                                    setPreviousDiv(feature.div);
+                                }}
                             >
                                 Explore Now
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -110,7 +117,10 @@ export default function Features() {
                             <Link 
                                 href={feature.path} 
                                 className="inline-flex items-center gap-2 px-6 py-3 bg-[var(--sec-bg)] text-white rounded-full font-semibold tracking-wide hover:scale-105 transition-transform duration-300 shadow-lg hover:shadow-xl"
-                                onClick={() => setDiv(feature.div)}
+                                onClick={() => {
+                                    setActiveDiv(feature.div);
+                                    setPreviousDiv(feature.div);
+                                }}
                             >
                                 Explore Now
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -119,9 +129,11 @@ export default function Features() {
                             </Link>
                         </div>
                         <div className="w-full md:w-[45%] relative group">
-                            <img 
+                            <Image 
                                 src={feature.image} 
-                                alt={feature.name} 
+                                alt={feature.name}
+                                width={500}
+                                height={300}
                                 className="w-full h-auto object-contain rounded-2xl shadow-xl group-hover:scale-[1.02] transition-transform duration-300" 
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />

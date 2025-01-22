@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
 
+
 export async function DELETE(request: Request) {
     try {
         const { searchParams } = new URL(request.url);
@@ -31,10 +32,10 @@ export async function DELETE(request: Request) {
             { message: 'File deleted successfully' },
             { status: 200 }
         );
-    } catch (error: any) {
+    } catch (error: Error | unknown) {
         console.error('Error deleting file:', error);
         return NextResponse.json(
-            { error: error.message || 'Failed to delete file' },
+            { error: error instanceof Error ? error.message : 'Failed to delete file' },
             { status: 500 }
         );
     }

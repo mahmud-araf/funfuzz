@@ -1,5 +1,5 @@
 "use client";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { BiMath } from "react-icons/bi";
 import { LuWholeWord } from "react-icons/lu";
 import { FaPaw, FaBookOpen } from "react-icons/fa";
@@ -9,7 +9,7 @@ import { RxCross2 } from "react-icons/rx";
 import { usePathname, useRouter } from "next/navigation";
 import { useSignIn } from "@/contexts/SignIn_Context";
 import { useDiv } from "@/contexts/Div_Context";
-import { useAR } from "@/contexts/AR_Context";
+import { useARC } from "@/contexts/AR_Context";
 import { open_sans, sriracha } from "@/lib/font";
 import useProfile from "@/hooks/useProfile";
 import { useTheme } from "@/contexts/Theme_Context";
@@ -25,16 +25,32 @@ export default function NavBar() {
   const [isThemeChanging, setIsThemeChanging] = useState(false);
 
   const { signin, isSignIn, setIsSignIn, setRedirectLink } = useSignIn();
-  const { div, setDiv } = useDiv();
-  const { setAR_Animal } = useAR();
+  const { activeDiv, setActiveDiv, previousDiv, setPreviousDiv } = useDiv();
+  const { setAR_Animal } = useARC();
 
   const [isOpen, setIsOpen] = useState(false);
-  const [activeDiv, setActiveDiv] = useState<string | null>(null);
-  const [previousDiv, setPreviousDiv] = useState<string | null>(null);
 
   const [name, setName] = useState("");
   const [img, setImg] = useState("");
   const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    // Retrieve activeDiv from localStorage on component mount
+    const savedActiveDiv = localStorage.getItem('activeDiv');
+    if (savedActiveDiv) {
+      setActiveDiv(savedActiveDiv);
+      setPreviousDiv(savedActiveDiv);
+    }
+  }, []);
+
+  useEffect(() => {
+    // Save activeDiv to localStorage whenever it changes
+    if (activeDiv) {
+      localStorage.setItem('activeDiv', activeDiv);
+    } else {
+      localStorage.removeItem('activeDiv');
+    }
+  }, [activeDiv]);
 
   useEffect(() => {
     if (isOpen) {
@@ -59,7 +75,6 @@ export default function NavBar() {
   }, [pathName]);
 
   useEffect(() => {
-
     const role = localStorage.getItem("role");
     if(role === "ROLE_ADMIN" && !pathName.includes("admin")){
       router.push("/admin/dashboard/math-management");
@@ -69,21 +84,14 @@ export default function NavBar() {
   useEffect(() => {
     if (pathName === "/") {
       setActiveDiv("");
-      setDiv("");
-    } else if (!activeDiv && div) {
-      setActiveDiv(div);
-      setPreviousDiv(null);
-    }
-    else if(activeDiv!==div && div!==null && div!=="")
-    {
-      setPreviousDiv(activeDiv);
-      setActiveDiv(div);
-    }
+      setPreviousDiv("");
+      localStorage.removeItem('activeDiv');
+    } 
     else if(activeDiv && pathName==="/profile")
     {
       setPreviousDiv(activeDiv);
       setActiveDiv("");
-      setDiv("");
+      localStorage.removeItem('activeDiv');
     }
   }, [pathName]);
 
@@ -95,7 +103,7 @@ export default function NavBar() {
     setActiveDiv(divName);
     setPreviousDiv(activeDiv);
     setTimeout(() => {
-      setPreviousDiv(null);
+      setPreviousDiv("");
     }, 300);
   };
 
@@ -170,11 +178,12 @@ export default function NavBar() {
     localStorage.removeItem("token");
     localStorage.removeItem("email");
     localStorage.removeItem("role");
+    localStorage.removeItem("activeDiv");
     setIsSignIn(false);
     setIsOpen(false);
     setActiveDiv("");
+    setPreviousDiv("");
     setIsAdmin(false);
-    setPreviousDiv(null);
     setTheme("girl");
     setRedirectLink(null);
     router.push("/");

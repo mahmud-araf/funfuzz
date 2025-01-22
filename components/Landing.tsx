@@ -4,10 +4,10 @@ import girl_animation from "@/lottie/girl_landing.json";
 import boy_animation from "@/lottie/boy_landing.json";
 import { sriracha, open_sans } from "@/lib/font";
 import dynamic from "next/dynamic";
-import { useContext, useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useSignIn } from "@/contexts/SignIn_Context";
-import Link from "next/link";
 import { useTheme } from '@/contexts/Theme_Context';
+import Link from "next/link";
 
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
@@ -24,17 +24,17 @@ export default function Landing() {
       <div className="w-full md:w-[50%] flex flex-col items-center md:items-start justify-center">
         <div className="space-y-6 w-full max-w-xl">
           <h1
-            className={`${sriracha.className} text-center md:text-left tracking-wider text-4xl md:text-5xl lg:text-6xl text-[var(--p-bg)] font-bold animate-fade-up`}
+            className={`${sriracha.className} drop-shadow-xl text-center md:text-left tracking-wider text-4xl md:text-5xl lg:text-6xl text-[var(--p-bg)] font-bold animate-fade-up`}
           >
             FunFuzz
           </h1>
           <p
-            className={`${open_sans.className} tracking-wide text-lg md:text-xl lg:text-2xl text-center md:text-left text-[var(--sec-bg)] animate-fade-up animation-delay-200`}
+            className={`${open_sans.className} drop-shadow-xl tracking-wide text-lg md:text-xl lg:text-2xl text-center md:text-left text-[var(--sec-bg)] animate-fade-up animation-delay-200`}
           >
             Where Learning Meets Adventure!
           </p>
           <p
-            className={`${open_sans.className} tracking-wide text-base md:text-lg text-center md:text-left text-slate-600 animate-fade-up animation-delay-300`}
+            className={`${open_sans.className} drop-shadow-xl tracking-wide text-base md:text-lg text-center md:text-left text-slate-600 animate-fade-up animation-delay-300`}
           >
             FunFuzz is an interactive learning platform where kids can sharpen
             their math and word skills, explore animals in augmented reality,

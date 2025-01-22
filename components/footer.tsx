@@ -2,15 +2,17 @@
 
 import { FaFacebook, FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { sriracha } from "@/lib/font";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { useDiv } from "@/contexts/Div_Context";
+
 export default function Footer() {
     const [isAdmin, setIsAdmin] = useState(false);
     const pathname = usePathname();
 
-    const { setDiv } = useDiv();
+    const { setActiveDiv, setPreviousDiv } = useDiv();
     useEffect(() => {
         const role = localStorage.getItem("role");
         if (role === "ROLE_ADMIN") {
@@ -32,9 +34,11 @@ export default function Footer() {
                 <div className="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-4">
                     <div className="flex flex-col items-center justify-center group cursor-pointer">
                         <div className="relative">
-                            <img
+                            <Image
                                 src="/logo.png"
-                                className="w-16 h-16 rounded-full transition-transform duration-300 group-hover:scale-110"
+                                width={64}
+                                height={64}
+                                className="rounded-full transition-transform duration-300 group-hover:scale-110"
                                 alt="FunFuzz Logo"
                             />
                             <div
@@ -116,7 +120,10 @@ export default function Footer() {
                                         <Link
                                             href="/math_difficulty"
                                             className="text-[var(--sec-bg)] hover:text-[var(--button-1)] hover:underline transition-colors duration-300"
-                                            onClick={() => setDiv("mathPractice")}
+                                            onClick={() => {
+                                                setActiveDiv("mathPractice");
+                                                setPreviousDiv("mathPractice");
+                                            }}
                                         >
                                             Math Practice
                                         </Link>
@@ -125,7 +132,10 @@ export default function Footer() {
                                         <Link
                                             href="/word_practice"
                                             className="text-[var(--sec-bg)] hover:text-[var(--button-1)] hover:underline transition-colors duration-300"
-                                            onClick={() => setDiv("wordPractice")}
+                                            onClick={() => {
+                                                setActiveDiv("wordPractice");
+                                                setPreviousDiv("wordPractice");
+                                            }}
                                         >
                                             Word Practice
                                         </Link>
@@ -134,7 +144,10 @@ export default function Footer() {
                                         <Link
                                             href="/ar_animal"
                                             className="text-[var(--sec-bg)] hover:text-[var(--button-1)] hover:underline transition-colors duration-300"
-                                            onClick={() => setDiv("arAnimal")}
+                                            onClick={() => {
+                                                setActiveDiv("arAnimal");
+                                                setPreviousDiv("arAnimal");
+                                            }}
                                         >
                                             AR Animals
                                         </Link>
@@ -143,7 +156,10 @@ export default function Footer() {
                                         <Link
                                             href="/story_telling"
                                             className="text-[var(--sec-bg)] hover:text-[var(--button-1)] hover:underline transition-colors duration-300"
-                                            onClick={() => setDiv("storyTelling")}
+                                            onClick={() => {
+                                                setActiveDiv("storyTelling");
+                                                setPreviousDiv("storyTelling");
+                                            }}
                                         >
                                             Story Telling
                                         </Link>

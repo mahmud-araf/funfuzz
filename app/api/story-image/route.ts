@@ -78,12 +78,12 @@ Style requirements:
         }
 
         return NextResponse.json({ filename });
-    } catch (error: any) {
+    } catch (error: Error | unknown) {
         console.error('Image generation error:', error);
         return NextResponse.json(
             { 
                 error: 'Failed to generate image',
-                details: error.message || 'Unknown error'
+                details: error instanceof Error ? error.message : 'Unknown error'
             },
             { status: 500 }
         );

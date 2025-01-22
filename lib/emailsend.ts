@@ -1,4 +1,4 @@
-import emailjs from '@emailjs/browser';
+import emailjs, { EmailJSResponseStatus } from '@emailjs/browser';
 
 export default function emailsend(receiver_email:string, name:string, message:string) {
     
@@ -16,9 +16,9 @@ export default function emailsend(receiver_email:string, name:string, message:st
         },
         Public_Key
       )
-      .then((response: any) => {
+      .then((response: EmailJSResponseStatus) => {
         console.log('SUCCESS!', response.status, response.text);
-      }, (error: any) => {
+      }, (error: Error) => {
         console.error('FAILED...', error);
       });
 

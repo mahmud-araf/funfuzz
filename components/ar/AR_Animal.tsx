@@ -1,7 +1,7 @@
 "use client";
 
-import AR_Context from "@/contexts/AR_Context";
-import { useContext, useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
+import { useARC } from "@/contexts/AR_Context";
 import '@google/model-viewer';
 
 declare global {
@@ -13,17 +13,12 @@ declare global {
 }
 
 export default function AR_Animal() {
-    const context = useContext(AR_Context);
+    const { ar_animal } = useARC();
     const modelViewerRef = useRef<any>(null);
     const [url, setUrl] = useState<string>('');
     const [animations, setAnimations] = useState<string[]>([]);
     const currentIndexRef = useRef(0);
 
-    if (!context) {
-        throw new Error("AR_Context must be used within an AR_ContextProvider");
-    }
-
-    const { ar_animal } = context; 
     const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
     const playNextAnimation = async () => {

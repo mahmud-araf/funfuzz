@@ -25,7 +25,7 @@ export default function AdminLayout({
     {
       router.push("/admin/dashboard/math-management");
     }
-  },[pathName])
+  },[pathName, router])
 
   return <>{children}</>;
 } 

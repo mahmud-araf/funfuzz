@@ -19,7 +19,7 @@ export const AR_ContextProvider = ({ children }: { children: ReactNode }) => {
     );
 }
 
-export function useAR() {
+export function useARC() {
     const context = useContext(AR_Context);
     if (context === undefined) {
         throw new Error("useAR must be used within a AR_ContextProvider");

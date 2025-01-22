@@ -22,7 +22,7 @@ export async function generateStory(prompt: string) {
         content: prompt
     };
 
-    let completion = await openai.beta.chat.completions.parse({
+    const completion = await openai.beta.chat.completions.parse({
         model: "gpt-4o-2024-08-06",
         messages: [systemPrompt, userPrompt],   
         response_format: zodResponseFormat(StorySchema, "story")
