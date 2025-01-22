@@ -64,7 +64,7 @@ export default function SignIn() {
     if (typeof setSignIn === "function") {
       setSignIn(false);
     }
-  }, [setSignIn]);
+  }, []);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4 mt-10">
@@ -76,7 +76,7 @@ export default function SignIn() {
         </h2>
 
         <p className="text-center text-gray-600 mb-8">
-          Don't have an account yet?{" "}
+          Don&apos;t have an account yet?{" "}
           <Button
             variant="link"
             className="text-[var(--button-1)] hover:text-[var(--button-3)] font-semibold"

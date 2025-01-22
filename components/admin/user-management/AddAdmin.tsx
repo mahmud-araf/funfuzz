@@ -47,7 +47,7 @@ export default function AddAdmin({ onSuccess, onCancel }: AddAdminProps) {
       } else {
         toast.error(response.message);
       }
-    } catch (error) {
+    } catch  {
       toast.error("Failed to add admin");
     } finally {
       setLoading(false);

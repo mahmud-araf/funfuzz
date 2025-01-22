@@ -5,7 +5,6 @@ import { sriracha } from "@/lib/font";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { useDiv } from "@/contexts/Div_Context";
 
 export default function Footer() {
@@ -34,7 +33,7 @@ export default function Footer() {
                 <div className="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-4">
                     <div className="flex flex-col items-center justify-center group cursor-pointer">
                         <div className="relative">
-                            <Image
+                            <img
                                 src="/logo.png"
                                 width={64}
                                 height={64}

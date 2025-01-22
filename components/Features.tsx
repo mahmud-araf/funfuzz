@@ -4,7 +4,6 @@ import { sriracha } from "@/lib/font"
 import Link from "next/link"
 import { useInView } from "react-intersection-observer"
 import { useDiv } from "@/contexts/Div_Context";
-import Image from 'next/image';
 
 const features = [
     {
@@ -44,8 +43,13 @@ const features = [
 export default function Features() {
     const { setActiveDiv, setPreviousDiv } = useDiv();
     
-    // Create refs for each feature outside of the map function
-    const featureRefs = features.map(() => useInView({ threshold: 0.25, triggerOnce: false }));
+    // Create individual refs for each feature
+    const feature1Ref = useInView({ threshold: 0.25, triggerOnce: false });
+    const feature2Ref = useInView({ threshold: 0.25, triggerOnce: false });
+    const feature3Ref = useInView({ threshold: 0.25, triggerOnce: false });
+    const feature4Ref = useInView({ threshold: 0.25, triggerOnce: false });
+    
+    const featureRefs = [feature1Ref, feature2Ref, feature3Ref, feature4Ref];
 
     return (
         <div id="features" className="max-w-full py-16 md:py-24 overflow-x-hidden flex flex-col justify-start items-center gap-16 md:gap-24 bg-gradient-to-b from-white via-[#fef9f5] to-white">
@@ -70,7 +74,7 @@ export default function Features() {
                         className={`w-full max-w-7xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between items-center transform duration-700 ease-out ${translateClass}`}
                     >
                         <div className="w-full md:w-[45%] relative group">
-                            <Image 
+                            <img
                                 src={feature.image} 
                                 alt={feature.name}
                                 width={500}
@@ -129,7 +133,7 @@ export default function Features() {
                             </Link>
                         </div>
                         <div className="w-full md:w-[45%] relative group">
-                            <Image 
+                            <img
                                 src={feature.image} 
                                 alt={feature.name}
                                 width={500}

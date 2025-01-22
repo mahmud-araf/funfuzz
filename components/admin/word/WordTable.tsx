@@ -24,7 +24,7 @@ export default function WordTable({ words, onEdit, onRefresh }: WordTableProps) 
             await deleteWord(id);
             toast.success("Word deleted successfully!");
             onRefresh();
-        } catch (error) {
+        } catch {
             toast.error("Failed to delete word");
         } finally {
             setLoading(null);

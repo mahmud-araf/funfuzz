@@ -1,7 +1,9 @@
+/* eslint-disable @typescript-eslint/no-namespace */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import {useARC} from "@/contexts/AR_Context";
 import { useEffect, useState, useRef } from "react";
-import { useARC } from "@/contexts/AR_Context";
 import '@google/model-viewer';
 
 declare global {
@@ -13,11 +15,13 @@ declare global {
 }
 
 export default function AR_Animal() {
-    const { ar_animal } = useARC();
+   
     const modelViewerRef = useRef<any>(null);
     const [url, setUrl] = useState<string>('');
     const [animations, setAnimations] = useState<string[]>([]);
     const currentIndexRef = useRef(0);
+
+    const { ar_animal } = useARC(); 
 
     const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 

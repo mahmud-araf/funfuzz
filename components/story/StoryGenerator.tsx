@@ -73,6 +73,7 @@ export default function StoryGenerator() {
     updateStoryAudio,
     updateStoryPdf,
     updateStoryVideo,
+    updateStoryImages,
     getStory,
   } = useStory();
   const searchParams = useSearchParams();
@@ -260,6 +261,9 @@ export default function StoryGenerator() {
             currentStory.id,
             currentStory.images
           );
+          await updateStoryImages(currentStory.id, {
+            image_urls: [imageFilename],
+          });
           storyParts.push({
             text: section,
             image: imageFilename,
@@ -314,11 +318,6 @@ export default function StoryGenerator() {
     }
   };
 
-  // Type guard function
-  const isString = (value: string | null): value is string => {
-    return typeof value === 'string';
-  };
-
   const handleGenerateVideo = async () => {
     if (!storyData || !currentStory) return;
 
@@ -349,6 +348,9 @@ export default function StoryGenerator() {
             currentStory.id,
             currentStory.images
           );
+          await updateStoryImages(currentStory.id, {
+            image_urls: [imageFilename],
+          });
           storyParts.push({
             text: section,
             image: imageFilename,

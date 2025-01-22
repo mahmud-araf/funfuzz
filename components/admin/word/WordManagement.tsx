@@ -36,7 +36,7 @@ export default function WordManagement() {
                 setFilteredWords([]);
                 toast.info(data.message);
             }
-        } catch (error) {
+        } catch  {
             toast.error("Failed to fetch words");
             setWords([]);
             setFilteredWords([]);

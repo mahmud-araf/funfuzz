@@ -19,7 +19,7 @@ export default function DashboardLayout({
     } else {
       setIsAdmin(true);
     }
-  }, [router]);
+  }, []);
 
   if (!isAdmin) {
     return null;

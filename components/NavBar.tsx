@@ -115,7 +115,7 @@ export default function NavBar() {
       pathName !== "/forgot_password" &&
       pathName !== "/reset_password"
     ) {
-      let token =
+      const token =
         typeof window !== undefined ? localStorage.getItem("token") : "";
       if (!token) {
         setRedirectLink(pathName);
@@ -126,7 +126,7 @@ export default function NavBar() {
   }, [pathName]);
 
   function CheckAndDirect(url: string) {
-    let token =
+    const token =
       typeof window !== undefined ? localStorage.getItem("token") : "";
     setTimeout(() => {
       if (!token) {
@@ -143,7 +143,7 @@ export default function NavBar() {
   useEffect(() => {
     async function profileHandler() {
       try {
-        let token =
+        const token =
           typeof window !== undefined ? localStorage.getItem("token") : "";
         if (token) {
           setIsSignIn(true);

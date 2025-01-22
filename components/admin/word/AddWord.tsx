@@ -24,7 +24,7 @@ export default function AddWord({ onSuccess, onCancel }: AddWordProps) {
         try {
             await addWord(formData);
             onSuccess();
-        } catch (error) {
+        } catch {
             toast.error("Failed to add word");
         }
     };

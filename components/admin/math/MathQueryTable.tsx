@@ -24,7 +24,7 @@ export default function MathQueryTable({ queries, onEdit, onRefresh }: MathQuery
       await deleteMath(id);
       toast.success("Math query deleted successfully");
       onRefresh();
-    } catch (error) {
+    } catch {
       toast.error("Failed to delete math query");
     } finally {
       setLoading(null);

@@ -35,7 +35,7 @@ export default function ARAnimalManagement() {
         setFilteredAnimals([]);
         toast.info(data.message);
       }
-    } catch (error) {
+    } catch {
       toast.error("Failed to fetch AR animals");
       setAnimals([]);
       setFilteredAnimals([]);

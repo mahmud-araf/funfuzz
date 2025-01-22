@@ -36,7 +36,7 @@ export default function MathManagement() {
         setFilteredQueries([]);
         toast.info(data.message);
       }
-    } catch (error) {
+    } catch {
       toast.error("Failed to fetch math queries");
       setQueries([]);
       setFilteredQueries([]);

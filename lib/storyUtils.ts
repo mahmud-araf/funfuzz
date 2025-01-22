@@ -1,7 +1,6 @@
 import { generateChatResponse } from "./openai";
-import { Story_Response, StorySection } from "@/types/Story_Type";
+import { Story_Response, StoryImage, StorySection, StoryClip, StoryTextClip } from "@/types/Story_Type";
 import jsPDF from "jspdf";
-import  useStory from "@/hooks/useStory";
 
 
 export const generateVisualPrompt = async (text: string): Promise<string> => {
@@ -22,14 +21,12 @@ export const generateVisualPrompt = async (text: string): Promise<string> => {
 export const generateStoryImage = async (
   prompt: string,
   currentStoryId: number,
-  currentStoryImages: any[] = []
+  currentStoryImages: StoryImage[] = []
 ): Promise<string> => {
   // Check if images already exist
   if (currentStoryImages && currentStoryImages.length > 0) {
     return currentStoryImages[0].image_url;
   }
-
-  const { updateStoryImages } = useStory();
 
   try {
     const response = await fetch("/api/story-image", {
@@ -45,9 +42,6 @@ export const generateStoryImage = async (
     }
 
     const data = await response.json();
-    await updateStoryImages(currentStoryId, {
-      image_urls: [data.filename],
-    });
 
     return data.filename;
   } catch (error) {
@@ -218,8 +212,8 @@ export const generateStoryVideo = async (
     const adjustedDurations = sectionDurations.map(duration => duration * durationScale);
 
     // Prepare clips array
-    const clips: any[] = [];
-    const textClips: any[] = [];
+    const clips: StoryClip[] = [];
+    const textClips: StoryTextClip[] = [];
 
     // Add background music clip
     clips.push({

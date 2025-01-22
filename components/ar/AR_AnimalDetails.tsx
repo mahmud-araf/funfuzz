@@ -47,7 +47,7 @@ export default function AR_AnimalDetails() {
             {ar_animal.id !== 0 && animalDetails !== null && (
                 <div className="w-full max-w-3xl bg-white rounded-xl overflow-hidden shadow-lg">
                     <div className={`${sriracha.className} bg-[var(--sec-bg)] text-white text-xl md:text-2xl font-bold p-4 text-center`}>
-                        {ar_animal.name}'s Details
+                        {ar_animal.name}&apos;s Details
                     </div>
                     <div className="p-1 md:p-4">
                         <table className="w-full table-auto">

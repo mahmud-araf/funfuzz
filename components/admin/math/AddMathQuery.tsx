@@ -41,7 +41,7 @@ export default function AddMathQuery({ onSuccess, onCancel }: AddMathQueryProps)
       setTimeout(() => {
         onSuccess();
       }, 2000);
-    } catch (error) {
+    } catch {
       toast.error("Failed to add math query", {
         position: "bottom-right",
         autoClose: 3000,

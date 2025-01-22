@@ -37,4 +37,48 @@ export interface StoryData {
 export interface StorySection {
     text: string;
     image: string;
-} 
+}
+
+// Types for video generation
+export type StoryClip = {
+    asset: {
+        type: "audio" | "image";
+        src: string;
+        volume?: number;
+        effect?: string;
+    };
+    start: number;
+    length: number;
+    fit?: "cover";
+    transition?: {
+        in?: string;
+        out?: string;
+    };
+};
+
+export type StoryTextClip = {
+    asset: {
+        type: "text";
+        text: string;
+        font: {
+            family: string;
+            size: number;
+            color: string;
+            weight: number;
+        };
+        background: {
+            color: string;
+            borderRadius: number;
+            padding: number;
+            opacity: number;
+        };
+        alignment: {
+            vertical: string;
+            horizontal: string;
+        };
+        height: number;
+    };
+    start: number;
+    length: number;
+    position: string;
+}; 

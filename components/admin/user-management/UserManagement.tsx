@@ -36,7 +36,7 @@ export default function UserManagement() {
         setFilteredUsers([]);
         toast.info(data.message);
       }
-    } catch (error) {
+    } catch {
       toast.error("Failed to fetch users");
       setUsers([]);
       setFilteredUsers([]);
@@ -63,7 +63,7 @@ export default function UserManagement() {
       } else {
         toast.error(response.message);
       }
-    } catch (error) {
+    } catch {
       toast.error("Failed to toggle user ban status");
     } finally {
       setToggleLoading(null);
@@ -179,7 +179,6 @@ export default function UserManagement() {
         ) : (
           <UserTable
             users={filteredUsers}
-            onRefresh={fetchUsers}
             onToggleBan={handleToggleBan}
             toggleLoading={toggleLoading}
           />

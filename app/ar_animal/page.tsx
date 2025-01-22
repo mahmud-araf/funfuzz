@@ -6,7 +6,7 @@ const AR_Component = dynamic(() => import('@/components/ar/AR_Component'), { ssr
 export default function page() {
 
     return(
-        <div>
+        <div className="max-w-full min-h-screen">
             <AR_Component/>
         </div>
     )

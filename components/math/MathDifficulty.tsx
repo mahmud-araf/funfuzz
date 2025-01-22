@@ -1,16 +1,13 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { sriracha, open_sans } from "@/lib/font";
+import { sriracha } from "@/lib/font";
 import useMath from "@/hooks/useMath";
 import { MathQuiz_Details } from "@/types/Math_Type";
 import LoadingComponent from "../LoadingComponent";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
-const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 export default function MathDifficulty() {
     const router = useRouter();
@@ -92,7 +89,7 @@ export default function MathDifficulty() {
     };
 
     return (
-        <div className="outer-container flex flex-col min-h-screen  mt-1 bg-white">
+        <div className="max-w-full min-h-screen flex flex-col mt-1 bg-white">
             <div className="flex justify-between items-center w-full gap-8">
                 <div className="difficulty-container flex flex-col items-center bg-gray-100 pt-2 px-4 relative flex-1 max-w-xl">
                     <div className="top-0 left-0 pt-2 px-4 pb-4">

@@ -3,19 +3,17 @@
 import { useState } from "react";
 import { Button } from "../../ui/button";
 import { UserProfile } from "@/types/User_Type";
-import { toast } from "react-toastify";
 import { FaUser } from "react-icons/fa";
 import { Dialog, DialogContent, DialogTitle } from "../../ui/dialog";
 import { Switch } from "@/components/ui/switch";
 
 interface UserTableProps {
   users: UserProfile[];
-  onRefresh: () => void;
-  onToggleBan: (id: number) => void;
+  onToggleBan: (id: number) => Promise<void>;
   toggleLoading: number | null;
 }
 
-export default function UserTable({ users, onRefresh, onToggleBan, toggleLoading }: UserTableProps) {
+export default function UserTable({ users, onToggleBan, toggleLoading }: UserTableProps) {
   const [selectedUser, setSelectedUser] = useState<UserProfile | null>(null);
 
   const formatRole = (role: string) => {

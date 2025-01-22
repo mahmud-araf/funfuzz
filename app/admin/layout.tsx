@@ -18,7 +18,7 @@ export default function AdminLayout({
   useEffect(() => {
     // Set theme to admin when entering admin section
     setTheme('admin');
-  }, [setTheme]);
+  }, []);
 
   useEffect(()=>{
     if(pathName==="/admin/dashboard")

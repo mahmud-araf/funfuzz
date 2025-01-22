@@ -6,7 +6,6 @@ import { LuWholeWord } from "react-icons/lu";
 import { FaPaw } from "react-icons/fa";
 import { FiUsers } from "react-icons/fi";
 import { IoIosArrowBack } from "react-icons/io";
-import { IoMdLogOut } from "react-icons/io";
 import { FiSettings } from "react-icons/fi";
 import { usePathname, useRouter } from "next/navigation";
 import { Button } from "../ui/button";

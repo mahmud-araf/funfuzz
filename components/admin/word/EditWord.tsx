@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Word_Request, Word_Response } from "@/types/Word_Type";
 import useWord from "@/hooks/useWord";
 import { Button } from "../../ui/button";
@@ -25,7 +25,7 @@ export default function EditWord({ word, onSuccess, onCancel }: EditWordProps) {
         try {
             await updateWord(word.id, formData);
             onSuccess();
-        } catch (error) {
+        } catch {
             toast.error("Failed to update word");
         }
     };

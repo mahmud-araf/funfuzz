@@ -72,8 +72,6 @@ export default function MathQuiz() {
             // Continue to next question
             setCurrentQuestionIndex(currentQuestionIndex + 1);
         } else {
-            // Calculate the percentage of correct answers
-            const percentage = (correctAnswers / questions.length) * 100;
 
             // Show the results modal
             setShowModal(true);

@@ -42,7 +42,7 @@ export default function EditMathQuery({ query, onSuccess, onCancel }: EditMathQu
       setTimeout(() => {
         onSuccess();
       }, 2000);
-    } catch (error) {
+    } catch {
       toast.error("Failed to update math query", {
         position: "bottom-right",
         autoClose: 3000,

@@ -10,8 +10,8 @@ import { sriracha } from "@/lib/font";
 import { useSignIn } from "@/contexts/SignIn_Context";
 
 export default function SignUp() {
+    
     const router = useRouter();
-    const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
@@ -114,7 +114,7 @@ export default function SignUp() {
         if (typeof setSignIn === "function") {
             setSignIn(false);
         }
-    }, [setSignIn]);
+    }, []);
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4 mt-12">
