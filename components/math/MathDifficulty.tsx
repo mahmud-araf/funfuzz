@@ -46,7 +46,9 @@ export default function MathDifficulty() {
                 }
 
                 // Navigate to the quiz page with the type as a query parameter
-                router.push(`/math_quiz?type=${type}`);
+                setTimeout(() => {
+                    router.push(`/math_quiz?type=${type}`);
+                }, 2000);
             } else {
                 // Handle the case when the data is not an array (e.g., a message or empty data)
                 if (data?.message) {
@@ -89,7 +91,7 @@ export default function MathDifficulty() {
     };
 
     return (
-        <div className="max-w-full min-h-screen flex flex-col mt-1 bg-white">
+        <div className="max-w-full min-h-screen flex flex-col mt-8 md:mt-16 bg-white px-3">
             <div className="flex justify-between items-center w-full gap-8">
                 <div className="difficulty-container flex flex-col items-center bg-gray-100 pt-2 px-4 relative flex-1 max-w-xl">
                     <div className="top-0 left-0 pt-2 px-4 pb-4">
@@ -128,7 +130,7 @@ export default function MathDifficulty() {
                     {loading && <LoadingComponent />}
                 </div>
                 <div className="hidden md:block mt-2 md:mt-0 flex-1">
-                    <img src="/math.png" alt="Math" className="w-[90%] h-[90%]" />
+                    <img src="/math.png" alt="Math" className="w-[90%] h-[90%] drop-shadow-xl object-contain transform hover:scale-105 duration-300 transition-transform ease-in-out" />
                 </div>
             </div>
             {/* Toast Container for displaying notifications */}

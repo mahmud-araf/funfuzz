@@ -19,7 +19,7 @@ const features = [
         name: "Word Practice",
         description: "Young learners can strengthen their spelling abilities with an enjoyable, hands-on approach. They select word categories and difficulty settings, submit their answers, and discover the correct spellings right away. As each session concludes, they'll view their final score, encouraging confidence and continuous learning.",
         image: "/word_practice.png",
-        path: "/word_practice",
+        path: "/word_difficulty",
         div: "wordPractice"
     },
     {

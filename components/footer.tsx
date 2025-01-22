@@ -129,7 +129,7 @@ export default function Footer() {
                                     </li>
                                     <li>
                                         <Link
-                                            href="/word_practice"
+                                            href="/word_difficulty"
                                             className="text-[var(--sec-bg)] hover:text-[var(--button-1)] hover:underline transition-colors duration-300"
                                             onClick={() => {
                                                 setActiveDiv("wordPractice");

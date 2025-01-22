@@ -6,10 +6,8 @@ const nextConfig = {
     unoptimized: true
   },
   // Ensure static files are copied to the output directory
-  experimental: {
-    outputFileTracingIncludes: {
-      '/**': ['./public/**/*']
-    }
+  outputFileTracingIncludes: {
+    '/**': ['./public/**/*']
   }
 }
 

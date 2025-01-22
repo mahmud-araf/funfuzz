@@ -261,7 +261,7 @@ export default function NavBar() {
               className={navItemClass("wordPractice")}
               onClick={() => {
                 handleDivClick("wordPractice");
-                // CheckAndDirect("/word_practice");
+                CheckAndDirect("/word_difficulty");
               }}
             >
               <div className="relative group">
@@ -612,7 +612,7 @@ export default function NavBar() {
               }`}
               onClick={() => {
                 handleDivClick("wordPractice");
-                // CheckAndDirect("/word_practice");
+                CheckAndDirect("/word_difficulty");
               }}
             >
               <div className="absolute inset-0 bg-gradient-to-r from-[var(--button-2)] to-[var(--button-1)] rounded-xl opacity-0 group-hover:opacity-20 transition-all duration-300"></div>
