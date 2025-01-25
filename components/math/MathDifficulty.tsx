@@ -1,25 +1,17 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { sriracha } from "@/lib/font";
 import useMath from "@/hooks/useMath";
 import { MathQuiz_Details } from "@/types/Math_Type";
-import LoadingComponent from "../LoadingComponent";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 export default function MathDifficulty() {
     const router = useRouter();
     const { getMath } = useMath();
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
 
     const handleDifficultySelect = async (type: string) => {
-        setLoading(true);
-        setError(null); // Clear any existing errors
-        
-        // Clear any existing quiz data
         sessionStorage.removeItem("mathQuizQuestions");
         sessionStorage.removeItem("mathData");
 
@@ -48,7 +40,7 @@ export default function MathDifficulty() {
                 // Navigate to the quiz page with the type as a query parameter
                 setTimeout(() => {
                     router.push(`/math_quiz?type=${type}`);
-                }, 2000);
+                }, 1000);
             } else {
                 // Handle the case when the data is not an array (e.g., a message or empty data)
                 if (data?.message) {
@@ -83,10 +75,7 @@ export default function MathDifficulty() {
             }
         } catch (err) {
             console.error("Failed to fetch math quiz data:", err);
-            setError("Failed to load quiz data. Please try again.");
             toast.error("Failed to load quiz data. Please try again.");
-        } finally {
-            setLoading(false);
         }
     };
 
@@ -101,23 +90,14 @@ export default function MathDifficulty() {
                             Select a difficulty level:
                         </p>
                     </div>
-                    {error && (
-                        <p className="text-red-500 text-sm mt-2">{error}</p>
-                    )}
                     <div className="buttons-container mt-12">
                         <ul className="difficulty-list">
                             {["easy", "medium", "hard"].map((type) => (
                                 <li
                                     key={type}
-                                    className={`li ${
-                                        loading
-                                            ? "cursor-not-allowed opacity-50"
-                                            : "cursor-pointer"
-                                    }`}
+                                    className={`li cursor-pointer`}
                                     data-icon={type.charAt(0).toUpperCase()}
-                                    onClick={() =>
-                                        !loading && handleDifficultySelect(type)
-                                    }
+                                    onClick={() => handleDifficultySelect(type)}
                                 >
                                     <p>
                                         {type.charAt(0).toUpperCase() +
@@ -127,7 +107,6 @@ export default function MathDifficulty() {
                             ))}
                         </ul>
                     </div>
-                    {loading && <LoadingComponent />}
                 </div>
                 <div className="hidden md:block mt-2 md:mt-0 flex-1">
                     <img src="/math.png" alt="Math" className="w-[90%] h-[90%] drop-shadow-xl object-contain transform hover:scale-105 duration-300 transition-transform ease-in-out" />

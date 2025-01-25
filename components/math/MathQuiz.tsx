@@ -19,6 +19,7 @@ export default function MathQuiz() {
     const [selectedOption, setSelectedOption] = useState<number | null>(null);
     const [showModal, setShowModal] = useState(false);
     const [isCorrect, setIsCorrect] = useState(false);
+    const [showFinalResults, setShowFinalResults] = useState(false);
     const [correctAnswers, setCorrectAnswers] = useState(0);
 
     useEffect(() => {
@@ -64,25 +65,13 @@ export default function MathQuiz() {
         setShowModal(true);
     };
 
-    const handleNextQuestion = () => {
+    const handleNext = () => {
         setShowModal(false);
         setSelectedOption(null);
+        setShowFinalResults(false);
 
         if (currentQuestionIndex < questions.length - 1) {
-            // Continue to next question
-            setCurrentQuestionIndex(currentQuestionIndex + 1);
-        } else {
-
-            // Show the results modal
-            setShowModal(true);
-
-            // After showing the results, redirect to the math difficulty page when the button is pressed
-            const redirectToDifficulty = () => {
-                router.push("/math_difficulty");
-            };
-
-            // Trigger redirect after a short delay (to give user time to see the results)
-            setTimeout(redirectToDifficulty, 1000); // Adjust the timeout as needed
+            setCurrentQuestionIndex(prev => prev + 1);
         }
     };
 
@@ -136,29 +125,47 @@ export default function MathQuiz() {
             </div>
 
             {showModal && (
-                <div className="modal fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm transition-opacity duration-300 z-50">
-                    <div className="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-sm md:max-w-md transform transition-all duration-500 scale-100">
-                        {currentQuestionIndex === questions.length - 1 ? (
-                            <>
-                                <h2 className={`text-2xl md:text-3xl font-bold mb-6 text-center ${(correctAnswers / questions.length) * 100 >= 70 ? 'text-green-500' : 'text-yellow-500'}`}>
+                <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 backdrop-blur-sm z-50">
+                    <div className="bg-white p-8 rounded-2xl shadow-2xl max-w-md w-full">
+                        {currentQuestionIndex === questions.length - 1 && showFinalResults ? (
+                            <div className="text-center">
+                                <h2 className={`text-3xl font-bold mb-4 ${
+                                    (correctAnswers / questions.length) * 100 >= 70 
+                                        ? 'text-green-500' 
+                                        : 'text-yellow-500'
+                                }`}>
                                     {(correctAnswers / questions.length) * 100 >= 70 
-                                        ? "🎉 Congratulations! 🎉" 
-                                        : "🌟 Good Try! 🌟"}
+                                        ? "🎉 Excellent Work!" 
+                                        : "🌟 Keep Practicing!"}
                                 </h2>
                                 <div className="flex justify-center mb-6">
-                                    <div className="relative flex items-center justify-center w-32 h-32 rounded-full">
-                                        <div
-                                            className="absolute w-full h-full rounded-full"
-                                            style={{
-                                                background: `conic-gradient(
-                                                    ${(correctAnswers / questions.length) * 100 >= 70 ? '#22c55e' : '#f59e0b'} ${
-                                                    (correctAnswers / questions.length) * 100
-                                                }%, 
-                                                #f3f4f6 ${(correctAnswers / questions.length) * 100}%)`,
-                                                transition: 'all 0.5s ease-in-out'
-                                            }}
-                                        ></div>
-                                        <div className="relative flex flex-col items-center justify-center w-28 h-28 rounded-full bg-white">
+                                    <div className="relative flex items-center justify-center w-32 h-32">
+                                        <svg className="w-full h-full" viewBox="0 0 100 100">
+                                            <circle
+                                                className="text-gray-200 stroke-current"
+                                                strokeWidth="10"
+                                                cx="50"
+                                                cy="50"
+                                                r="40"
+                                                fill="transparent"
+                                            ></circle>
+                                            <circle
+                                                className={`${
+                                                    (correctAnswers / questions.length) * 100 >= 70 
+                                                        ? 'text-green-500' 
+                                                        : 'text-yellow-500'
+                                                } stroke-current`}
+                                                strokeWidth="10"
+                                                strokeLinecap="round"
+                                                cx="50"
+                                                cy="50"
+                                                r="40"
+                                                fill="transparent"
+                                                strokeDasharray={`${(correctAnswers / questions.length) * 251.2} 251.2`}
+                                                transform="rotate(-90 50 50)"
+                                            ></circle>
+                                        </svg>
+                                        <div className="absolute flex flex-col items-center">
                                             <span className="text-3xl font-bold">
                                                 {Math.round((correctAnswers / questions.length) * 100)}%
                                             </span>
@@ -166,29 +173,37 @@ export default function MathQuiz() {
                                         </div>
                                     </div>
                                 </div>
-                                <p className="text-center mb-4 text-gray-600">
-                                    You got {correctAnswers} out of {questions.length} questions right!
+                                <p className="text-xl text-gray-600 mb-6">
+                                    You got {correctAnswers} out of {questions.length} questions correct!
                                 </p>
-                                <p className="text-center mb-6 text-gray-600 italic">
-                                    {(correctAnswers / questions.length) * 100 >= 70 
-                                        ? "Amazing work! You've mastered this level! 🏆" 
-                                        : "Keep practicing! You're getting better! 💪"}
-                                </p>
-                            </>
+                                <button
+                                    onClick={() => router.push("/math_difficulty")}
+                                    className="w-full px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all text-lg font-semibold"
+                                >
+                                    Finish Quiz
+                                </button>
+                            </div>
                         ) : (
-                            <h2 className={`text-2xl md:text-3xl font-bold mb-6 text-center ${isCorrect ? 'text-green-500' : 'text-red-500'}`}>
-                                {isCorrect ? "✅ Correct!" : "❌ Wrong!"}
-                            </h2>
+                            <>
+                                <h2 className={`text-2xl font-bold text-center ${
+                                    isCorrect ? 'text-green-500' : 'text-red-500'
+                                } mb-4`}>
+                                    {isCorrect ? "✅ Correct!" : "❌ Incorrect"}
+                                </h2>
+                                <p className="text-center text-gray-600 mb-6">
+                                    {isCorrect 
+                                        ? "Great job! Keep it up!" 
+                                        : `The correct answer was ${questions[currentQuestionIndex].answer}`
+                                    }
+                                </p>
+                                <button
+                                    onClick={currentQuestionIndex === questions.length - 1 ? () => setShowFinalResults(true) : handleNext}
+                                    className="w-full px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all"
+                                >
+                                    {currentQuestionIndex === questions.length - 1 ? "Show Results" : "Next Question →"}
+                                </button>
+                            </>
                         )}
-
-                        <button
-                            className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl hover:from-blue-600 hover:to-blue-700 transition-all transform hover:scale-105 w-full font-semibold shadow-md"
-                            onClick={handleNextQuestion}
-                        >
-                            {currentQuestionIndex < questions.length - 1
-                                ? "Next Question →"
-                                : "Finish Quiz"}
-                        </button>
                     </div>
                 </div>
             )}
