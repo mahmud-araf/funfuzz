@@ -33,7 +33,7 @@ public class UserController {
     private final UserService userService;
 
     public UserController(SimpleServiceFactory simpleServiceFactory) {
-        this.userService = (UserService) simpleServiceFactory.getService("User");
+        this.userService = simpleServiceFactory.getService(UserService.class);
     }
 
     @GetMapping("/all")

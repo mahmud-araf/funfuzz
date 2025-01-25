@@ -39,18 +39,10 @@ public class UserService implements BasicService {
     private final String ProfilePicDIR = "profile_pics";
     private final String[] ProfilePicExtension = {".jpg", ".jpeg", ".png"};
 
-    @Override
-    public String getServiceName() {
-        return "User";
-    }
-
-    @Cacheable("user-all")
-    public List<UserResponse> getAllUsers() 
-    {
+    @Cacheable(value = "users", key = "'all'")
+    public List<UserResponse> getAllUsers() {
         List<User> users = userRepository.findAll();
-
-        List<UserResponse>userResponses = new ArrayList<>();
-
+        List<UserResponse> userResponses = new ArrayList<>();
         for (User user : users) {
             UserResponse userResponse = modelMapper.map(user, UserResponse.class);
             userResponses.add(userResponse);
@@ -83,7 +75,7 @@ public class UserService implements BasicService {
             if(user.getDpURL() != null) {
                 fileSystemUtil.delete(user.getDpURL());
             }
-    
+
             fileSystemUtil.store(ProfilePicDIR, file, fileName);
             String url = ProfilePicDIR + "/" + fileName;
             user.setDpURL(url);
@@ -91,6 +83,7 @@ public class UserService implements BasicService {
         userRepository.save(user);
     }
 
+    @Cacheable(value = "users", key = "'current'")
     public UserResponse getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getPrincipal() instanceof User) {
@@ -100,6 +93,7 @@ public class UserService implements BasicService {
         return null;
     }
 
+    @CacheEvict(value = "users", allEntries = true)
     public void updateUser(UserUpdateRequest userUpdateRequest) throws NoSuchElementException {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getPrincipal() instanceof User) {
@@ -108,26 +102,21 @@ public class UserService implements BasicService {
             user.setPhone(userUpdateRequest.getPhone());
             user.setAddress(userUpdateRequest.getAddress());
             userRepository.save(user);
-        }
-        else{
+        } else {
             throw new NoSuchElementException("User not found");
         }
     }
 
-    @CacheEvict(value = "user-all", allEntries = true)
+    @CacheEvict(value = "users", allEntries = true)
     public AppResponse toggleBan(Long userId) throws NoSuchElementException {
-        User user = userRepository.findById(userId).orElseThrow(() -> new NoSuchElementException("User with id " + userId + " does not exist"));
+        User user = userRepository.findById(userId)
+            .orElseThrow(() -> new NoSuchElementException("User with id " + userId + " does not exist"));
         user.setBanned(!user.isBanned());
         userRepository.save(user);
 
-        if(user.isBanned())
-        {
-            return AppResponse.builder().type("success").message("User banned successfully").build();
-        }
-        else
-        {
-            return AppResponse.builder().type("success").message("User unbanned successfully").build();
-        }
+        return user.isBanned() 
+            ? AppResponse.builder().type("success").message("User banned successfully").build()
+            : AppResponse.builder().type("success").message("User unbanned successfully").build();
     }
 }
 

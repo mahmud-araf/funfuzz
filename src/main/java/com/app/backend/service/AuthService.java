@@ -47,11 +47,6 @@ public class AuthService implements BasicService {
     @Autowired
     private AuthenticationProvider authenticationProvider;
 
-    @Override
-    public String getServiceName() {
-        return "Auth";
-    }
-
     public SignInResponse signIn(SignInRequest signInRequest) throws Exception {
 
         authenticationProvider.authenticate(new UsernamePasswordAuthenticationToken(signInRequest.getEmail(), signInRequest.getPassword()));

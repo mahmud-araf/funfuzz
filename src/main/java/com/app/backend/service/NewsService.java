@@ -12,11 +12,6 @@ public class NewsService implements BasicService {
     @Autowired
     private NewsRepository newsRepository;
 
-    @Override
-    public String getServiceName() {
-        return "News";
-    }
-
     public List<News> getLatestNews() {
         return newsRepository.findLatest10News();
     }

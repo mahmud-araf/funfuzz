@@ -23,11 +23,18 @@ import com.app.backend.strategy.EasyMathQueryStrategy;
 import com.app.backend.strategy.MediumMathQueryStrategy;
 import com.app.backend.strategy.HardMathQueryStrategy;
 import com.app.backend.observer.NewsNotifier;
+
 @Service
 public class MathQueryService implements BasicService {
 
     private final Map<String, MathQueryStrategy> strategies = new HashMap<>();
     private final NewsNotifier newsNotifier;
+
+    @Autowired
+    private MathQueryRepository mathQueryRepository;
+
+    @Autowired
+    private ModelMapper modelMapper;
 
     public MathQueryService(EasyMathQueryStrategy easyStrategy, MediumMathQueryStrategy mediumStrategy,  HardMathQueryStrategy hardStrategy,
                           NewsNotifier newsNotifier) {
@@ -37,18 +44,7 @@ public class MathQueryService implements BasicService {
         this.newsNotifier = newsNotifier;
     }
 
-    @Autowired
-    private MathQueryRepository mathQueryRepository;
-
-    @Autowired
-    private ModelMapper modelMapper;
-
-    @Override
-    public String getServiceName() {
-        return "MathQuery";
-    }
-
-    @CacheEvict(value = "math-query", allEntries = true)
+    @CacheEvict(value = "math-queries", allEntries = true)
     public void createMathQuery(MathQueryRequest mathQueryRequest) throws Exception {
         MathQuery mathQuery = modelMapper.map(mathQueryRequest, MathQuery.class);
         mathQueryRepository.save(mathQuery);
@@ -56,62 +52,53 @@ public class MathQueryService implements BasicService {
         newsNotifier.onNewContent(mathQuery.getQuery(), "Math Query");
     }
 
-    @CacheEvict(value = "math-query", allEntries = true)
+    @CacheEvict(value = "math-queries", allEntries = true)
     public void updateMathQuery(Long id, MathQueryRequest mathQueryRequest) throws Exception {
-        MathQuery mathQuery = mathQueryRepository.findById(id).orElseThrow(() -> new Exception("MathQuery with id " + id + " does not exist."));
+        MathQuery mathQuery = mathQueryRepository.findById(id)
+            .orElseThrow(() -> new Exception("MathQuery with id " + id + " does not exist."));
         mathQuery.setQuery(mathQueryRequest.getQuery());
         mathQuery.setAnswer(mathQueryRequest.getAnswer());
         mathQuery.setType(mathQueryRequest.getType());
         mathQueryRepository.save(mathQuery);
     }
     
-    @Cacheable(value = "math-query", key = "#type")    
+    @Cacheable(value = "math-queries", key = "#type")    
     public List<MathQueryResponse> getMathQueries(String type) {
-        
-        if(type.equals("all"))
-        {
-           List<MathQuery> mathQueries = mathQueryRepository.findAll();
-
-           Random random = new Random();
-
-        return mathQueries.stream().map(mathQuery -> {
-            String answer = mathQuery.getAnswer();
-            int answerValue = Integer.parseInt(answer);
-            String[] options = new String[4];
-            int correctOptionIndex = random.nextInt(4);
-            ArrayList<Integer> randomValues = new ArrayList<Integer>(4);
-            for (int i = 0; i < 4; i++) {
-                if (i == correctOptionIndex) {
-                    options[i] = String.valueOf(answerValue);
-                } else {
-                    int randomValue;
-                    do {
-                        randomValue = answerValue + random.nextInt(11) - 5; 
-                    } while (randomValue == answerValue || randomValues.contains(randomValue));
-                    options[i] = String.valueOf(randomValue);
-                    randomValues.add(randomValue);
+        if(type.equals("all")) {
+            List<MathQuery> mathQueries = mathQueryRepository.findAll();
+            Random random = new Random();
+            return mathQueries.stream().map(mathQuery -> {
+                String answer = mathQuery.getAnswer();
+                int answerValue = Integer.parseInt(answer);
+                String[] options = new String[4];
+                int correctOptionIndex = random.nextInt(4);
+                ArrayList<Integer> randomValues = new ArrayList<Integer>(4);
+                for (int i = 0; i < 4; i++) {
+                    if (i == correctOptionIndex) {
+                        options[i] = String.valueOf(answerValue);
+                    } else {
+                        int randomValue;
+                        do {
+                            randomValue = answerValue + random.nextInt(11) - 5; 
+                        } while (randomValue == answerValue || randomValues.contains(randomValue));
+                        options[i] = String.valueOf(randomValue);
+                        randomValues.add(randomValue);
+                    }
                 }
-            }
-            return new MathQueryResponse(
-                    mathQuery.getId(),
-                    mathQuery.getQuery(),
-                    answer,
-                    mathQuery.getType(),
-                    options);
-        }).collect(Collectors.toList());
-
+                return new MathQueryResponse(
+                        mathQuery.getId(),
+                        mathQuery.getQuery(),
+                        answer,
+                        mathQuery.getType(),
+                        options);
+            }).collect(Collectors.toList());
+        } else {
+            return getQueriesByDifficulty(type);
         }
-        else
-        {
-            List<MathQueryResponse> mathQueriesResponse = getQueriesByDifficulty(type);
-            return mathQueriesResponse;
-        }
-
-        
     }
 
     @Transactional
-    @CacheEvict(value = "math-query", allEntries = true)
+    @CacheEvict(value = "math-queries", allEntries = true)
     public void deleteMathQuery(Long id) throws Exception {
         if (mathQueryRepository.existsById(id)) {
             mathQueryRepository.deleteById(id);

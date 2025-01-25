@@ -5,26 +5,38 @@ import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 
-
+import org.springframework.aop.support.AopUtils;
 import org.springframework.stereotype.Component;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Component
 public class SimpleServiceFactory {
-
-    private final Map<String, BasicService> serviceMap = new HashMap<>();
-
+    private static final Logger logger = LoggerFactory.getLogger("Factory Logger");
+    private final Map<Class<?>, BasicService> serviceMap = new HashMap<>();
 
     public SimpleServiceFactory(List<BasicService> services) {
+        logger.info("Initializing SimpleServiceFactory with {} services", services.size());
         for (BasicService service : services) {
-            serviceMap.put(service.getServiceName(), service);
+            Class<?> serviceClass = AopUtils.getTargetClass(service);
+            logger.info("Registering service: {} (Actual class: {})", 
+                serviceClass.getSimpleName(), 
+                service.getClass().getSimpleName());
+            serviceMap.put(serviceClass, service);
         }
     }
 
-    public BasicService getService(String serviceName) throws NoSuchElementException {
-        if (!serviceMap.containsKey(serviceName)) {
-            throw new NoSuchElementException("Service not found: " + serviceName);
+    @SuppressWarnings("unchecked")
+    public <T extends BasicService> T getService(Class<T> serviceClass) throws NoSuchElementException {
+        logger.debug("Requesting service of type: {}", serviceClass.getSimpleName());
+        if (!serviceMap.containsKey(serviceClass)) {
+            logger.error("Service not found: {}. Available services: {}", 
+                serviceClass.getSimpleName(), 
+                serviceMap.keySet().stream()
+                    .map(Class::getSimpleName)
+                    .toList());
+            throw new NoSuchElementException("Service not found: " + serviceClass.getSimpleName());
         }
-        return serviceMap.get(serviceName);
+        return (T) serviceMap.get(serviceClass);
     }
-
 }

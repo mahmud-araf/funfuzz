@@ -29,73 +29,70 @@ public class StoryTellingService implements BasicService {
     @Autowired
     private ModelMapper modelMapper;
 
-    @Override
-    public String getServiceName() {
-        return "StoryTelling";
-    }
-
     @CacheEvict(value = "stories", allEntries = true)
     public StoryResponse createStory(StoryRequest storyRequest) {
-        Story story  = modelMapper.map(storyRequest, Story.class);  
-        story = storyRepository.save(story);
-
+        Story story = modelMapper.map(storyRequest, Story.class);
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getPrincipal() instanceof User) {
             User user = (User) authentication.getPrincipal();
             story.setUser(user);
         }
-        
         story = storyRepository.save(story);
-
         return modelMapper.map(story, StoryResponse.class);
     }
 
-    @CacheEvict(value = "stories", allEntries = true)
+    @CacheEvict(value = "stories", key = "#storyId")
     public void updateImagesToStory(Long storyId, StoryImagesRequest storyImagesRequest) throws NoSuchElementException {
-        Story story = storyRepository.findById(storyId).orElseThrow(()-> new NoSuchElementException("Story with"+storyId+"does not exist") );
-        List<StoryImage> storyImages = storyImagesRequest.getImage_urls().stream().map(imageUrl -> {
-            StoryImage storyImage = new StoryImage();
-            storyImage.setImage_url(imageUrl);
-            storyImage.setStory(story);
-            return storyImage;
-        }).toList();
+        Story story = storyRepository.findById(storyId)
+            .orElseThrow(() -> new NoSuchElementException("Story with " + storyId + " does not exist"));
+        List<StoryImage> storyImages = storyImagesRequest.getImage_urls().stream()
+            .map(imageUrl -> {
+                StoryImage storyImage = new StoryImage();
+                storyImage.setImage_url(imageUrl);
+                storyImage.setStory(story);
+                return storyImage;
+            }).toList();
         story.getImages().addAll(storyImages);
         storyRepository.save(story);
     }
 
-    @CacheEvict(value = "stories", allEntries = true)
+    @CacheEvict(value = "stories", key = "#storyId")
     public void updateAudioToStory(Long storyId, String audioUrl) throws NoSuchElementException {
-        Story story = storyRepository.findById(storyId).orElseThrow(()-> new NoSuchElementException("Story with"+storyId+"does not exist") );
+        Story story = storyRepository.findById(storyId)
+            .orElseThrow(() -> new NoSuchElementException("Story with " + storyId + " does not exist"));
         story.setAudio_url(audioUrl);
         storyRepository.save(story);
     }
 
-    @CacheEvict(value = "stories", allEntries = true)
+    @CacheEvict(value = "stories", key = "#storyId")
     public void updateVideoToStory(Long storyId, String videoUrl) throws NoSuchElementException {
-        Story story = storyRepository.findById(storyId).orElseThrow(()-> new NoSuchElementException("Story with"+storyId+"does not exist") );
+        Story story = storyRepository.findById(storyId)
+            .orElseThrow(() -> new NoSuchElementException("Story with " + storyId + " does not exist"));
         story.setVideo_url(videoUrl);
         storyRepository.save(story);
     }
 
-    @CacheEvict(value = "stories", allEntries = true)
+    @CacheEvict(value = "stories", key = "#storyId")
     public void updatePdfToStory(Long storyId, String pdfUrl) throws NoSuchElementException {
-        Story story = storyRepository.findById(storyId).orElseThrow(()-> new NoSuchElementException("Story with"+storyId+"does not exist") );
+        Story story = storyRepository.findById(storyId)
+            .orElseThrow(() -> new NoSuchElementException("Story with " + storyId + " does not exist"));
         story.setPdf_url(pdfUrl);
         storyRepository.save(story);
     }
 
     @Cacheable(value = "stories", key = "#id")
     public StoryResponse getStory(Long id) {
-        Story story = storyRepository.findById(id).orElseThrow(()-> new NoSuchElementException("Story with"+id+"does not exist") );
-        StoryResponse storyResponse = modelMapper.map(story, StoryResponse.class);  
-        return storyResponse;
+        Story story = storyRepository.findById(id)
+            .orElseThrow(() -> new NoSuchElementException("Story with " + id + " does not exist"));
+        return modelMapper.map(story, StoryResponse.class);
     }
 
     @Cacheable(value = "stories", key = "'all'")
     public List<StoryResponse> getAllStories() {
         List<Story> stories = storyRepository.findAll();
-        List<StoryResponse> storyResponses = stories.stream().map(story -> modelMapper.map(story, StoryResponse.class)).toList();
-        return storyResponses;
+        return stories.stream()
+            .map(story -> modelMapper.map(story, StoryResponse.class))
+            .toList();
     }
 
     @Transactional(readOnly = true)
@@ -109,13 +106,14 @@ public class StoryTellingService implements BasicService {
         if (user == null) {
             throw new NoSuchElementException("User not authenticated");
         }
-    
+
         List<Story> stories = storyRepository.findByUserId(user.getId());
-        List<StoryResponse> storyResponses = stories.stream()
+        return stories.stream()
             .map(story -> modelMapper.map(story, StoryResponse.class))
             .toList();
-        return storyResponses;
     }
+
+    
 
     @Transactional
     @CacheEvict(value = "stories", allEntries = true)
@@ -123,9 +121,10 @@ public class StoryTellingService implements BasicService {
         storyRepository.deleteById(id);
     }
 
-    @CacheEvict(value = "stories", allEntries = true)
+    @CacheEvict(value = "stories", key = "#storyId")
     public void deleteStoryImage(Long storyId) {
-        Story story = storyRepository.findById(storyId).orElseThrow(()-> new NoSuchElementException("Story with"+storyId+"does not exist") );
+        Story story = storyRepository.findById(storyId)
+            .orElseThrow(() -> new NoSuchElementException("Story with " + storyId + " does not exist"));
         story.setImages(null);
         storyRepository.save(story);
     }

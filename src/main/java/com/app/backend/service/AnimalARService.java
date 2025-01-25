@@ -37,12 +37,6 @@ public class AnimalARService implements BasicService {
     private final String ModelDIR = "ar_models";
     private final String ModelExtension = ".glb";
 
-    @Override
-    public String getServiceName() {
-        return "AnimalAR";
-
-    }
-
     @SuppressWarnings("null")
     public void createAnimalAR(String name, MultipartFile file ) throws IllegalStateException, IOException
     {

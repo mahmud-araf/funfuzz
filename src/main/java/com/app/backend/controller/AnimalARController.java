@@ -35,7 +35,7 @@ public class AnimalARController {
 
 
     public AnimalARController(SimpleServiceFactory simpleServiceFactory) {
-        this.animalARService = (AnimalARService) simpleServiceFactory.getService("AnimalAR");
+        this.animalARService = simpleServiceFactory.getService(AnimalARService.class);
     }
 
     @PostMapping(path = "/animal-ar", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

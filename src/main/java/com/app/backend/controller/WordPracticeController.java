@@ -33,7 +33,7 @@ public class WordPracticeController {
 
    public WordPracticeController(SimpleServiceFactory simpleServiceFactory)
    {
-    this.workPracticeService = (WorkPracticeService) simpleServiceFactory.getService("WorkPractice");
+    this.workPracticeService = simpleServiceFactory.getService(WorkPracticeService.class);
    }
 
 

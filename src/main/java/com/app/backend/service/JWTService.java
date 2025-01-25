@@ -25,11 +25,6 @@ public class JWTService implements BasicService {
     @Value("${application.security.jwt.refresh-token.expiration}")
     private long refreshExpiration;
 
-    @Override
-    public String getServiceName() {
-        return "JWT";
-    }
-
     public String extractEmail(String token){
         try
         {

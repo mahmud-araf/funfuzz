@@ -22,7 +22,7 @@ public class StoryTellingController {
     private final StoryTellingService storyTellingService;
 
     public StoryTellingController(SimpleServiceFactory simpleServiceFactory) {
-        this.storyTellingService = (StoryTellingService) simpleServiceFactory.getService("StoryTelling");
+        this.storyTellingService = simpleServiceFactory.getService(StoryTellingService.class);
     }
 
     @PostMapping("/story-telling")

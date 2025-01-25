@@ -1,6 +1,5 @@
 package com.app.backend.controller;
 
-
 import com.app.backend.dto.request.ChangePasswordRequest;
 import com.app.backend.dto.request.ResetPasswordRequest;
 import com.app.backend.dto.request.ResetPasswordCodeRequest;
@@ -30,10 +29,9 @@ public class AuthController {
     private final AuthService authService;
 
     public AuthController(SimpleServiceFactory simpleServiceFactory) {
-        this.authService = (AuthService) simpleServiceFactory.getService("Auth");
+        this.authService = simpleServiceFactory.getService(AuthService.class);
     }
 
-   
     @PostMapping("/token")
     public ResponseEntity<?> getToken(@RequestParam String username, @RequestParam String password) {
         try {
@@ -155,8 +153,5 @@ public class AuthController {
                     HttpStatus.BAD_REQUEST);
         }
     }
-
-   
-
 
 }

@@ -19,9 +19,8 @@ public class MathQueryController {
 
     private final MathQueryService mathQueryService;
 
-
     public MathQueryController(SimpleServiceFactory simpleServiceFactory) {
-        this.mathQueryService = (MathQueryService) simpleServiceFactory.getService("MathQuery");
+        this.mathQueryService = simpleServiceFactory.getService(MathQueryService.class);
     }
 
     @PostMapping("/math-quiz")
