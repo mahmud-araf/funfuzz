@@ -10,10 +10,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+
 import com.app.backend.dto.response.AnimalARResponse;
 import com.app.backend.model.AnimalAR;
 import com.app.backend.repo.AnimalARRepository;
 import com.app.backend.util.FileSystemUtil;
+
+
 import com.app.backend.observer.NewsNotifier;
 @Service
 public class AnimalARService implements BasicService {
@@ -38,6 +43,7 @@ public class AnimalARService implements BasicService {
     private final String ModelExtension = ".glb";
 
     @SuppressWarnings("null")
+    @CacheEvict(value = "animal-ars", allEntries = true)
     public void createAnimalAR(String name, MultipartFile file ) throws IllegalStateException, IOException
     {
         if(file == null || file.getOriginalFilename() == null || !file.getOriginalFilename().endsWith(ModelExtension)) {
@@ -60,6 +66,7 @@ public class AnimalARService implements BasicService {
     }
 
     @SuppressWarnings("null")
+    @CacheEvict(value = "animal-ars", key = "#id")
     public void updateAnimalAR(Long id, String name, MultipartFile file) throws NoSuchElementException, IOException
     {
         AnimalAR animalAR = animalARRepository.findById(id).orElseThrow(() -> new NoSuchElementException("AnimalAR with id " + id + " does not exist"));
@@ -83,6 +90,7 @@ public class AnimalARService implements BasicService {
         animalARRepository.save(animalAR);
     }
 
+    @Cacheable(value = "animal-ars", key = "#id")
     public AnimalARResponse getAnimalAR(Long id) throws NoSuchElementException
     {
         AnimalAR animalAR = animalARRepository.findById(id).orElseThrow(() -> new NoSuchElementException("AnimalAR with id " + id + " does not exist"));
@@ -90,6 +98,7 @@ public class AnimalARService implements BasicService {
         return modelMapper.map(animalAR, AnimalARResponse.class);  
     }
 
+    @Cacheable(value = "animal-ars", key = "'all'")
     public List<AnimalARResponse> getAllAnimalARs() throws IllegalStateException
     {
         List<AnimalAR> animalARs = animalARRepository.findAll();
@@ -101,6 +110,7 @@ public class AnimalARService implements BasicService {
         return animalARs.stream().map(animalAR -> modelMapper.map(animalAR, AnimalARResponse.class)).collect(Collectors.toList());
     }
 
+    @CacheEvict(value = "animal-ars", key = "#id")
     public void deleteAnimalAR(Long id) throws IOException, NoSuchElementException
     {
         AnimalAR animalAR = animalARRepository.findById(id).orElseThrow(() -> new NoSuchElementException("AnimalAR with id " + id + " does not exist"));
