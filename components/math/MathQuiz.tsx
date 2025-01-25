@@ -82,7 +82,7 @@ export default function MathQuiz() {
     const currentQuestion = questions[currentQuestionIndex];
 
     return (
-        <div className="flex flex-col min-h-screen p-4 md:p-8 bg-gradient-to-br from-blue-50 to-purple-50 justify-center items-center mt-14">
+        <div className="flex flex-col min-h-screen p-4 md:p-8 bg-gradient-to-br from-blue-50 to-purple-50 justify-center items-center mt-4 md:mt-20">
             <div className="question-container bg-white p-8 shadow-xl rounded-2xl transform transition-all duration-500 hover:scale-102 w-full max-w-md md:max-w-lg border border-gray-100">
                 <div className="mb-6">
                     <div className="w-full bg-gray-200 rounded-full h-2">

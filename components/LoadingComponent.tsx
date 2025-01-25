@@ -12,7 +12,7 @@ export default function LoadingComponent() {
 
     const { theme } = useTheme();
     return (
-        <div className="w-full h-screen m-4 flex flex-col justify-center items-center">
+        <div className="max-w-full h-screen m-4 flex flex-col justify-center items-center overflow-x-hidden">
             <Lottie className="w-1/2 h-1/2" animationData={theme === 'admin' ? admin_animation : theme === 'girl' ? girl_animation : boy_animation} />
         </div>
     );

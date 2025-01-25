@@ -204,8 +204,8 @@ export default function WordPractice() {
         "#FF0000", // Red
         "#0000FF", // Blue
         "#008000", // Green
-        "#800080", // Purple
-        "#FFA500", // Orange
+        "#FF69B4", // Pink
+        "#FF6B2B", // Orange
     ];
 
     // Get current radius and color based on tool
@@ -294,8 +294,8 @@ export default function WordPractice() {
     };
 
     return (
-        <div className="flex flex-col min-h-screen p-4 md:p-8 bg-gradient-to-br from-blue-50 to-purple-50 justify-center items-center mt-20">
-            <div className="w-full max-w-4xl bg-white p-6 rounded-2xl shadow-xl">
+        <div className="flex flex-col min-h-screen p-2 md:p-8 bg-gradient-to-br from-blue-50 to-purple-50 justify-center items-center mt-6 md:mt-20">
+            <div className="w-full max-w-4xl bg-white p-4 md:p-6 rounded-2xl shadow-xl">
                 {/* Progress Bar */}
                 <div className="mb-3">
                     <div className="w-full bg-gray-200 rounded-full h-2">
@@ -317,17 +317,17 @@ export default function WordPractice() {
                 </div>
 
                 {/* Drawing Canvas */}
-                <div className="mt-6 flex gap-4">
+                <div className="mt-6 flex flex-col md:flex-row gap-4">
                     {/* Tools Panel */}
-                    <div className="flex flex-col gap-4 p-4 bg-gray-50 rounded-xl">
+                    <div className="flex flex-wrap md:flex-col gap-2 p-3 md:p-4 bg-gray-50 rounded-xl w-full md:w-auto">
                         {/* Color Picker */}
-                        <div className="flex flex-col gap-2">
-                            <p className="text-sm font-medium text-gray-600">Colors</p>
-                            <div className="grid grid-cols-2 gap-2">
+                        <div className="flex-shrink-0 w-auto md:w-full">
+                            <p className="text-xs md:text-sm font-medium text-gray-600">Colors</p>
+                            <div className="flex md:grid md:grid-cols-2 gap-1 md:gap-2 min-w-[180px]">
                                 {colors.map((color) => (
                                     <button
                                         key={color}
-                                        className={`w-8 h-8 rounded-full border-2 ${
+                                        className={`w-6 h-6 md:w-8 md:h-8 rounded-full border-2 flex-shrink-0 ${
                                             brushColor === color && !isEraser
                                                 ? "border-blue-500"
                                                 : "border-gray-200"
@@ -343,11 +343,11 @@ export default function WordPractice() {
                         </div>
 
                         {/* Tools */}
-                        <div className="flex flex-col gap-2">
-                            <div className="flex flex-col gap-1">
+                        <div className="flex flex-wrap md:flex-col gap-1 md:gap-2">
+                            <div className="flex flex-wrap gap-1 md:flex-col">
                                 <button
                                     onClick={handleDraw}
-                                    className={`px-3 py-2 rounded-lg text-sm ${
+                                    className={`px-2 md:px-3 py-1.5 md:py-2 rounded-lg text-xs md:text-sm ${
                                         !isEraser
                                             ? "bg-blue-500 text-white"
                                             : "bg-gray-200 text-gray-700"
@@ -355,25 +355,9 @@ export default function WordPractice() {
                                 >
                                     ✏️ Pen
                                 </button>
-                                {!isEraser && (
-                                    <div className="flex flex-col gap-1 px-2">
-                                        <p className="text-xs text-gray-500">Pen Size: {brushRadius}</p>
-                                        <input
-                                            type="range"
-                                            min="1"
-                                            max="8"
-                                            value={brushRadius}
-                                            onChange={(e) => setBrushRadius(Number(e.target.value))}
-                                            className="w-full"
-                                        />
-                                    </div>
-                                )}
-                            </div>
-
-                            <div className="flex flex-col gap-1">
                                 <button
                                     onClick={handleErase}
-                                    className={`px-3 py-2 rounded-lg text-sm flex items-center justify-center gap-2 ${
+                                    className={`px-2 md:px-3 py-1.5 md:py-2 rounded-lg text-xs md:text-sm ${
                                         isEraser
                                             ? "bg-blue-500 text-white"
                                             : "bg-gray-200 text-gray-700"
@@ -381,46 +365,63 @@ export default function WordPractice() {
                                 >
                                     🧹 Eraser
                                 </button>
-                                {isEraser && (
-                                    <div className="flex flex-col gap-1 px-2">
-                                        <p className="text-xs text-gray-500">Eraser Size: {eraserRadius}</p>
-                                        <input
-                                            type="range"
-                                            min="1"
-                                            max="5"
-                                            value={eraserRadius}
-                                            onChange={(e) => setEraserRadius(Number(e.target.value))}
-                                            className="w-full"
-                                        />
-                                    </div>
-                                )}
                             </div>
+                            <div className="flex flex-wrap gap-1 md:flex-col">
+                                <button
+                                    onClick={handleUndo}
+                                    className="px-2 md:px-3 py-1.5 md:py-2 bg-gray-200 text-gray-700 rounded-lg text-xs md:text-sm"
+                                >
+                                    ↩️ Undo
+                                </button>
+                                <button
+                                    onClick={handleRedo}
+                                    className="px-2 md:px-3 py-1.5 md:py-2 bg-gray-200 text-gray-700 rounded-lg text-xs md:text-sm"
+                                >
+                                    ↪️ Redo
+                                </button>
+                                <button
+                                    onClick={handleClear}
+                                    className="px-2 md:px-3 py-1.5 md:py-2 bg-gray-200 text-gray-700 rounded-lg text-xs md:text-sm"
+                                >
+                                    🗑️ Clear
+                                </button>
+                            </div>
+                        </div>
 
-                            <button
-                                onClick={handleUndo}
-                                className="px-3 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm"
-                            >
-                                ↩️ Undo
-                            </button>
-                            <button
-                                onClick={handleRedo}
-                                className="px-3 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm"
-                            >
-                                ↪️ Redo
-                            </button>
-                            <button
-                                onClick={handleClear}
-                                className="px-3 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm"
-                            >
-                                🗑️ Clear
-                            </button>
+                        {/* Size Controls */}
+                        <div className="flex-shrink-0 w-[120px] md:w-full">
+                            {!isEraser ? (
+                                <div className="flex flex-col gap-1">
+                                    <p className="text-xs text-gray-500">Pen: {brushRadius}</p>
+                                    <input
+                                        type="range"
+                                        min="1"
+                                        max="8"
+                                        value={brushRadius}
+                                        onChange={(e) => setBrushRadius(Number(e.target.value))}
+                                        className="w-full h-1 md:h-2"
+                                    />
+                                </div>
+                            ) : (
+                                <div className="flex flex-col gap-1">
+                                    <p className="text-xs text-gray-500">Eraser: {eraserRadius}</p>
+                                    <input
+                                        type="range"
+                                        min="1"
+                                        max="5"
+                                        value={eraserRadius}
+                                        onChange={(e) => setEraserRadius(Number(e.target.value))}
+                                        className="w-full h-1 md:h-2"
+                                    />
+                                </div>
+                            )}
                         </div>
                     </div>
 
                     {/* Canvas */}
                     <div 
                         ref={canvasContainerRef}
-                        className="flex-1 border-2 border-gray-200 rounded-xl overflow-hidden relative"
+                        className="w-full aspect-[2/1] md:h-[400px] border-2 border-gray-200 rounded-xl overflow-hidden relative"
                         onMouseMove={handleMouseMove}
                         onMouseLeave={handleMouseLeave}
                     >
@@ -428,33 +429,13 @@ export default function WordPractice() {
                             ref={canvasRef}
                             brushRadius={getCurrentRadius()}
                             brushColor={getCurrentColor()}
-                            canvasWidth={800}
-                            canvasHeight={400}
-                            className="bg-white"
+                            canvasWidth={canvasContainerRef.current?.offsetWidth || 300}
+                            canvasHeight={canvasContainerRef.current?.offsetHeight || 150}
+                            className="bg-white w-full h-full"
                             lazyRadius={0}
                             hideGrid={true}
                             style={getCanvasStyle()}
-                            onChange={(newDrawing) => {
-                                if (historyIndex >= 0) {
-                                    setDrawingHistory(prev => [...prev, newDrawing.getSaveData()]);
-                                    setHistoryIndex(prev => prev + 1);
-                                }
-                            }}
                         />
-                        {/* Eraser cursor circle */}
-                        {isEraser && (
-                            <div
-                                className="pointer-events-none absolute border-2 border-gray-400 rounded-full transition-all duration-75 ease-linear"
-                                style={{
-                                    width: eraserRadius * 4,
-                                    height: eraserRadius * 4,
-                                    left: mousePos.x - (eraserRadius * 2),
-                                    top: mousePos.y - (eraserRadius * 2),
-                                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                                    boxShadow: '0 0 0 1px rgba(0, 0, 0, 0.1)'
-                                }}
-                            />
-                        )}
                     </div>
                 </div>
 
