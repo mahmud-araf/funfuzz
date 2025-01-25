@@ -31,9 +31,10 @@ export default function AddMathQuery({ onSuccess, onCancel }: AddMathQueryProps)
       return;
     }
 
-    try {
-      setLoading(true);
-      await createMath(formData);
+    setLoading(true);
+    const data = await createMath(formData);
+    
+    if (data.type == "success") {
       toast.success("Math query added successfully", {
         position: "bottom-right",
         autoClose: 3000,
@@ -41,14 +42,16 @@ export default function AddMathQuery({ onSuccess, onCancel }: AddMathQueryProps)
       setTimeout(() => {
         onSuccess();
       }, 2000);
-    } catch {
-      toast.error("Failed to add math query", {
+    }
+    else if (data.type == "error") {
+      toast.error(data.message, {
         position: "bottom-right",
         autoClose: 3000,
       });
-    } finally {
-      setLoading(false);
     }
+  
+    setLoading(false);
+    
   };
 
   return (

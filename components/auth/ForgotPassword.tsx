@@ -81,6 +81,9 @@ export default function ForgotPassword() {
                         autoClose: 3000,
                     }
                 );
+
+                setIsDialogOpen(false);
+
                 setTimeout(()=>{
                     router.push(`/reset_password?email=${email}`);
                 },3000)
@@ -125,7 +128,7 @@ export default function ForgotPassword() {
                     Enter your email address & name to reset your password
                 </p>
 
-                <form className="space-y-6">
+                <div className="space-y-6">
                     <div className="transform hover:scale-[1.02] transition-all duration-300">
                         <label className="block text-[var(--sec-bg)] font-semibold mb-2">
                             Email
@@ -152,19 +155,21 @@ export default function ForgotPassword() {
 
                     <div className="flex justify-between gap-4 mt-8">
                         <Button
+                            type="button"
                             onClick={() => router.push("/signin")}
                             className="flex-1 border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-red-500 hover:text-white text-md px-4 py-2 rounded-lg transform hover:scale-105 duration-300"
                         >
                             Back
                         </Button>
                         <Button
-                            onClick={forgetPasswordHandler}
+                            type="button"
+                            onClick={() => forgetPasswordHandler()}
                             className="flex-1 border-2 border-[var(--button-1)] text-[var(--button-1)] font-bold bg-transparent hover:bg-[var(--button-1)] hover:text-white text-md px-4 py-2 rounded-lg transform hover:scale-105 duration-300"
                         >
                             Send Code
                         </Button>
                     </div>
-                </form>
+                </div>
 
                 <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                     <DialogTrigger asChild>

@@ -31,46 +31,35 @@ const useWord = () => {
 
     const addWord = async (wordRequest: Word_Request) => {
         const token = localStorage.getItem("token");
-        try {
-            const res = await fetch(`${ENDPOINT}/word-practice`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `${token}`
-                },
-                body: JSON.stringify(wordRequest),
-            });
-            if (res.status !== 201) {
-                throw new Error('Failed to add word');
-            }
-            const data = await res.json();
-            return data;
-        } catch (error) {
-            console.error("Error in addWord:", error);
-            throw error;
-        }
+
+        const res = await fetch(`${ENDPOINT}/word-practice`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `${token}`
+            },
+            body: JSON.stringify(wordRequest),
+        });
+        const data = await res.json();
+        return data;
+      
     };
 
     const updateWord = async (id: number, wordRequest: Word_Request) => {
         const token = localStorage.getItem("token");
-        try {
-            const res = await fetch(`${ENDPOINT}/word-practice/${id}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `${token}`,
-                },
-                body: JSON.stringify(wordRequest),
-            });
-            if (!res.ok) {
-                throw new Error('Failed to update word');
-            }
-            const data = await res.json();
-            return data;
-        } catch (error) {
-            console.error("Error in updateWord:", error);
-            throw error;
-        }
+
+        const res = await fetch(`${ENDPOINT}/word-practice/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `${token}`,
+            },
+            body: JSON.stringify(wordRequest),
+        });
+
+        const data = await res.json();
+        return data;
+
     };
 
     const deleteWord = async (id: number) => {

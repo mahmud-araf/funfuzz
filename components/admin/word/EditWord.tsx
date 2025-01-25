@@ -22,11 +22,15 @@ export default function EditWord({ word, onSuccess, onCancel }: EditWordProps) {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        try {
-            await updateWord(word.id, formData);
+        const data = await updateWord(word.id, formData);
+        if (data.type == "success") {
             onSuccess();
-        } catch {
-            toast.error("Failed to update word");
+        }
+        else if (data.type == "error") {
+            toast.error(data.message, {
+                position: "bottom-right",
+                autoClose: 3000,
+            });
         }
     };
 

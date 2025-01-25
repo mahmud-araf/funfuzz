@@ -28,7 +28,9 @@ export default function RootLayout({
               <SignIn_ContextProvider>
                 <Suspense fallback={<div>Loading...</div>}>
                   <NavBar />
-                  {children}
+                  <div className="max-w-full min-h-screen">
+                    {children}
+                  </div>
                   <Footer />
                 </Suspense>
               </SignIn_ContextProvider>

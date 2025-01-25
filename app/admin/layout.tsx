@@ -27,5 +27,5 @@ export default function AdminLayout({
     }
   },[pathName, router])
 
-  return <>{children}</>;
+  return <div className="max-w-full min-h-screen">{children}</div>;
 } 

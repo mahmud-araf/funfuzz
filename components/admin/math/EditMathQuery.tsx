@@ -32,24 +32,24 @@ export default function EditMathQuery({ query, onSuccess, onCancel }: EditMathQu
       return;
     }
 
-    try {
       setLoading(true);
-      await updateMath(query.id, formData);
-      toast.success("Math query updated successfully", {
-        position: "bottom-right",
-        autoClose: 3000,
-      });
+      const data = await updateMath(query.id, formData);
+      if (data.type == "success") {
+        toast.success("Math query updated successfully", {
+          position: "bottom-right",
+          autoClose: 3000,
+        });
       setTimeout(() => {
         onSuccess();
-      }, 2000);
-    } catch {
-      toast.error("Failed to update math query", {
-        position: "bottom-right",
-        autoClose: 3000,
-      });
-    } finally {
-      setLoading(false);
-    }
+        }, 2000);
+      }
+      else if (data.type == "error") {
+        toast.error(data.message, {
+          position: "bottom-right",
+          autoClose: 3000,
+        });
+      }
+    setLoading(false);
   };
 
   return (

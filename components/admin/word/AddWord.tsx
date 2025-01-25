@@ -21,11 +21,15 @@ export default function AddWord({ onSuccess, onCancel }: AddWordProps) {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        try {
-            await addWord(formData);
+        const data = await addWord(formData);
+        if (data.type == "success") {
             onSuccess();
-        } catch {
-            toast.error("Failed to add word");
+        }
+        else if (data.type == "error") {
+            toast.error(data.message, {
+                position: "bottom-right",
+                autoClose: 3000,
+            });
         }
     };
 

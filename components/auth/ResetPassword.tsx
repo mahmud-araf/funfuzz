@@ -95,7 +95,7 @@ export default function ResetPassword() {
                     </h2>
                 </div>
 
-                <form className="space-y-6">
+                <div className="space-y-6">
                     <div className="transform hover:scale-[1.02] transition-all duration-300">
                         <label className="block text-[var(--sec-bg)] font-semibold mb-2">
                             New Password
@@ -134,7 +134,7 @@ export default function ResetPassword() {
                             Reset Password
                         </Button>
                     </div>
-                </form>
+                </div>
             </div>
             <ToastContainer />
         </div>

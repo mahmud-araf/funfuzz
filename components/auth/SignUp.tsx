@@ -127,7 +127,7 @@ export default function SignUp() {
                     Already have an account?{" "}
                     <Button
                         variant="link"
-                        className="text-[var(--button-1)] hover:text-[var(--button-2)] font-semibold"
+                        className="text-[var(--button-1)]  font-semibold"
                         onClick={() => router.push("/signin")}
                     >
                         Sign in

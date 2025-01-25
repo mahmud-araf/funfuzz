@@ -22,43 +22,32 @@ const useMath = () => {
     };
 
     const createMath = async (mathQuery: MathQuiz_Request) => {
-        try {
-            const res = await fetch(`${ENDPOINT}/math-quiz`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(mathQuery),
-            });
-            if (!res.ok) {
-                throw new Error('Failed to create math quiz');
-            }
-            const data = await res.json();
-            return data;
-        } catch (error) {
-            console.error("Error in createMath:", error);
-            throw error;
-        }
+        const res = await fetch(`${ENDPOINT}/math-quiz`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(mathQuery),
+        });
+
+        const data = await res.json();
+        return data;
+
     };
 
     const updateMath = async (id: number, mathQuery: MathQuiz_Request) => {
-        try {
-            const res = await fetch(`${ENDPOINT}/math-quiz/${id}`, {
-                method: 'PUT',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(mathQuery),
-            });
-            if (!res.ok) {
-                throw new Error('Failed to update math quiz');
-            }
-            const data = await res.json();
-            return data;
-        } catch (error) {
-            console.error("Error in updateMath:", error);
-            throw error;
-        }
+       
+        const res = await fetch(`${ENDPOINT}/math-quiz/${id}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(mathQuery),
+        });
+        
+        const data = await res.json();
+        return data;
+      
     };
 
     const deleteMath = async (id: number) => {

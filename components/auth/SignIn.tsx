@@ -67,7 +67,7 @@ export default function SignIn() {
   }, []);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4 mt-10">
+    <div className="max-w-full min-h-screen flex items-center justify-center bg-[var(--third-bg)] p-4 mt-10">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl p-8 transform hover:scale-[1.01] transition-all duration-300">
         <h2
           className={`${sriracha.className} text-3xl font-bold text-center text-[var(--sec-bg)] mb-6 border-b-2 border-[var(--button-2)] pb-2`}

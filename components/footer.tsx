@@ -23,7 +23,7 @@ export default function Footer() {
 
     return (
         <footer
-            className={`shadow-lg mt-5 rounded-t-3xl border-t-2 ${
+            className={`shadow-lg rounded-t-3xl border-t-2 ${
                 isAdmin
                     ? "bg-[var(--admin-bg-primary)] border-[var(--admin-border)]"
                     : "bg-gradient-to-r from-[var(--footer-1)] to-[var(--footer-2)] border-[var(--sec-bg)]"
