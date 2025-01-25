@@ -1,7 +1,10 @@
-// @ts-nocheck
+/* eslint-disable @typescript-eslint/no-namespace */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, CSSProperties } from "react";
 import { open_sans } from "@/lib/font";
 import { useSearchParams, useRouter } from "next/navigation";
 import useWord from "@/hooks/useWord";
@@ -12,16 +15,33 @@ import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { analyzeHandwriting } from "@/lib/openai";
 
-// Create a type declaration for CanvasDraw
-declare module 'react-canvas-draw' {
-    const CanvasDraw: any;
-    export default CanvasDraw;
+// Type declarations for CanvasDraw
+interface CanvasDrawProps {
+    brushRadius?: number;
+    brushColor?: string;
+    canvasWidth?: number;
+    canvasHeight?: number;
+    className?: string;
+    lazyRadius?: number;
+    hideGrid?: boolean;
+    style?: CSSProperties;
+    immediateLoading?: boolean;
 }
+
+interface CanvasDrawMethods {
+    clear: () => void;
+    undo: () => void;
+    getSaveData: () => string;
+    loadSaveData: (saveData: string, immediate: boolean) => void;
+    getDataURL: () => string;
+}
+
+type CanvasDrawType = React.ForwardRefExoticComponent<CanvasDrawProps & React.RefAttributes<CanvasDrawMethods>>;
 
 // Dynamically import CanvasDraw to avoid SSR issues
 const CanvasDraw = dynamic(() => import('react-canvas-draw'), {
     ssr: false
-});
+}) as CanvasDrawType;
 
 export default function WordPractice() {
     const router = useRouter();
@@ -74,6 +94,30 @@ export default function WordPractice() {
         fetchAndSetWords();
     }, [type]);
 
+    // Add useEffect to handle canvas resize
+    useEffect(() => {
+        const updateCanvasDimensions = () => {
+            if (canvasContainerRef.current && canvasRef.current) {
+                const container = canvasContainerRef.current;
+                const width = container.offsetWidth;
+                const height = container.offsetHeight;
+                
+                // Force canvas redraw with new dimensions
+                canvasRef.current.loadSaveData(canvasRef.current.getSaveData(), true);
+            }
+        };
+
+        // Initial update
+        updateCanvasDimensions();
+
+        // Add resize listener
+        window.addEventListener('resize', updateCanvasDimensions);
+
+        return () => {
+            window.removeEventListener('resize', updateCanvasDimensions);
+        };
+    }, []);
+
     const handleSubmit = async () => {
         if (!canvasRef.current || isSubmitting) return;
         setIsSubmitting(true);
@@ -84,6 +128,10 @@ export default function WordPractice() {
             const tempCanvas = document.createElement('canvas');
             const tempCtx = tempCanvas.getContext('2d');
             const img = new Image();
+            
+            if (!tempCtx) {
+                throw new Error('Could not get canvas context');
+            }
             
             img.onload = async () => {
                 tempCanvas.width = img.width;
@@ -213,11 +261,11 @@ export default function WordPractice() {
     const getCurrentColor = () => isEraser ? "#FFFFFF" : brushColor;
 
     // Custom cursor styles for eraser
-    const getCanvasStyle = () => {
+    const getCanvasStyle = (): CSSProperties => {
         if (isEraser) {
             return {
                 cursor: 'none',
-                position: 'relative',
+                position: 'relative' as const,
                 touchAction: 'none'
             };
         }
@@ -228,17 +276,11 @@ export default function WordPractice() {
     };
 
     const handleMouseMove = (e: React.MouseEvent) => {
-        if (isEraser && canvasContainerRef.current) {
+        if (canvasContainerRef.current) {
             const rect = canvasContainerRef.current.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
-            
-            // Ensure the eraser circle stays within canvas bounds
-            const radius = eraserRadius * 2;
-            const boundedX = Math.min(Math.max(radius, x), 800 - radius);
-            const boundedY = Math.min(Math.max(radius, y), 400 - radius);
-            
-            setMousePos({ x: boundedX, y: boundedY });
+            setMousePos({ x, y });
         }
     };
 
@@ -262,7 +304,7 @@ export default function WordPractice() {
             <div className="mb-4">
                 <p className="text-sm font-medium text-gray-600 mb-2">Word Analysis:</p>
                 <div className="flex justify-center gap-1">
-                    {analysisResult.letterAnalysis.map((analysis, index) => (
+                    {analysisResult.letterAnalysis.map((analysis: { isCorrect: boolean; letter: string }, index: number) => (
                         <div
                             key={index}
                             className={`p-2 rounded ${
@@ -429,13 +471,28 @@ export default function WordPractice() {
                             ref={canvasRef}
                             brushRadius={getCurrentRadius()}
                             brushColor={getCurrentColor()}
-                            canvasWidth={canvasContainerRef.current?.offsetWidth || 300}
-                            canvasHeight={canvasContainerRef.current?.offsetHeight || 150}
+                            canvasWidth={canvasContainerRef.current?.offsetWidth || 800}
+                            canvasHeight={canvasContainerRef.current?.offsetHeight || 400}
                             className="bg-white w-full h-full"
                             lazyRadius={0}
                             hideGrid={true}
                             style={getCanvasStyle()}
+                            immediateLoading={true}
                         />
+                        {isEraser && (
+                            <div
+                                style={{
+                                    position: 'absolute',
+                                    left: mousePos.x - eraserRadius * 2,
+                                    top: mousePos.y - eraserRadius * 2,
+                                    width: eraserRadius * 4,
+                                    height: eraserRadius * 4,
+                                    border: '1px solid #000',
+                                    borderRadius: '50%',
+                                    pointerEvents: 'none'
+                                }}
+                            />
+                        )}
                     </div>
                 </div>
 
