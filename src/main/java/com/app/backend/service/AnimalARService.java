@@ -14,7 +14,7 @@ import com.app.backend.dto.response.AnimalARResponse;
 import com.app.backend.model.AnimalAR;
 import com.app.backend.repo.AnimalARRepository;
 import com.app.backend.util.FileSystemUtil;
-
+import com.app.backend.observer.NewsNotifier;
 @Service
 public class AnimalARService implements BasicService {
     
@@ -27,6 +27,12 @@ public class AnimalARService implements BasicService {
 
     @Autowired
     private ModelMapper modelMapper;
+
+    private final NewsNotifier newsNotifier;
+
+    public AnimalARService(NewsNotifier newsNotifier) {
+        this.newsNotifier = newsNotifier;
+    }   
 
     private final String ModelDIR = "ar_models";
     private final String ModelExtension = ".glb";
@@ -55,6 +61,8 @@ public class AnimalARService implements BasicService {
         animalAR.setModelURL(url);
 
         animalARRepository.save(animalAR);
+
+        newsNotifier.onNewContent(name, "AnimalAR");
     }
 
     @SuppressWarnings("null")

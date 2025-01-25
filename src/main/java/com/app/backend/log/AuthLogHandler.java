@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Component
 @Order(2)
 public class AuthLogHandler {
-    Logger logger = LoggerFactory.getLogger(AuthLogHandler.class);
+    Logger logger = LoggerFactory.getLogger("Auth Logger");
 
     @Before("execution(* com.app.backend.controller.AuthController.authenticateUser(..))")
     public void beforeAuthenticateUser(JoinPoint joinPoint) {

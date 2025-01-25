@@ -11,5 +11,4 @@ import com.app.backend.model.MathQuery;
 public interface MathQueryRepository extends JpaRepository<MathQuery,Long> {
 
     List<MathQuery> findByType(String type);
-    
 }

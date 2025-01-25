@@ -26,7 +26,7 @@ import org.springframework.lang.Nullable;
 @Configuration
 @EnableCaching
 public class RedisConfig {
-    private static final Logger logger = LoggerFactory.getLogger(RedisConfig.class);
+    private static final Logger logger = LoggerFactory.getLogger("Redis Logger");
 
     @Bean
     JedisConnectionFactory jedisConnectionFactory() {

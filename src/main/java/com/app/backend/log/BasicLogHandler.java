@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 @Component
 @Order(1)
 public class BasicLogHandler {
-    private final Logger logger = LoggerFactory.getLogger(BasicLogHandler.class);
+    private final Logger logger = LoggerFactory.getLogger("Basic Logger");
     private ThreadLocal<Long> startTime = new ThreadLocal<>();
 
     @Before("execution(* com.app.backend.controller..*(..))")

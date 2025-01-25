@@ -28,6 +28,7 @@ import org.springframework.stereotype.Service;
 @Service
 public class AuthService implements BasicService {
 
+
     @Autowired
     private UserRepository userRepository;
 
@@ -75,6 +76,7 @@ public class AuthService implements BasicService {
         user.setAccountVerified(true);
         user.setBanned(false);
         userRepository.save(user);
+
     }
 
     public void adminSignUp(SignUpRequest signUpRequest) throws Exception {
@@ -110,11 +112,11 @@ public class AuthService implements BasicService {
 
             user.setPassword(passwordEncoder.encode(changePasswordRequest.getNewPassword()));
             userRepository.save(user);
-        
         }
         else{
             throw new NoSuchElementException("User not found");
         }
+        
     }
 
     public void forgotPassword(ResetPasswordCodeRequest resetPasswrodRequest) throws NoSuchElementException, Exception {

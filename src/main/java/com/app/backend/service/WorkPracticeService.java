@@ -1,6 +1,8 @@
 package com.app.backend.service;
 
 import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.NoSuchElementException;
 import java.lang.IllegalStateException;
 import org.modelmapper.ModelMapper;
@@ -12,9 +14,32 @@ import com.app.backend.dto.response.WordResponse;
 import com.app.backend.model.Word;
 import com.app.backend.repo.WordRepository;
 import java.util.stream.Collectors;
-
+import com.app.backend.strategy.WordPracticeStrategy;
+import com.app.backend.strategy.EasyWordPracticeStrategy;
+import com.app.backend.strategy.MediumWordPracticeStrategy;
+import com.app.backend.strategy.HardWordPracticeStrategy;
+import com.app.backend.observer.NewsNotifier;
 @Service
 public class WorkPracticeService implements BasicService {
+
+    private final Map<String, WordPracticeStrategy> strategies = new HashMap<>();
+
+    private final NewsNotifier newsNotifier;
+
+    public WorkPracticeService(EasyWordPracticeStrategy easyStrategy, MediumWordPracticeStrategy mediumStrategy, HardWordPracticeStrategy hardStrategy, NewsNotifier newsNotifier) {
+        strategies.put(easyStrategy.getLevel(), easyStrategy);
+        strategies.put(mediumStrategy.getLevel(), mediumStrategy);
+        strategies.put(hardStrategy.getLevel(), hardStrategy);
+        this.newsNotifier = newsNotifier;
+    }
+
+    public List<WordResponse> getWordsByDifficulty(String difficulty) {
+        WordPracticeStrategy strategy = strategies.get(difficulty);
+        if (strategy == null) {
+            throw new IllegalArgumentException("Invalid difficulty level: " + difficulty);
+        }
+        return strategy.executeStrategy();
+    }
 
     @Override
     public String getServiceName() {
@@ -40,26 +65,25 @@ public class WorkPracticeService implements BasicService {
         }
         Word word = modelMapper.map(wordRequest, Word.class);
         wordRepository.save(word);
+        newsNotifier.onNewContent(word.getWord(), "Word Practice");
     }
 
 
     public List<WordResponse> getWords(String type) throws NoSuchElementException
     {
-        List<Word> words = null;
+    
         if(type.equals("all"))
         {
-            words = wordRepository.findAll();
+           List<Word> words = wordRepository.findAll();
+            return words.stream().map(word -> modelMapper.map(word, WordResponse.class)).collect(Collectors.toList());
         }
         else
         {
-            words = wordRepository.findByType(type);
+           List<WordResponse> words = getWordsByDifficulty(type);
+           return words;
         }
-        if(words.isEmpty())
-        {
-            throw new NoSuchElementException("No words found for type: " + type);
-        }
-        return words.stream().map(word -> modelMapper.map(word, WordResponse.class)).collect(Collectors.toList());
     }
+        
 
     public void updateWord(Long id, WordRequest wordRequest) throws NoSuchElementException, IllegalStateException
     {

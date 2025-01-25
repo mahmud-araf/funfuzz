@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
+import java.util.Map;
+import java.util.HashMap;
 
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -16,9 +18,24 @@ import com.app.backend.dto.request.MathQueryRequest;
 import com.app.backend.dto.response.MathQueryResponse;
 import com.app.backend.model.MathQuery;
 import com.app.backend.repo.MathQueryRepository;
-
+import com.app.backend.strategy.MathQueryStrategy;
+import com.app.backend.strategy.EasyMathQueryStrategy;
+import com.app.backend.strategy.MediumMathQueryStrategy;
+import com.app.backend.strategy.HardMathQueryStrategy;
+import com.app.backend.observer.NewsNotifier;
 @Service
 public class MathQueryService implements BasicService {
+
+    private final Map<String, MathQueryStrategy> strategies = new HashMap<>();
+    private final NewsNotifier newsNotifier;
+
+    public MathQueryService(EasyMathQueryStrategy easyStrategy, MediumMathQueryStrategy mediumStrategy,  HardMathQueryStrategy hardStrategy,
+                          NewsNotifier newsNotifier) {
+        strategies.put(easyStrategy.getLevel(), easyStrategy);
+        strategies.put(mediumStrategy.getLevel(), mediumStrategy);
+        strategies.put(hardStrategy.getLevel(), hardStrategy);
+        this.newsNotifier = newsNotifier;
+    }
 
     @Autowired
     private MathQueryRepository mathQueryRepository;
@@ -35,6 +52,8 @@ public class MathQueryService implements BasicService {
     public void createMathQuery(MathQueryRequest mathQueryRequest) throws Exception {
         MathQuery mathQuery = modelMapper.map(mathQueryRequest, MathQuery.class);
         mathQueryRepository.save(mathQuery);
+        // Notify observer about new content
+        newsNotifier.onNewContent(mathQuery.getQuery(), "Math Query");
     }
 
     @CacheEvict(value = "math-query", allEntries = true)
@@ -48,17 +67,12 @@ public class MathQueryService implements BasicService {
     
     @Cacheable(value = "math-query", key = "#type")    
     public List<MathQueryResponse> getMathQueries(String type) {
-        List<MathQuery> mathQueries = new ArrayList<>();
+        
         if(type.equals("all"))
         {
-            mathQueries = mathQueryRepository.findAll();
-        }
-        else
-        {
-            mathQueries = mathQueryRepository.findByType(type);
-        }
+           List<MathQuery> mathQueries = mathQueryRepository.findAll();
 
-        Random random = new Random();
+           Random random = new Random();
 
         return mathQueries.stream().map(mathQuery -> {
             String answer = mathQuery.getAnswer();
@@ -85,6 +99,15 @@ public class MathQueryService implements BasicService {
                     mathQuery.getType(),
                     options);
         }).collect(Collectors.toList());
+
+        }
+        else
+        {
+            List<MathQueryResponse> mathQueriesResponse = getQueriesByDifficulty(type);
+            return mathQueriesResponse;
+        }
+
+        
     }
 
     @Transactional
@@ -95,6 +118,14 @@ public class MathQueryService implements BasicService {
         } else {
             throw new Exception("MathQuery with id " + id + " does not exist.");
         }
+    }
+
+    public List<MathQueryResponse>getQueriesByDifficulty(String difficulty) {
+        MathQueryStrategy strategy = strategies.get(difficulty);
+        if (strategy == null) {
+            throw new IllegalArgumentException("Invalid difficulty level: " + difficulty);
+        }
+        return strategy.executeStrategy();
     }
 
 }

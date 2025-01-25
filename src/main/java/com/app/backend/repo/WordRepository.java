@@ -11,5 +11,4 @@ public interface WordRepository extends JpaRepository<Word, Long> {
 
     boolean existsByWord(String word);
 
-    
 }
