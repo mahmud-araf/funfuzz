@@ -36,7 +36,6 @@ The frontend application for FunFuzz, a modern educational platform that makes l
 ### 5. Story Telling Platform
 - Story creation interface
 - Multimedia content support:
-  - Image galleries
   - Audio player
   - Video player
   - PDF viewer
