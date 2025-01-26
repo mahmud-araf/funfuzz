@@ -83,7 +83,6 @@ public class UserService implements BasicService {
         userRepository.save(user);
     }
 
-    @Cacheable(value = "users", key = "'current'")
     public UserResponse getCurrentUser() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication != null && authentication.getPrincipal() instanceof User) {
