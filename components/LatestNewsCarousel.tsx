@@ -7,12 +7,15 @@ import { format } from 'date-fns';
 import { FaNewspaper, FaCalendarAlt, FaClock } from 'react-icons/fa';
 import { News } from '@/types/News_Type';
 import { sriracha } from "@/lib/font";
+import { useSignIn } from '@/contexts/SignIn_Context';
 
 const LatestNewsCarousel = () => {
     const [news, setNews] = useState<News[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const { getLatestNews } = useNews();
+
+    const {isSignIn} = useSignIn();
 
     useEffect(() => {
         const fetchNews = async () => {
@@ -41,7 +44,7 @@ const LatestNewsCarousel = () => {
 
     if (loading) {
         return (
-            <div className="w-full py-8">
+            <div className={`${isSignIn?"w-full py-4":"hidden"}`}>
                 <div className="max-w-7xl mx-auto px-6">
                     <div className="animate-pulse space-y-4">
                         <div className="h-8 w-64 bg-gray-200 rounded"></div>
@@ -58,7 +61,7 @@ const LatestNewsCarousel = () => {
     }
 
     return (
-        <div className="w-full py-4">
+        <div className={`${isSignIn?"w-full py-4":"hidden"}`}>
             <div className="text-center px-6 mb-2">
                 <div className="flex items-center justify-center gap-3">
                     <FaNewspaper className="text-[var(--sec-bg)] text-2xl md:text-3xl" />
