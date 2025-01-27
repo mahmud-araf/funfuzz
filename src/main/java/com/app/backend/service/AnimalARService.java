@@ -66,7 +66,7 @@ public class AnimalARService implements BasicService {
     }
 
     @SuppressWarnings("null")
-    @CacheEvict(value = "animal-ars", key = "#id")
+    @CacheEvict(value = "animal-ars", key = "'all'")
     public void updateAnimalAR(Long id, String name, MultipartFile file) throws NoSuchElementException, IOException
     {
         AnimalAR animalAR = animalARRepository.findById(id).orElseThrow(() -> new NoSuchElementException("AnimalAR with id " + id + " does not exist"));
