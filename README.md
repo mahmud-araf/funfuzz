@@ -245,4 +245,4 @@ Using React Context for:
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details
+This project is licensed under this License - see the [LICENSE](LICENSE) file for details
