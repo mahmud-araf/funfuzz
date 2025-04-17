@@ -4,7 +4,15 @@ const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 
 const useAR = () => {
     const getArAnimals = async () => {
-        const res = await fetch(`${ENDPOINT}/animal-ar/all`);
+        const res = await fetch(`${ENDPOINT}/animal-ar/all`,
+            {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    "ngrok-skip-browser-warning": "true",
+                },
+            }
+        );
         const data = await res.json();
         return data;
     };
@@ -17,6 +25,9 @@ const useAR = () => {
         const res = await fetch(`${ENDPOINT}/animal-ar`, {
             method: 'POST',
             body: formData,
+            headers: {
+                "ngrok-skip-browser-warning": "true",
+            }
         });
         const data = await res.json();
         return data;
@@ -30,6 +41,9 @@ const useAR = () => {
         const res = await fetch(`${ENDPOINT}/animal-ar/${id}`, {
             method: 'PUT',
             body: formData,
+            headers: {
+                "ngrok-skip-browser-warning": "true",
+            }
         });
         const data = await res.json();
         return data;
@@ -38,16 +52,15 @@ const useAR = () => {
     const deleteAnimalAR = async (id: number) => {
         const res = await fetch(`${ENDPOINT}/animal-ar/${id}`, {
             method: 'DELETE',
+            headers: {
+                "ngrok-skip-browser-warning": "true",
+            }
         });
         const data = await res.json();
         return data;
     };
 
     return { getArAnimals, createAnimalAR, updateAnimalAR, deleteAnimalAR };
-
-    
-
-
 };
 
 export default useAR;

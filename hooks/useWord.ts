@@ -12,7 +12,8 @@ const useWord = () => {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
-                    'Authorization': `${token}`
+                    'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 }
             });
             if (!res.ok) {
@@ -36,7 +37,8 @@ const useWord = () => {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `${token}`
+                'Authorization': `${token}`,
+                "ngrok-skip-browser-warning": "true",
             },
             body: JSON.stringify(wordRequest),
         });
@@ -53,6 +55,7 @@ const useWord = () => {
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `${token}`,
+                "ngrok-skip-browser-warning": "true",
             },
             body: JSON.stringify(wordRequest),
         });
@@ -70,6 +73,7 @@ const useWord = () => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 },
             });
             if (!res.ok) {

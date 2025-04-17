@@ -6,7 +6,13 @@ const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT;
 const useMath = () => {
     const getMath = async (type: string) => {
         try {
-            const res = await fetch(`${ENDPOINT}/math-quiz/${type}`);
+            const res = await fetch(`${ENDPOINT}/math-quiz/${type}`,{
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    "ngrok-skip-browser-warning": "true",
+                },
+            });
             if (!res.ok) {
                 throw new Error(`Failed to fetch math quiz for type: ${type}`);
             }
@@ -26,6 +32,7 @@ const useMath = () => {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
+                "ngrok-skip-browser-warning": "true",
             },
             body: JSON.stringify(mathQuery),
         });
@@ -41,6 +48,7 @@ const useMath = () => {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
+                "ngrok-skip-browser-warning": "true",
             },
             body: JSON.stringify(mathQuery),
         });
@@ -54,6 +62,10 @@ const useMath = () => {
         try {
             const res = await fetch(`${ENDPOINT}/math-quiz/${id}`, {
                 method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    "ngrok-skip-browser-warning": "true",
+                }
             });
             if (!res.ok) {
                 throw new Error('Failed to delete math quiz');

@@ -12,6 +12,7 @@ const useStory = () => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 },
                 body: JSON.stringify(storyRequest),
             });
@@ -33,6 +34,7 @@ const useStory = () => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 },
             });
             if (!res.ok) {
@@ -53,6 +55,7 @@ const useStory = () => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 },
             });
             
@@ -74,6 +77,7 @@ const useStory = () => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 },
             });
             if (!res.ok) {
@@ -94,6 +98,7 @@ const useStory = () => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 },
                 body: JSON.stringify(images),
             });
@@ -114,6 +119,7 @@ const useStory = () => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 },
                 body: JSON.stringify({url: audioUrl}),
             });
@@ -134,6 +140,7 @@ const useStory = () => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 },
                 body: JSON.stringify({url: pdfUrl}),
             });
@@ -154,6 +161,7 @@ const useStory = () => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 },
                 body: JSON.stringify({url: videoUrl}),
             });
@@ -174,6 +182,7 @@ const useStory = () => {
                 headers: {
                     'Content-Type': 'application/json',
                     'Authorization': `${token}`,
+                    "ngrok-skip-browser-warning": "true",
                 },
             });
             if (!res.ok) {

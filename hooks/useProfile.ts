@@ -11,6 +11,7 @@ const useProfile = () => {
             headers: {
                 Authorization: token,
                 "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true",
             },
         });
 
@@ -37,6 +38,7 @@ const useProfile = () => {
             headers: {
                 Authorization: token,
                 "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true",
             },
         });
 
@@ -57,6 +59,7 @@ const useProfile = () => {
                 body: formData,
                 headers: {
                     Authorization: token,
+                    "ngrok-skip-browser-warning": "true",
                 },
             });
     
@@ -75,6 +78,7 @@ const useProfile = () => {
             headers: {
                 Authorization: token,
                 "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true",
             },
         });
 
@@ -91,6 +95,7 @@ const useProfile = () => {
             method: "PUT",
             headers: {
                 Authorization: token,
+                "ngrok-skip-browser-warning": "true",
             },
         });
 
@@ -116,6 +121,7 @@ const useProfile = () => {
             headers: {
                 Authorization: token,
                 "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true",
             },
         });
 

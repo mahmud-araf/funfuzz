@@ -18,6 +18,7 @@ const useAuth = () => {
             body: JSON.stringify(input),
             headers: {
                 "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true",
             },
         });
         const data = await response.json();
@@ -36,6 +37,7 @@ const useAuth = () => {
             body: JSON.stringify(input),
             headers: {
                 "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true",
             },
         });
 
@@ -59,6 +61,7 @@ const useAuth = () => {
             headers: {
                 Authorization: token,
                 "Content-Type": "application/json",
+                "ngrok-skip-browser-warning": "true",
             },
         });
 
@@ -79,7 +82,8 @@ const useAuth = () => {
                 method: 'POST',
                 body: JSON.stringify(input),
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    "ngrok-skip-browser-warning": "true",
                 }
             });
 
@@ -99,7 +103,8 @@ const useAuth = () => {
                 method: 'POST',
                 body: JSON.stringify(input),
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    "ngrok-skip-browser-warning": "true",
                 }
             });
 
@@ -119,7 +124,8 @@ const useAuth = () => {
             method: 'POST',
             body: JSON.stringify(input),
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                "ngrok-skip-browser-warning": "true",
             }
         });
 
