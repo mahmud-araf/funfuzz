@@ -12,9 +12,9 @@ public class StaticConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(@NonNull ResourceHandlerRegistry registry) {
         registry.addResourceHandler("api/v1/ar_models/**")
-                .addResourceLocations("file:backend/ar_models/"); 
+                .addResourceLocations("file:ar_models/"); 
         
         registry.addResourceHandler("/api/v1/profile_pics/**")
-                .addResourceLocations("file:backend/profile_pics/");
+                .addResourceLocations("file:profile_pics/");
     }
 }

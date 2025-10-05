@@ -38,3 +38,4 @@ build/
 
 # Environment
 src/main/resources/application-local.properties
+**/.DS_Store
