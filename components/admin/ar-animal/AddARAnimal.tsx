@@ -1,0 +1,145 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { Button } from "../../ui/button";
+import useAR from "@/hooks/useAR";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import '@google/model-viewer';
+
+/* eslint-disable @typescript-eslint/no-namespace */
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+declare global {
+    namespace JSX {
+        interface IntrinsicElements {
+            'model-viewer': any;
+        }
+    }
+}
+
+interface AddARAnimalProps {
+  onSuccess: () => void;
+  onCancel: () => void;
+}
+
+export default function AddARAnimal({ onSuccess, onCancel }: AddARAnimalProps) {
+  const [loading, setLoading] = useState(false);
+  const [name, setName] = useState("");
+  const [file, setFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  const { createAnimalAR } = useAR();
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const selectedFile = e.target.files[0];
+      setFile(selectedFile);
+      const url = URL.createObjectURL(selectedFile);
+      setPreviewUrl(url);
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      // Cleanup preview URL when component unmounts
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
+
+  const handleSubmit = async () => {
+    if (!name || !file) {
+      toast.error("Please fill in all fields", {
+        position: "bottom-right",
+        autoClose: 3000,
+      });
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const response = await createAnimalAR(name, file);
+      if (response.type === "success") {
+        toast.success("AR animal added successfully", {
+          position: "bottom-right",
+          autoClose: 3000,
+        });
+        setTimeout(() => {
+          onSuccess();
+        }, 2000);
+      } else {
+        throw new Error(response.message);
+      }
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Failed to add AR animal", {
+        position: "bottom-right",
+        autoClose: 3000,
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-4 p-4 bg-[var(--admin-bg-primary)] rounded-lg shadow transform hover:scale-[1.02] transition-all duration-300">
+      <div>
+        <label className="block text-[var(--admin-text-primary)] font-semibold mb-2">
+          Name
+        </label>
+        <input
+          type="text"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="w-full px-4 py-3 rounded-lg border-2 border-[var(--admin-border)] focus:ring-2 focus:ring-[var(--admin-accent)] outline-none text-[var(--admin-text-secondary)]"
+          placeholder="Enter animal name"
+        />
+      </div>
+
+      <div>
+        <label className="block text-[var(--admin-text-primary)] font-semibold mb-2">
+          3D Model File
+        </label>
+        <input
+          type="file"
+          accept=".glb,.gltf"
+          onChange={handleFileChange}
+          className="w-full px-4 py-3 rounded-lg border-2 border-[var(--admin-border)] focus:ring-2 focus:ring-[var(--admin-accent)] outline-none file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[var(--admin-accent)] file:text-[var(--admin-text-primary)] hover:file:bg-[var(--admin-accent-hover)]"
+        />
+      </div>
+
+      {previewUrl && (
+        <div className="w-full h-[300px] rounded-lg overflow-hidden border-2 border-[var(--admin-border)]">
+          <model-viewer
+            src={previewUrl}
+            alt="3D model preview"
+            camera-controls
+            auto-rotate
+            shadow-intensity="1"
+            ar
+            ar-modes="webxr scene-viewer quick-look"
+            style={{ width: '100%', height: '100%' }}
+          ></model-viewer>
+        </div>
+      )}
+
+      <div className="flex justify-end gap-4">
+        <Button
+          onClick={onCancel}
+          className="border-2 border-red-500 text-red-500 font-bold bg-transparent hover:bg-red-500 hover:text-[var(--admin-text-primary)] px-4 py-2 rounded-lg transform hover:scale-110 transition-all duration-300"
+        >
+          Cancel
+        </Button>
+        <Button
+          onClick={handleSubmit}
+          disabled={loading}
+          className="border-2 border-[var(--admin-accent)] text-[var(--admin-accent)] font-bold bg-transparent hover:bg-[var(--admin-accent)] hover:text-[var(--admin-text-primary)] px-4 py-2 rounded-lg transform hover:scale-110 transition-all duration-300"
+        >
+          {loading ? "Adding..." : "Add Animal"}
+        </Button>
+      </div>
+      <ToastContainer />
+    </div>
+  );
+}
