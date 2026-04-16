@@ -1,19 +1,69 @@
-# IDEs
+# FunFuzz Monorepo - Unified Gitignore
+
+# IDEs & OS
 .idea/
 .vscode/
 *.swp
 *.swo
 .DS_Store
+Thumbs.db
 
 # Logs
 backend/*.log
 frontend/*.log
+*.log
 
-# Dependencies
-frontend/node_modules/
+# Backend (Java/Maven)
 backend/target/
+backend/build/
+backend/bin/
+# Allow the Maven Wrapper JAR
+!backend/.mvn/wrapper/maven-wrapper.jar
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+# Avoid ignoring everything in target if you have specific needs, 
+# but generally, target/ is build artifact.
+target/
+build/
 
-# System
+# Frontend (Node/Next.js)
+frontend/node_modules/
+frontend/@types/
 frontend/.next/
 frontend/out/
-backend/.mvn/wrapper/maven-wrapper.jar
+frontend/build/
+frontend/coverage/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Application Secrets & Local Config (CRITICAL)
+**/.env
+**/.env.local
+**/.env.*.local
+**/application-local.properties
+**/application-local.yml
+*.pem
+*.key
+
+# Large Assets / Generated Data
+**/ar_models/
+**/profile_pics/
+**/speeches/
+**/pdfs/
+**/story-images/
+**/videos/
+
+# System-specific
+frontend/.pnp
+frontend/.pnp.*
+frontend/.yarn/*
+!frontend/.yarn/patches
+!frontend/.yarn/plugins
+!frontend/.yarn/releases
+!frontend/.yarn/versions

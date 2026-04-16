@@ -1,3 +1,5 @@
+import { getCommonHeaders } from "../lib/api-utils";
+
 const ENDPOINT = process.env.NEXT_PUBLIC_ENDPOINT || '';
 
 
@@ -16,10 +18,7 @@ const useAuth = () => {
         const response = await fetch(`${ENDPOINT}/auth/signup`, {
             method: "POST",
             body: JSON.stringify(input),
-            headers: {
-                "Content-Type": "application/json",
-                "ngrok-skip-browser-warning": "true",
-            },
+            headers: getCommonHeaders(),
         });
         const data = await response.json();
 
@@ -35,10 +34,7 @@ const useAuth = () => {
         const response = await fetch(`${ENDPOINT}/auth/signin`, {
             method: "POST",
             body: JSON.stringify(input),
-            headers: {
-                "Content-Type": "application/json",
-                "ngrok-skip-browser-warning": "true",
-            },
+            headers: getCommonHeaders(),
         });
 
         const data = await response.json();
@@ -58,11 +54,7 @@ const useAuth = () => {
         const response = await fetch(`${ENDPOINT}/auth/change-password`, {
             method: "PUT",
             body: JSON.stringify(input),
-            headers: {
-                Authorization: token,
-                "Content-Type": "application/json",
-                "ngrok-skip-browser-warning": "true",
-            },
+            headers: getCommonHeaders(token),
         });
 
         const data = await response.json();
@@ -81,10 +73,7 @@ const useAuth = () => {
             const response = await fetch(`${ENDPOINT}/auth/forgot-password`, {
                 method: 'POST',
                 body: JSON.stringify(input),
-                headers: {
-                    'Content-Type': 'application/json',
-                    "ngrok-skip-browser-warning": "true",
-                }
+                headers: getCommonHeaders(),
             });
 
             const data = await response.json()
@@ -102,10 +91,7 @@ const useAuth = () => {
             const response = await fetch(`${ENDPOINT}/auth/confirm-code`, {
                 method: 'POST',
                 body: JSON.stringify(input),
-                headers: {
-                    'Content-Type': 'application/json',
-                    "ngrok-skip-browser-warning": "true",
-                }
+                headers: getCommonHeaders(),
             });
 
             const data = await response.json()
@@ -123,10 +109,7 @@ const useAuth = () => {
         const response = await fetch(`${ENDPOINT}/auth/reset-password`, {
             method: 'POST',
             body: JSON.stringify(input),
-            headers: {
-                'Content-Type': 'application/json',
-                "ngrok-skip-browser-warning": "true",
-            }
+            headers: getCommonHeaders(),
         });
 
         const data = await response.json();

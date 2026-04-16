@@ -18,7 +18,9 @@ The core service powering the FunFuzz ecosystem.
    ```
 
 2. **Configure Environment**:
-   Update `src/main/resources/application.properties` with your database and Redis credentials.
+   - The app uses `src/main/resources/application.properties` for base config.
+   - For local development, customize **`src/main/resources/application-local.properties`** with your specific database credentials, JWT secrets, and Redis host.
+   - Ensure the `local` profile is active (set via `spring.profiles.active=local` in the main properties file).
 
 3. **Install Dependencies & Build**:
    ```bash
