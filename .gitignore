@@ -1,0 +1,19 @@
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
+backend/*.log
+frontend/*.log
+
+# Dependencies
+frontend/node_modules/
+backend/target/
+
+# System
+frontend/.next/
+frontend/out/
+backend/.mvn/wrapper/maven-wrapper.jar
