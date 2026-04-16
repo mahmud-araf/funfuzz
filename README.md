@@ -6,13 +6,10 @@ FunFuzz is an innovative educational platform that combines **Augmented Reality 
 
 ## 🎬 Demo
 
-<p align="center">
-  <a href="https://youtu.be/pzF27S0FSn0">
-    <img src="https://img.youtube.com/vi/pzF27S0FSn0/hqdefault.jpg" alt="FunFuzz Demo" width="600">
-  </a>
-</p>
+[Watch the FunFuzz Demo on YouTube](https://youtu.be/pzF27S0FSn0)
 
 ---
+
 
 
 
