@@ -1,0 +1,22 @@
+{"properties": [
+  {
+    "name": "application.security.jwt.refresh-token.expiration",
+    "type": "java.lang.String",
+    "description": "expiration time of the refresh token"
+  },
+  {
+    "name": "application.security.jwt.secret-key",
+    "type": "java.lang.String",
+    "description": "secret key for the JWT token"
+  },
+  {
+    "name": "application.security.jwt.expiration",
+    "type": "java.lang.String",
+    "description": "expiration time of the JWT token"
+  },
+  {
+    "name": "spring.openai.api-key",
+    "type": "java.lang.String",
+    "description": "A description for 'spring.openai.api-key'"
+  }
+]}
