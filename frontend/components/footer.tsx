@@ -274,7 +274,6 @@ export default function Footer() {
                         >
                             FunFuzz
                         </a>
-                        . All Rights Reserved.
                     </span>
                 </div>
             </div>
